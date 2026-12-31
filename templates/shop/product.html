@@ -6,6 +6,8 @@
   <div class="row g-4 mt-0">
     <div class="col-12 col-md-6">
       {% for photo in p.images.all %}{% include 'shop/_photo.html' %}
+      {% if photo.is_sample %}<p class="notice px-3">Example photo. The item you receive will look different.</p>{% endif %}
+      {% if photo.credit %}<p class="muted">Photo: {% if photo.source %}<a class="text-link" href="{{ photo.source }}">{{ photo.credit }}</a>{% else %}{{ photo.credit }}{% endif %}</p>{% endif %}
       {% empty %}{% include 'shop/_photo.html' with photo=None %}{% endfor %}
     </div>
     <div class="col-12 col-md-6">

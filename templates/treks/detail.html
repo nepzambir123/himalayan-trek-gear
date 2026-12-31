@@ -4,7 +4,9 @@
 <div class="container section">
   <a class="text-link" href="{% url 'treks' %}">All treks</a>
   <div class="row g-4 mt-0">
-    <div class="col-12 col-md-6">{% include 'treks/_art.html' %}</div>
+    <div class="col-12 col-md-6">{% include 'treks/_art.html' %}
+      {% if t.image and t.image_credit %}<p class="muted">Photo: {% if t.image_source %}<a class="text-link" href="{{ t.image_source }}">{{ t.image_credit }}</a>{% else %}{{ t.image_credit }}{% endif %}</p>{% endif %}
+    </div>
     <div class="col-12 col-md-6">
       <h1 class="page-title">{{ t.name }}</h1>
       <p>{{ t.duration_days }} days, {{ t.get_difficulty_display }}</p>

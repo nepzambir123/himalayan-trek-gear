@@ -27,6 +27,15 @@ class TrekTests(TestCase):
             self.assertContains(self.client.get(f'/treks/{t.pk}/'), f'Day {t.duration_days}:')
             self.assertEqual(self.client.get(f'/treks/{t.pk}/book/').status_code, 200)
 
+    def test_photo_shows_with_its_credit(self):
+        url = f'/treks/{self.t.pk}/'
+        self.assertNotContains(self.client.get(url), 'Photo:')
+        TrekPackage.objects.filter(pk=self.t.pk).update(
+            image='treks/x.jpg', image_credit='Maya, CC BY 4.0', image_source='https://example.com/photo')
+        page = self.client.get(url)
+        self.assertContains(page, '/media/treks/x.jpg')
+        self.assertContains(page, '<a class="text-link" href="https://example.com/photo">Maya, CC BY 4.0</a>', html=True)
+
     def test_total_uses_saved_price_not_the_browser(self):
         TrekPackage.objects.filter(pk=self.t.pk).update(price_npr=40000)
         self.assertContains(self.book(), 'price has changed')

@@ -51,6 +51,9 @@ class ProductImage(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='images')
     image = models.ImageField(upload_to='products/')
     description = models.CharField(max_length=120, help_text='Describe the photo for people who cannot see it')
+    credit = models.CharField('photo credit', max_length=200, blank=True, help_text='Photographer and licence, if the photo is not yours')
+    source = models.URLField('photo source', max_length=500, blank=True, help_text='Page the photo came from')
+    is_sample = models.BooleanField('example photo', default=False, help_text='Tick if this is not a photo of the item you sell')
 
     class Meta:
         ordering = ['id']

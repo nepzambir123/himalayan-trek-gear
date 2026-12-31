@@ -15,6 +15,8 @@ class TrekPackage(models.Model):
     summary = models.CharField('short description', max_length=200)
     image = models.ImageField(upload_to='treks/', blank=True)
     image_description = models.CharField(max_length=120, blank=True, help_text='Describe the photo for people who cannot see it')
+    image_credit = models.CharField('photo credit', max_length=200, blank=True, help_text='Photographer and licence. Change this when you change the photo')
+    image_source = models.URLField('photo source', max_length=500, blank=True, help_text='Page the photo came from')
     duration_days = models.PositiveSmallIntegerField(validators=[MinValueValidator(1)])
     price_npr = models.PositiveIntegerField('price per person (NPR)', validators=[MinValueValidator(1)])
     difficulty = models.CharField(max_length=10, choices=Difficulty)

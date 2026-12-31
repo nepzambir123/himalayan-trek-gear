@@ -1,6 +1,6 @@
 {% load money %}<div class="col-12 col-md-6 col-lg-4"><article class="product">
   {% include 'shop/_photo.html' with photo=p.cover %}
-  <p class="muted mb-1">{{ p.category }}</p>
+  <p class="muted mb-1">{{ p.category }}{% if p.cover.is_sample %} (example photo){% endif %}</p>
   <h3><a href="{% url 'product' p.pk %}">{{ p.name }}</a></h3>
   <p>{{ p.description }}</p>
   <div class="d-flex justify-content-between align-items-baseline mt-auto">

@@ -28,6 +28,16 @@ class HomeTests(TestCase):
         call_command('seed_demo', verbosity=0)
         self.assertEqual(Product.objects.get(name='Trail 45L Backpack').price_npr, 1)
 
+    def test_example_photo_is_labelled_and_credited(self):
+        p = Product.objects.get(name='Trail 45L Backpack')
+        self.assertNotContains(self.client.get('/shop/'), 'example photo')
+        p.images.create(image='products/x.jpg', description='A pack', is_sample=True,
+                        credit='Maya, CC BY 4.0', source='https://example.com/photo')
+        self.assertContains(self.client.get('/shop/'), 'example photo', count=1)
+        page = self.client.get(f'/product/{p.pk}/')
+        self.assertContains(page, 'Example photo.')
+        self.assertContains(page, '<a class="text-link" href="https://example.com/photo">Maya, CC BY 4.0</a>', html=True)
+
     def test_npr(self):
         self.assertEqual([npr(n) for n in (450, 1500, 125000)], ['NPR 450', 'NPR 1,500', 'NPR 1,25,000'])
 
