@@ -1,0 +1,30 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Himalayan Trek Gear{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  <header class="site-header"><div class="container"><a class="brand" href="{% url 'home' %}">Himalayan Trek Gear</a></div></header>
+  <nav class="site-nav" aria-label="Main">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'shop' %}">Shop</a>
+    <a href="{% url 'treks' %}">Treks</a>
+    <a href="{% url 'cart' %}">Cart ({{ cart_count }})</a>
+    <a href="{% url 'account' %}">{% if user.is_authenticated %}Account{% else %}Log in{% endif %}</a>
+  </nav>
+  <main>
+  {% for m in messages %}<p class="container notice" role="status">{{ m }}</p>{% endfor %}
+  {% block content %}{% endblock %}</main>
+  <footer id="contact"><div class="container">
+    <strong>Himalayan Trek Gear</strong>
+    {% if info %}<p class="mb-0">{{ info.address }}<br>Phone: {{ info.phone }}<br>Email: {{ info.email }}<br>{{ info.hours }}</p>
+    {% if info.is_sample %}<p class="mb-0 mt-2">These are sample contact details.</p>{% endif %}
+    {% else %}<p class="mb-0">Kathmandu, Nepal</p>{% endif %}
+  </div></footer>
+</body>
+</html>

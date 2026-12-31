@@ -1,0 +1,12 @@
+{% load money %}<div class="col-12 col-md-6 col-lg-4"><article class="product">
+  {% include 'treks/_art.html' %}
+  <h3><a href="{% url 'trek' t.pk %}">{{ t.name }}</a></h3>
+  <p class="muted">{{ t.duration_days }} days, {{ t.get_difficulty_display }}</p>
+  <p>{{ t.summary }}</p>
+  <p class="muted">Includes: {{ t.included_list|join:", " }}</p>
+  <p class="mt-auto"><strong>{{ t.price_npr|npr }}</strong> per person{% if t.is_sample %} <span class="muted">(sample price)</span>{% endif %}</p>
+  <div class="d-flex gap-2">
+    <a class="btn btn-plain flex-fill" href="{% url 'trek' t.pk %}">View Details<span class="visually-hidden">: {{ t.name }}</span></a>
+    <a class="btn btn-shop flex-fill" href="{% url 'book' t.pk %}">Book Now<span class="visually-hidden">: {{ t.name }}</span></a>
+  </div>
+</article></div>

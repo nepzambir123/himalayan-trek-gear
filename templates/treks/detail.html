@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% load money %}
+{% block title %}{{ t.name }} trek | Himalayan Trek Gear{% endblock %}
+{% block content %}
+<div class="container section">
+  <a class="text-link" href="{% url 'treks' %}">All treks</a>
+  <div class="row g-4 mt-0">
+    <div class="col-12 col-md-6">{% include 'treks/_art.html' %}</div>
+    <div class="col-12 col-md-6">
+      <h1 class="page-title">{{ t.name }}</h1>
+      <p>{{ t.duration_days }} days, {{ t.get_difficulty_display }}</p>
+      <p>{{ t.summary }}</p>
+      <p><strong class="fs-4">{{ t.price_npr|npr }}</strong> per person</p>
+      <a class="btn btn-shop" href="{% url 'book' t.pk %}">Book Now</a>
+      {% include 'treks/_sample.html' %}
+    </div>
+    <div class="col-12 col-lg-7">
+      <h2>Itinerary</h2>
+      <ol class="days">{% for d in t.days.all %}<li><h3>Day {{ d.day }}: {{ d.title }}</h3><p>{{ d.activities }}</p></li>{% endfor %}</ol>
+    </div>
+    <div class="col-12 col-lg-5">
+      <h2>Safety</h2>{{ t.safety|linebreaks }}
+      <h2>Where you stay</h2>{{ t.accommodation|linebreaks }}
+      <h2>Meals</h2>{{ t.meals|linebreaks }}
+      <h2>Transport</h2>{{ t.transportation|linebreaks }}
+      <h2>Guides</h2>{{ t.guide_services|linebreaks }}
+      <h2>Included</h2><ul>{% for x in t.included_list %}<li>{{ x }}</li>{% endfor %}</ul>
+      <h2>Not included</h2><ul>{% for x in t.excluded_list %}<li>{{ x }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

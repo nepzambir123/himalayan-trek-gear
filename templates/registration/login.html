@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Log in | Himalayan Trek Gear{% endblock %}
+{% block content %}
+<div class="container section narrow">
+  <h1 class="page-title">Log in</h1>
+  <form method="post" class="plain-fields">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+    {% include 'shop/_fields.html' %}<button class="btn btn-shop">Log in</button></form>
+  <a class="text-link mt-3" href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">New here? Create an account</a>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% load money static %}
+{% block title %}Checkout | Himalayan Trek Gear{% endblock %}
+{% block content %}
+<div class="container section narrow">
+  <h1 class="page-title">Checkout</h1>
+  {% for x in lines %}<p class="d-flex justify-content-between gap-3 mb-1"><span>{{ x.product.name }} x {{ x.quantity }}</span><span class="text-nowrap">{{ x.total|npr }}</span></p>{% endfor %}
+  <form method="post" class="mt-4">{% csrf_token %}
+    <input type="hidden" name="prices" value="{{ prices }}">
+    {% include 'shop/_fields.html' %}
+    {% if not form.payment %}<p>Payment: <strong>Cash on Delivery</strong></p>{% endif %}
+    <p class="d-flex justify-content-between fs-5"><span>Total</span><strong id="total" data-subtotal="{{ subtotal }}" aria-live="polite">{{ subtotal|npr }} + delivery</strong></p>
+    <button class="btn btn-shop w-100">Place order</button>
+  </form>
+</div>
+{{ fees|json_script:"fees" }}
+<script src="{% static 'js/checkout.js' %}"></script>
+{% endblock %}

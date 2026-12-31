@@ -1,0 +1,2 @@
+{% if t.image %}<img class="photo trek-photo" src="{{ t.image.url }}" alt="{{ t.image_description|default:t.name }}" loading="lazy">
+{% else %}<div class="photo trek-art scene-{{ t.pk|divisibleby:2|yesno:"a,b" }}{% if t.pk|divisibleby:3 %} dusk{% endif %}">{% include '_mountains.html' %}</div>{% endif %}

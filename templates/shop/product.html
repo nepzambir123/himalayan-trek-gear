@@ -1,0 +1,24 @@
+{% extends 'base.html' %}{% load money %}
+{% block title %}{{ p.name }} | Himalayan Trek Gear{% endblock %}
+{% block content %}
+<div class="container section">
+  <a class="text-link" href="{% url 'shop' %}">Back to shop</a>
+  <div class="row g-4 mt-0">
+    <div class="col-12 col-md-6">
+      {% for photo in p.images.all %}{% include 'shop/_photo.html' %}
+      {% empty %}{% include 'shop/_photo.html' with photo=None %}{% endfor %}
+    </div>
+    <div class="col-12 col-md-6">
+      <p class="muted mb-1">{{ p.category }}</p>
+      <h1 class="page-title">{{ p.name }}</h1>
+      <p class="fs-4 fw-bold">{{ p.price_npr|npr }}</p>
+      <p>{% if p.stock %}In stock{% else %}Out of stock{% endif %}</p>
+      <p>{{ p.description }}</p>
+      {{ p.details|linebreaks }}
+      {% if p.stock %}<form method="post" action="{% url 'cart_add' p.pk %}">{% csrf_token %}
+        {% include 'shop/_fields.html' with form=add_form %}
+        <button class="btn btn-shop">Add to Cart</button></form>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

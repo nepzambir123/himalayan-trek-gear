@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <h1>Gear Up for Your Next Adventure</h1>
+    <p>Explore the mountains with confidence.</p>
+    <a class="btn btn-shop" href="{% url 'shop' %}">Shop Now</a>
+  </div>
+  {% include '_mountains.html' %}
+</section>
+<section id="gear" class="container section">
+  <h2>Featured gear</h2>
+  <div class="row g-3">
+    {% for p in products %}
+    {% include 'shop/_card.html' %}
+    {% empty %}<p>No featured gear yet. Please check back soon.</p>
+    {% endfor %}
+  </div>
+</section>
+{% if treks %}<section class="container section">
+  <h2>Trekking packages</h2>
+  <div class="row g-3">{% for t in treks %}{% include 'treks/_card.html' %}{% endfor %}</div>
+  <a class="text-link mt-2" href="{% url 'treks' %}">See all treks</a>
+</section>{% endif %}
+<section id="categories" class="container section">
+  <h2>What we stock</h2>
+  <ul class="categories">{% for c in categories %}<li><a href="{% url 'shop' %}?category={{ c.pk }}">{{ c.name }}</a></li>{% endfor %}</ul>
+</section>
+{% endblock %}

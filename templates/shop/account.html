@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% load money %}
+{% block title %}My account | Himalayan Trek Gear{% endblock %}
+{% block content %}
+<div class="container section narrow">
+  <h1 class="page-title">My account</h1>
+  <h2>Orders</h2>
+  {% for o in orders %}<p class="line d-flex justify-content-between align-items-center mb-0"><a class="text-link" href="{% url 'order' o.pk %}">Order {{ o.pk }}, {{ o.created_at|date:"j M Y" }}</a><span>{{ o.get_status_display }}, {{ o.total_npr|npr }}</span></p>
+  {% empty %}<p>No orders yet.</p>{% endfor %}
+  <h2 class="mt-4">Trek bookings</h2>
+  {% for b in bookings %}<p class="line d-flex justify-content-between align-items-center gap-3 mb-0"><a class="text-link" href="{% url 'booking' b.token %}">{{ b.package_name }}, {{ b.date|date:"j M Y" }}</a><span>{{ b.get_status_display }}, {{ b.total_npr|npr }}</span></p>
+  {% empty %}<p>No bookings yet.</p>{% endfor %}
+  <h2 class="mt-4">My details</h2>
+  <form method="post">{% csrf_token %}{% include 'shop/_fields.html' %}<button class="btn btn-shop">Save details</button></form>
+  <form method="post" action="{% url 'logout' %}" class="mt-4">{% csrf_token %}<button class="btn btn-plain">Log out</button></form>
+</div>
+{% endblock %}
