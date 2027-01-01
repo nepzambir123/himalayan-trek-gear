@@ -1,15 +1,16 @@
-{% extends 'base.html' %}{% load money static %}
-{% block title %}Checkout | Himalayan Trek Gear{% endblock %}
+{% extends 'base.html' %}{% load money static i18n %}
+{% block title %}{% translate "Checkout" %} | Himalayan Trek Gear{% endblock %}
 {% block content %}
 <div class="container section narrow">
-  <h1 class="page-title">Checkout</h1>
-  {% for x in lines %}<p class="d-flex justify-content-between gap-3 mb-1"><span>{{ x.product.name }} x {{ x.quantity }}</span><span class="text-nowrap">{{ x.total|npr }}</span></p>{% endfor %}
+  <h1 class="page-title">{% translate "Checkout" %}</h1>
+  {% for x in lines %}<p class="d-flex justify-content-between gap-3 mb-1"><span>{{ x.product.name }} x {{ x.quantity }}</span><span class="text-nowrap">{% price x.total %}</span></p>{% endfor %}
+  {% if coupon %}<p class="d-flex justify-content-between gap-3 mb-1"><span>{% translate "Coupon" %} {{ coupon }}</span><span class="text-nowrap">-{{ discount|npr }}</span></p>{% endif %}
   <form method="post" class="mt-4">{% csrf_token %}
     <input type="hidden" name="prices" value="{{ prices }}">
     {% include 'shop/_fields.html' %}
-    {% if not form.payment %}<p>Payment: <strong>Cash on Delivery</strong></p>{% endif %}
-    <p class="d-flex justify-content-between fs-5"><span>Total</span><strong id="total" data-subtotal="{{ subtotal }}" aria-live="polite">{{ subtotal|npr }} + delivery</strong></p>
-    <button class="btn btn-shop w-100">Place order</button>
+    {% if not form.payment %}<p>{% translate "Payment" %}: <strong>{% translate "Cash on Delivery" %}</strong></p>{% endif %}
+    <p class="d-flex justify-content-between fs-5"><span>{% translate "Total" %}</span><strong id="total" data-subtotal="{{ subtotal }}" data-rate="{{ usd_rate }}" data-plus="{% translate "delivery" %}" aria-live="polite">{% price subtotal %} + {% translate "delivery" %}</strong></p>
+    <button class="btn btn-shop w-100">{% translate "Place order" %}</button>
   </form>
 </div>
 {{ fees|json_script:"fees" }}

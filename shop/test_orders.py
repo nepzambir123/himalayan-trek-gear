@@ -98,7 +98,8 @@ class OrderTests(TestCase):
         o = Order.objects.get()
         self.client.force_login(User.objects.create_superuser('boss'))
         form = {'name': 'Maya', 'phone': '9800000000', 'address': 'Patan', 'status': 'cancelled',
-                'items-TOTAL_FORMS': 1, 'items-INITIAL_FORMS': 1, 'items-0-id': o.items.get().pk, 'items-0-order': o.pk}
+                'items-TOTAL_FORMS': 1, 'items-INITIAL_FORMS': 1, 'items-0-id': o.items.get().pk, 'items-0-order': o.pk,
+                'payments-TOTAL_FORMS': 0, 'payments-INITIAL_FORMS': 0}
         for _ in range(2):
             self.assertEqual(self.client.post(f'/admin/shop/order/{o.pk}/change/', form).status_code, 302)
         o.refresh_from_db()

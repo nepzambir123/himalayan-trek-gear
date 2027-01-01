@@ -1,13 +1,15 @@
-{% load money %}<div class="col-12 col-md-6 col-lg-4"><article class="product">
-  {% include 'shop/_photo.html' with photo=p.cover %}
-  <p class="muted mb-1">{{ p.category }}{% if p.cover.is_sample %} (example photo){% endif %}</p>
+{% load money i18n %}<div class="col-12 col-sm-6 col-lg-4"><article class="product">
+  <div class="card-media square">{% include 'shop/_photo.html' with photo=p.cover %}{% if p.percent_off %}<p class="tag">{{ p.percent_off }}% {% translate "off" %}</p>{% endif %}</div>
+  {% include 'shop/_wish.html' with icon_only=True %}
+  <p class="muted mb-1">{{ p.category }}{% if p.cover.is_sample %} ({% translate "example photo" %}){% endif %}</p>
   <h3><a href="{% url 'product' p.pk %}">{{ p.name }}</a></h3>
+  {% if p.rating_count %}<p class="stars mb-1"><span aria-hidden="true">{{ p.rating|stars }}</span> <span class="muted">{{ p.rating|floatformat:1 }} ({{ p.rating_count }})</span></p>{% endif %}
   <p>{{ p.description }}</p>
   <div class="d-flex justify-content-between align-items-baseline mt-auto">
-    <strong>{{ p.price_npr|npr }}</strong>
-    <span class="muted">{% if p.stock %}In stock{% else %}Out of stock{% endif %}</span>
+    <strong class="price">{% if p.percent_off %}<s class="old-price">{{ p.price_npr|npr }}</s> {% endif %}{% price p.price_now %}</strong>
+    <span class="muted">{% if p.stock %}{% translate "In stock" %}{% else %}{% translate "Out of stock" %}{% endif %}</span>
   </div>
-  {% if not p.stock %}{% elif p.sizes or p.colours %}<a class="btn btn-shop mt-3" href="{% url 'product' p.pk %}">Choose options</a>
+  {% if not p.stock %}{% elif p.sizes or p.colours %}<a class="btn btn-shop mt-3" href="{% url 'product' p.pk %}">{% translate "Choose options" %}<span class="visually-hidden">: {{ p.name }}</span></a>
   {% else %}<form method="post" action="{% url 'cart_add' p.pk %}" class="mt-3">{% csrf_token %}<input type="hidden" name="quantity" value="1">
-    <button class="btn btn-shop w-100">Add to Cart<span class="visually-hidden">: {{ p.name }}</span></button></form>{% endif %}
+    <button class="btn btn-shop w-100">{% translate "Add to Cart" %}<span class="visually-hidden">: {{ p.name }}</span></button></form>{% endif %}
 </article></div>

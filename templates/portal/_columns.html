@@ -1,0 +1,8 @@
+{% if chart.any %}
+<div class="columns-chart">
+  <div class="ticks" aria-hidden="true">{% for t in chart.ticks %}<span>{{ t }}</span>{% endfor %}</div>
+  <ul class="columns">
+    {% for p in chart.points %}<li tabindex="0" aria-label="{{ p.label }}: {{ p.text }}"><span class="column" style="height:{{ p.height|stringformat:'.2f' }}%"></span><span class="tip" aria-hidden="true"><b>{{ p.text }}</b>{{ p.label }}</span>{% if p.show %}<span class="x" aria-hidden="true">{{ p.label }}</span>{% endif %}</li>{% endfor %}
+  </ul>
+</div>
+{% else %}<p class="empty">Nothing to show for these dates yet.</p>{% endif %}

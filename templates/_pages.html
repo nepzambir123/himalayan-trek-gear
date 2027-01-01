@@ -1,0 +1,4 @@
+{% load i18n %}{% if rows.has_other_pages %}<nav class="d-flex gap-3 align-items-center mt-4" aria-label="{% translate "Pages" %}">
+  {% if rows.has_previous %}<a class="text-link" href="{% querystring page=rows.previous_page_number %}">{% translate "Previous" %}</a>{% endif %}
+  <span>{% translate "Page" %} {{ rows.number }} / {{ rows.paginator.num_pages }}</span>
+  {% if rows.has_next %}<a class="text-link" href="{% querystring page=rows.next_page_number %}">{% translate "Next" %}</a>{% endif %}</nav>{% endif %}

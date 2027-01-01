@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}{% translate "Blog and travel guides" %} | Himalayan Trek Gear{% endblock %}
+{% block description %}{% translate "Trekking guides, packing advice and travel information for Nepal." %}{% endblock %}
+{% block content %}
+<div class="container section">
+  <h1 class="page-title">{% translate "Blog and travel guides" %}</h1>
+  <nav class="chips" aria-label="{% translate "Category" %}"><a href="{% url 'blog' %}"{% if not category %} aria-current="true"{% endif %}>{% translate "All" %}</a>{% for value, label in categories %}<a href="?category={{ value }}"{% if category == value %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+  <form class="search-line" role="search">{% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}<input class="form-control" name="q" value="{{ q }}" maxlength="80" aria-label="{% translate "Search the blog" %}" placeholder="{% translate "Search the blog" %}"><button class="btn btn-shop">{% translate "Search" %}</button></form>
+  <div class="row g-4">{% for post in posts %}{% include 'website/_post.html' %}{% empty %}<p>{% translate "No posts found." %}</p>{% endfor %}</div>
+  {% include '_pages.html' with rows=posts %}
+</div>
+{% endblock %}

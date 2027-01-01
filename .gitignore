@@ -4,3 +4,6 @@ db.sqlite3
 !.env.example
 media/
 .venv/
+
+backups/
+staticfiles/

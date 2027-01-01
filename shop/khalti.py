@@ -8,7 +8,8 @@ from urllib.request import Request, urlopen
 
 from django.conf import settings
 
-from .models import Order
+from . import payments
+from .models import Order, Payment
 
 SANDBOX = 'https://dev.khalti.com/api/v2/epayment/'
 CAN_RETRY = {'Expired', 'User canceled'}  # nothing was paid and the link is finished
@@ -49,9 +50,11 @@ def check(order):
     if not right:
         log.warning('Order %s: Khalti payment needs checking, status %s', order.pk, status)
     # Only an unpaid order changes, so a repeated check cannot undo a payment.
-    Order.objects.filter(pk=order.pk, pidx=order.pidx).exclude(payment_status=Order.Payment.PAID).update(
-        **({'payment_status': Order.Payment.PAID, 'transaction_id': body['transaction_id']} if right
-           else {'payment_status': Order.Payment.REVIEW}))
+    waiting = Order.objects.filter(pk=order.pk, pidx=order.pidx)
+    if right:
+        payments.online(order, Payment.Method.KHALTI, body['transaction_id'], waiting, transaction_id=body['transaction_id'])
+    else:
+        waiting.exclude(payment_status__in=[Order.Payment.PAID, Order.Payment.REFUNDED]).update(payment_status=Order.Payment.REVIEW)
     return status
 
 

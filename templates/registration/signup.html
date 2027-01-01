@@ -1,9 +1,9 @@
-{% extends 'base.html' %}
-{% block title %}Create account | Himalayan Trek Gear{% endblock %}
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}{% translate "Create account" %} | Himalayan Trek Gear{% endblock %}
 {% block content %}
-<div class="container section narrow">
-  <h1 class="page-title">Create an account</h1>
+<div class="container section narrow auth"><div class="panel">
+  <h1 class="page-title">{% translate "Create an account" %}</h1>
   <form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
-    {% include 'shop/_fields.html' %}<button class="btn btn-shop">Create account</button></form>
-</div>
+    {% include 'shop/_fields.html' %}<button class="btn btn-shop">{% translate "Create account" %}</button></form>
+</div></div>
 {% endblock %}

@@ -1,0 +1,21 @@
+{% extends "admin/base_site.html" %}
+{% block bodyclass %}{{ block.super }} portal-page{% endblock %}
+{% block breadcrumbs %}<ol class="breadcrumbs"><li><a href="{% url 'admin:index' %}">Dashboard</a></li><li aria-current="page">Reports</li></ol>{% endblock %}
+{% block content %}
+<div id="content-main">
+  <nav class="tabs" aria-label="Reports">{% for key, label in report_links.items %}<a href="{% url 'admin:report' key %}?{{ request.GET.urlencode }}"{% if key == kind %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+  <form method="get" class="report-form module">
+    {% if has_periods %}<p>{{ form.each.label_tag }}{{ form.each }}</p>{% else %}<input type="hidden" name="each" value="{{ form.each.value }}">{% endif %}
+    <p>{{ form.start.label_tag }}{{ form.start }}</p><p>{{ form.end.label_tag }}{{ form.end }}</p>
+    <button class="button default">Show</button>
+    {% if report %}<span class="exports"><button class="button" name="file" value="excel">Excel</button><button class="button" name="file" value="pdf">PDF</button></span>{% endif %}
+    {{ form.non_field_errors }}{{ form.each.errors }}{{ form.start.errors }}{{ form.end.errors }}
+  </form>
+  {% if report %}
+  <p class="report-note">{{ report.note }}</p>
+  {% if chart %}<section class="module"><h2>{{ report.chart_title }}</h2>{% include "portal/_columns.html" %}</section>{% endif %}
+  {% if bars %}<section class="module"><h2>Top {{ bars|length }}</h2>{% include "portal/_bars.html" %}</section>{% endif %}
+  <section class="module">{% include "portal/_table.html" %}</section>
+  {% endif %}
+</div>
+{% endblock %}

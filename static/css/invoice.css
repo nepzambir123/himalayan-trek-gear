@@ -1,0 +1,12 @@
+:root { --ink: #22292b; --quiet: #526064; --brand: #1b5e3f; --line: #cbd5cf; --paper: #ffffff; --desk: #f3f6f4; }
+body { margin: 0; padding: 24px 16px; background: var(--desk); color: var(--ink); font: 16px/1.5 system-ui, "Nirmala UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 40px; background: var(--paper); border-radius: 12px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-bottom: 16px; border-bottom: 3px solid var(--brand); }
+.logo { width: 40px; fill: var(--brand); display: block; } .shop { font-size: 1.25rem; }
+h1 { margin: 0; color: var(--brand); } .right { text-align: right; } .quiet { color: var(--quiet); }
+table { width: 100%; margin: 24px 0; border-collapse: collapse; } th, td { padding: 10px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+th:first-child, td:first-child { text-align: left; } tfoot th:first-child { text-align: right; } tfoot { font-weight: 700; } .light, .light th { font-weight: 400; color: var(--quiet); }
+.no-print { max-width: 760px; margin: 0 auto 16px; text-align: right; }
+button { min-height: 44px; padding: 8px 20px; border: 0; border-radius: 8px; background: var(--brand); color: var(--paper); font: inherit; font-weight: 600; cursor: pointer; }
+@media (max-width: 600px) { main { padding: 20px; } th, td { padding: 8px 3px; font-size: .875rem; } }
+@media print { .no-print { display: none; } body { padding: 0; background: none; } main { padding: 0; max-width: none; } }

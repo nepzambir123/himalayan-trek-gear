@@ -1,0 +1,10 @@
+{% extends "admin/base_site.html" %}
+{% block bodyclass %}{{ block.super }} portal-page{% endblock %}
+{% block breadcrumbs %}<ol class="breadcrumbs"><li><a href="{% url 'admin:index' %}">Dashboard</a></li><li aria-current="page">Database backup</li></ol>{% endblock %}
+{% block content %}
+<div id="content-main"><section class="module padded">
+  <p>This downloads everything in the database: products, orders, bookings, payments, customers and staff.</p>
+  <p><strong>Keep the file private.</strong> It holds customer details. Photos are not inside it, so copy the <code>media</code> folder too.</p>
+  <form method="post">{% csrf_token %}<button class="button default">Download backup</button></form>
+</section></div>
+{% endblock %}

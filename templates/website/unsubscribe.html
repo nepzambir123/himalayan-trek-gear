@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}Newsletter | Himalayan Trek Gear{% endblock %}
+{% block content %}
+<div class="container section narrow">
+  <h1 class="page-title">{% translate "Leave the newsletter" %}</h1>
+  <p>{% translate "Stop sending our newsletter to this address?" %} {{ subscriber.email }}</p>
+  <form method="post">{% csrf_token %}<button class="btn btn-shop">{% translate "Stop the newsletter" %}</button></form>
+</div>
+{% endblock %}

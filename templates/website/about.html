@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% load i18n static %}
+{% block title %}{% translate "About Us" %} | Himalayan Trek Gear{% endblock %}
+{% block description %}{% translate "Who we are, how we run treks in Nepal and the people behind Himalayan Trek Gear." %}{% endblock %}
+{% block content %}
+<section class="page-hero"><img src="{% if page.image %}{{ page.image.url }}{% else %}{% static 'img/hero.jpg' %}{% endif %}" alt="{{ page.image_description }}"><div class="container"><h1>{{ page.title|default:"About us" }}</h1></div></section>
+<div class="container section">
+  <div class="intro">{% if page %}{{ page.body|linebreaks }}{% else %}<p>{% translate "Himalayan Trek Gear arranges treks in Nepal and sells trekking equipment in Kathmandu." %}</p>{% endif %}</div>
+  {% if page.mission or page.vision %}<div class="two-up">{% if page.mission %}<section class="panel"><h2>{% translate "Our mission" %}</h2>{{ page.mission|linebreaks }}</section>{% endif %}{% if page.vision %}<section class="panel"><h2>{% translate "Our vision" %}</h2>{{ page.vision|linebreaks }}</section>{% endif %}</div>{% endif %}
+  {% if page.experience %}<section class="mt-5 intro"><h2>{% translate "Our trekking experience" %}</h2>{{ page.experience|linebreaks }}</section>{% endif %}
+  {% if page.achievement_list %}<section class="mt-5"><h2>{% translate "What we have achieved" %}</h2><ul class="ticks">{% for x in page.achievement_list %}<li>{{ x }}</li>{% endfor %}</ul></section>{% endif %}
+  {% if guides %}<section class="mt-5"><h2>{% translate "Our guides" %}</h2><ul class="people">{% for g in guides %}<li>{% if g.photo %}<img src="{{ g.photo.url }}" alt="{{ g.name }}" loading="lazy">{% endif %}<h3>{{ g.name }}</h3>{% if g.languages %}<p class="muted">{{ g.languages }}</p>{% endif %}{{ g.about|linebreaks }}</li>{% endfor %}</ul></section>{% endif %}
+  {% if team %}<section class="mt-5"><h2>{% translate "Our team" %}</h2><ul class="people">{% for m in team %}<li>{% if m.photo %}<img src="{{ m.photo.url }}" alt="{{ m.name }}" loading="lazy">{% endif %}<h3>{{ m.name }}</h3><p class="muted">{{ m.role }}</p>{{ m.about|linebreaks }}</li>{% endfor %}</ul></section>{% endif %}
+</div>
+{% include 'website/_why.html' %}
+<div class="container section"><p class="intro">{% translate "Got a mountain in mind? Tell us about it." %}</p><a class="btn btn-shop" href="{% url 'contact' %}">{% translate "Contact Us" %}</a></div>
+{% endblock %}

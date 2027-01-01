@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% load i18n money %}
+{% block title %}{% translate "Trekking destinations in Nepal" %} | Himalayan Trek Gear{% endblock %}
+{% block description %}{% translate "Trekking regions of Nepal and the treks we run in each one, with days, difficulty and prices." %}{% endblock %}
+{% block content %}
+<div class="container section">
+  <h1 class="page-title mb-3">{% translate "Trekking destinations" %}</h1>
+  <p class="intro mb-4">{% translate "Five regions, each with its own kind of magic. Which one is calling you?" %}</p>
+  {% for d in destinations %}
+  <section class="region" id="{{ d.slug }}">
+    <a class="region-photo" href="{% url 'destination' d.slug %}" aria-label="{{ d.name }}">{% if d.image %}<img src="{{ d.image.url }}" alt="{{ d.image_description }}" loading="lazy">{% endif %}</a>
+    <div class="region-text"><h2><a href="{% url 'destination' d.slug %}">{{ d.name }}</a></h2><p>{{ d.summary }}</p>
+      {% if d.best_season %}<p class="muted">{% translate "Best season:" %} {{ d.best_season }}</p>{% endif %}
+      <ul class="trek-rows">{% for t in d.shown %}{% include 'treks/_row.html' %}{% endfor %}</ul></div>
+  </section>
+  {% endfor %}
+  {% if others %}<h2 class="mt-5">{% if destinations %}{% translate "More treks" %}{% else %}{% translate "Treks" %}{% endif %}</h2><ul class="trek-rows">{% for t in others %}{% include 'treks/_row.html' %}{% endfor %}</ul>{% endif %}
+</div>
+{% endblock %}

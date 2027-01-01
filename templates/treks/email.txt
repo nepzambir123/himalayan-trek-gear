@@ -1,0 +1,20 @@
+{% load money %}{% autoescape off %}Namaste {{ b.name }},
+
+{% if what == 'received' %}Thank you. We have your booking request. It is not confirmed yet. We will check the date and contact you.{% elif what == 'confirmed' %}Good news. Your trek is confirmed.{% elif what == 'cancelled' %}Your trek booking is now cancelled. If you did not expect this, please contact us.{% else %}We have changed your booking. Please check the details below.{% endif %}
+
+Booking number: {{ b.pk }}
+Trek: {{ b.package_name }}
+Dates: {{ b.date|date:"j F Y" }} to {{ b.last_day|date:"j F Y" }}
+People: {{ b.people }}
+Price: {% if b.is_group %}Group package, one fixed price{% else %}{{ b.price_npr|npr }} per person{% endif %}
+Total: {{ b.total_npr|npr }}
+{% if b.advance_npr and what != 'cancelled' and not b.paid_npr %}Advance{% if what != 'confirmed' %} after we confirm{% endif %}: {{ b.advance_npr|npr }}
+{% endif %}{% if b.special_requests %}Your requests: {{ b.special_requests }}
+{% endif %}
+See your booking: {{ link }}
+Anyone with this address can see your booking, so please keep it private.
+
+Himalayan Trek Gear{% if shop %}
+{{ shop.phone }}
+{{ shop.email }}{% endif %}
+{% endautoescape %}

@@ -2,10 +2,10 @@
 const fees = JSON.parse(document.getElementById('fees').textContent);
 const total = document.getElementById('total');
 const area = document.getElementById('id_area');
-const money = (n) => 'NPR ' + n.toLocaleString('en-IN');
+const money = (n) => '$' + Math.round(n / total.dataset.rate).toLocaleString('en-US') + ' (NPR ' + n.toLocaleString('en-IN') + ')';
 function showTotal() {
   const subtotal = Number(total.dataset.subtotal);
-  total.textContent = area.value in fees ? money(subtotal + fees[area.value]) : money(subtotal) + ' + delivery';
+  total.textContent = area.value in fees ? money(subtotal + fees[area.value]) : money(subtotal) + ' + ' + total.dataset.plus;
 }
 area.addEventListener('change', showTotal);
 showTotal();

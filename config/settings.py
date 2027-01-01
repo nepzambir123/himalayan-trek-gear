@@ -11,7 +11,13 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 import os
+import sys
 from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
+from django.utils.translation import gettext_lazy as _
+
+from .database import is_ready, supabase
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -23,7 +29,17 @@ if (BASE_DIR / '.env.local').exists():
         if found and not name.strip().startswith('#'):
             os.environ.setdefault(name.strip(), value.strip())
 
+TESTING = 'test' in sys.argv
+
+# Supabase login and photo storage. Each one starts when its key is filled in. Tests never use them.
+SUPABASE_URL = '' if TESTING else os.environ.get('SUPABASE_URL', '').rstrip('/')
+SUPABASE_PUBLISHABLE_KEY = os.environ.get('SUPABASE_PUBLISHABLE_KEY', '')
+SUPABASE_SECRET_KEY = os.environ.get('SUPABASE_SECRET_KEY', '')  # full access: never put it in a page or in Git
+SUPABASE_AUTH = bool(SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY)
+
 KHALTI_SECRET_KEY = os.environ.get('KHALTI_SECRET_KEY', '')  # sandbox key; empty hides Khalti
+ESEWA_SECRET_KEY = os.environ.get('ESEWA_SECRET_KEY', '')  # sandbox key; empty hides eSewa
+ESEWA_PRODUCT_CODE = os.environ.get('ESEWA_PRODUCT_CODE', 'EPAYTEST')
 
 
 # Quick-start development settings - unsuitable for production
@@ -33,27 +49,40 @@ KHALTI_SECRET_KEY = os.environ.get('KHALTI_SECRET_KEY', '')  # sandbox key; empt
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'local-only-not-for-production')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Online, set DJANGO_DEBUG=off, DJANGO_SECRET_KEY and DJANGO_HOSTS=example.com,www.example.com
+DEBUG = os.environ.get('DJANGO_DEBUG', 'on').lower() not in ('off', 'false', '0', 'no')
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get('DJANGO_HOSTS', '').split(',') if h.strip()]
+
+if not DEBUG:
+    if SECRET_KEY == 'local-only-not-for-production':
+        raise ImproperlyConfigured('Set DJANGO_SECRET_KEY before turning debug off.')
+    CSRF_TRUSTED_ORIGINS = [f'https://{h}' for h in ALLOWED_HOSTS]
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https') if os.environ.get('DJANGO_BEHIND_PROXY') else None
+    SECURE_SSL_REDIRECT = SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 60 * 60 * 24  # one day. Raise it once https has worked for a while
 
 
 # Application definition
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
+    'portal.admin_config.PortalAdminConfig',  # Django's admin with our own menu, dashboard and reports
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sitemaps',
     'shop',
     'treks',
+    'website',
+    'portal',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'config.middleware.SiteLocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -94,6 +123,11 @@ DATABASES = {
     }
 }
 
+# Supabase is used when its address is in .env.local. Tests always use SQLite, never the live shop.
+SUPABASE_DB = os.environ.get('SUPABASE_DB_URL', ''), os.environ.get('SUPABASE_DB_PASSWORD', '')
+if is_ready(*SUPABASE_DB) and not TESTING:
+    DATABASES = {'default': supabase(*SUPABASE_DB), 'sqlite': DATABASES['default']}
+
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
@@ -117,7 +151,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'en'
+LANGUAGES = [('en', _('English')), ('ne', _('Nepali'))]
+LOCALE_PATHS = [BASE_DIR / 'locale']
 
 TIME_ZONE = 'Asia/Kathmandu'
 
@@ -136,15 +172,25 @@ LOGOUT_REDIRECT_URL = 'home'
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # collectstatic puts the files here for the web server
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+STORAGES = {
+    'default': {'BACKEND': 'shop.storage.SupabaseStorage' if SUPABASE_URL and SUPABASE_SECRET_KEY
+                else 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'config.static.VersionedStorage'},
+}
 
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+# Without a mail server in .env.local, emails are only printed where the site is running.
+MAIL_HOST = os.environ.get('MAIL_HOST', '')
+MAIL_READY = bool(MAIL_HOST)
+MAILERS = {'default': {
+    'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+    'OPTIONS': {'host': MAIL_HOST, 'port': int(os.environ.get('MAIL_PORT') or 587), 'username': os.environ.get('MAIL_USER', ''),
+                'password': os.environ.get('MAIL_PASSWORD', ''), 'use_tls': True, 'timeout': 10},
+} if MAIL_READY else {'BACKEND': 'django.core.mail.backends.console.EmailBackend'}}
+DEFAULT_FROM_EMAIL = os.environ.get('MAIL_FROM') or os.environ.get('MAIL_USER') or 'bookings@localhost'

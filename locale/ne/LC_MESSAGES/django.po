@@ -1,0 +1,1175 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: ne\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%(name)s added to your cart."
+msgstr "%(name)s तपाईंको कार्टमा थपियो।"
+
+msgid "%(name)s is off your wishlist."
+msgstr "%(name)s मनपर्ने सूचीबाट हटाइयो।"
+
+msgid "%(name)s is on your wishlist."
+msgstr "%(name)s मनपर्ने सूचीमा राखियो।"
+
+msgid "%(name)s is out of stock. Please remove it."
+msgstr "%(name)s स्टकमा छैन। कृपया हटाउनुहोस्।"
+
+msgid "Save your dates for free. You pay only after we confirm your trek."
+msgstr "मिति निःशुल्क अनुरोध गर्नुहोस्। हामीले पदयात्रा पक्का गरेपछि मात्र भुक्तानी गर्नुहोस्।"
+
+msgid "A guide only. Mountain weather changes fast."
+msgstr "यो अनुमान मात्र हो। हिमालको मौसम छिट्टै बदलिन्छ।"
+
+msgid "About Us"
+msgstr "हाम्रो बारेमा"
+
+msgid "About this trek"
+msgstr "यो पदयात्राको बारेमा"
+
+msgid "Add to Cart"
+msgstr "कार्टमा थप्नुहोस्"
+
+msgid "Add to wishlist"
+msgstr "मनपर्ने सूचीमा राख्नुहोस्"
+
+msgid "Address"
+msgstr "ठेगाना"
+
+msgid "Address and nearest landmark"
+msgstr "ठेगाना र नजिकको चिनारी"
+
+msgid "Advance to pay"
+msgstr "तिर्नुपर्ने अग्रिम रकम"
+
+msgid "Adventure"
+msgstr "साहसिक"
+
+msgid "Adventure stories"
+msgstr "साहसिक कथाहरू"
+
+msgid "After discount"
+msgstr "छुटपछि"
+
+msgid "All"
+msgstr "सबै"
+
+msgid "All destinations"
+msgstr "सबै गन्तव्य"
+
+msgid "All my orders"
+msgstr "मेरा सबै अर्डर"
+
+msgid "All posts"
+msgstr "सबै लेख"
+
+msgid "All treks"
+msgstr "सबै पदयात्रा"
+
+msgid "Approved"
+msgstr "स्वीकृत"
+
+msgid "Ask about a route, a date or a size. We reply by email or phone."
+msgstr "बाटो, मिति वा साइजबारे सोध्नुहोस्। हामी इमेल वा फोनबाट जवाफ दिन्छौं।"
+
+msgid "Available dates"
+msgstr "उपलब्ध मितिहरू"
+
+msgid "Back to details"
+msgstr "विवरणमा फर्कनुहोस्"
+
+msgid "Back to shop"
+msgstr "पसलमा फर्कनुहोस्"
+
+msgid "Being checked"
+msgstr "जाँच हुँदैछ"
+
+msgid "Best rated"
+msgstr "उत्कृष्ट मूल्याङ्कन"
+
+msgid "Best season"
+msgstr "उपयुक्त मौसम"
+
+msgid "Best season:"
+msgstr "उपयुक्त मौसम:"
+
+msgid "Best-selling trekking gear"
+msgstr "धेरै बिक्री भएका सामग्री"
+
+msgid "Blog"
+msgstr "ब्लग"
+
+msgid "Blog and travel guides"
+msgstr "ब्लग र यात्रा जानकारी"
+
+msgid "Book Now"
+msgstr "अहिले बुक गर्नुहोस्"
+
+msgid "Book as a group"
+msgstr "समूहमा बुक गर्नुहोस्"
+
+msgid "Book first, pay later"
+msgstr "पहिले बुक, पछि भुक्तानी"
+
+msgid "Book your trek"
+msgstr "आफ्नो पदयात्रा बुक गर्नुहोस्"
+
+msgid "Booking"
+msgstr "बुकिङ"
+
+msgid "Booking cancelled"
+msgstr "बुकिङ रद्द भयो"
+
+msgid "Booking request received"
+msgstr "बुकिङ अनुरोध प्राप्त भयो"
+
+msgid "Browse gear"
+msgstr "सामग्री हेर्नुहोस्"
+
+msgid "Call, write or visit Himalayan Trek Gear in Kathmandu."
+msgstr "काठमाडौंको Himalayan Trek Gear मा फोन गर्नुहोस्, लेख्नुहोस् वा भेट्न आउनुहोस्।"
+
+msgid "Camping"
+msgstr "क्याम्पिङ"
+
+msgid "Cancelled"
+msgstr "रद्द"
+
+msgid "Cash on Delivery"
+msgstr "सामान पाएपछि नगद भुक्तानी"
+
+msgid "Category"
+msgstr "वर्ग"
+
+msgid "Challenging"
+msgstr "कठिन"
+
+msgid "Change password"
+msgstr "पासवर्ड बदल्नुहोस्"
+
+msgid "Change your review"
+msgstr "आफ्नो समीक्षा बदल्नुहोस्"
+
+msgid "Chat with us on WhatsApp"
+msgstr "WhatsApp मा कुरा गर्नुहोस्"
+
+msgid "Check a date and price"
+msgstr "मिति र मूल्य हेर्नुहोस्"
+
+msgid "Check the fields marked on this page to see a price."
+msgstr "मूल्य हेर्न यस पृष्ठमा देखाइएका विवरण सच्याउनुहोस्।"
+
+msgid "Checkout"
+msgstr "अर्डर पूरा गर्नुहोस्"
+
+msgid "Choose"
+msgstr "छान्नुहोस्"
+
+msgid "Choose a date from tomorrow up to two years ahead."
+msgstr "भोलिदेखि दुई वर्षभित्रको मिति छान्नुहोस्।"
+
+msgid "Choose a price"
+msgstr "मूल्य छान्नुहोस्"
+
+msgid "Choose a quantity from 1 to %(most)s."
+msgstr "१ देखि %(most)s सम्मको सङ्ख्या छान्नुहोस्।"
+
+msgid "Choose a trek and your group size. The price changes as you go."
+msgstr "पदयात्रा र समूहको सङ्ख्या छान्नुहोस्। मूल्य आफैं बदलिन्छ।"
+
+msgid "Choose options"
+msgstr "विकल्प छान्नुहोस्"
+
+msgid "Pick your mountain, then pick up the boots, bag and warm layers for it under one roof."
+msgstr "हिमाल रोज्नुहोस्, अनि जुत्ता, झोला र न्यानो लुगा एउटै छानामुनि पाउनुहोस्।"
+
+msgid "Clear"
+msgstr "खाली गर्नुहोस्"
+
+msgid "Close"
+msgstr "बन्द गर्नुहोस्"
+
+msgid "Closed dates"
+msgstr "बन्द रहने मिति"
+
+msgid "Cloudy"
+msgstr "बादल"
+
+msgid "Colour"
+msgstr "रङ"
+
+msgid "Company"
+msgstr "कम्पनी"
+
+msgid "Compare trekking packages in Nepal by price, days and difficulty. Pay per person or one fixed group price."
+msgstr "नेपालका पदयात्रा प्याकेज मूल्य, दिन र कठिनाइ अनुसार तुलना गर्नुहोस्। प्रतिव्यक्ति वा समूहको एउटै मूल्य तिर्नुहोस्।"
+
+msgid "Completed"
+msgstr "सम्पन्न"
+
+msgid "Confirmed"
+msgstr "पक्का भयो"
+
+msgid "Contact Us"
+msgstr "सम्पर्क"
+
+msgid "Country"
+msgstr "देश"
+
+msgid "Coupon"
+msgstr "कुपन"
+
+msgid "Coupon code"
+msgstr "कुपन कोड"
+
+msgid "Coupon discount"
+msgstr "कुपन छुट"
+
+msgid "Create account"
+msgstr "खाता बनाउनुहोस्"
+
+msgid "Create an account"
+msgstr "खाता बनाउनुहोस्"
+
+msgid "Currency"
+msgstr "मुद्रा"
+
+msgid "Customer reviews"
+msgstr "ग्राहक समीक्षा"
+
+msgid "Dates"
+msgstr "मिति"
+
+msgid "Day"
+msgstr "दिन"
+
+msgid "Deliver to"
+msgstr "पुर्‍याउने ठेगाना:"
+
+msgid "Delivered"
+msgstr "पुर्‍याइयो"
+
+msgid "Delivery"
+msgstr "डेलिभरी"
+
+msgid "Delivery area"
+msgstr "डेलिभरी क्षेत्र"
+
+msgid "Delivery is added at checkout."
+msgstr "डेलिभरी शुल्क अर्डर पूरा गर्दा थपिन्छ।"
+
+msgid "Destinations"
+msgstr "गन्तव्यहरू"
+
+msgid "Did not find your answer?"
+msgstr "जवाफ भेटिएन?"
+
+msgid "Difficulty"
+msgstr "कठिनाइ"
+
+msgid "Discover the Himalayas. Experience the Adventure."
+msgstr "हिमाललाई चिन्नुहोस्। साहसिक यात्रा अनुभव गर्नुहोस्।"
+
+msgid "Dollar prices are a guide, at $1 = NPR %(rate)s. You pay in Nepalese rupees."
+msgstr "डलरको मूल्य अनुमानित हो, $1 = NPR %(rate)s। भुक्तानी नेपाली रुपैयाँमा हुन्छ।"
+
+msgid "Drizzle"
+msgstr "सिमसिम पानी"
+
+msgid "Duration"
+msgstr "अवधि"
+
+msgid "Easy"
+msgstr "सजिलो"
+
+msgid "Email"
+msgstr "इमेल"
+
+msgid "Email address"
+msgstr "इमेल ठेगाना"
+
+msgid "English"
+msgstr "अङ्ग्रेजी"
+
+msgid "Enter a 10-digit mobile number starting with 9."
+msgstr "९ बाट सुरु हुने १० अङ्कको मोबाइल नम्बर लेख्नुहोस्।"
+
+msgid "Enter a valid phone number."
+msgstr "सही फोन नम्बर लेख्नुहोस्।"
+
+msgid "Equipment guides"
+msgstr "सामग्री जानकारी"
+
+msgid "Everest, Mustang..."
+msgstr "Everest, Mustang..."
+
+msgid "See the full price per person, or one fixed price for your whole group, before you ever pick up the phone."
+msgstr "फोन गर्नुअघि नै प्रतिव्यक्ति पूरा मूल्य वा पूरै समूहको एउटै मूल्य हेर्नुहोस्।"
+
+msgid "Example photo. The item you receive will look different."
+msgstr "नमुना तस्बिर। तपाईंले पाउने सामान फरक देखिनेछ।"
+
+msgid "Explore"
+msgstr "हेर्नुहोस्"
+
+msgid "Explore Nepal's beautiful mountains with professional trekking services and quality adventure equipment."
+msgstr "व्यावसायिक पदयात्रा सेवा र गुणस्तरीय सामग्रीसँग नेपालका सुन्दर हिमाल घुम्नुहोस्।"
+
+msgid "Explore Trekking"
+msgstr "पदयात्रा हेर्नुहोस्"
+
+msgid "Featured trekking gear"
+msgstr "छानिएका पदयात्रा सामग्री"
+
+msgid "Featured trekking packages"
+msgstr "छानिएका पदयात्रा प्याकेज"
+
+msgid "Find a trek"
+msgstr "पदयात्रा खोज्नुहोस्"
+
+msgid "Fog"
+msgstr "कुहिरो"
+
+msgid "Food needs, allergies, health or anything else we should know"
+msgstr "खाना, एलर्जी, स्वास्थ्य वा हामीले जान्नुपर्ने अन्य कुरा"
+
+msgid "For 1 to %(most)s people. The total is this price times the number of trekkers."
+msgstr "१ देखि %(most)s जनाका लागि। जम्मा रकम यो मूल्यलाई यात्रुको सङ्ख्याले गुणन गरेर आउँछ।"
+
+msgid "Forgot your password?"
+msgstr "पासवर्ड बिर्सनुभयो?"
+
+msgid "From our blog"
+msgstr "हाम्रो ब्लगबाट"
+
+msgid "Full name"
+msgstr "पूरा नाम"
+
+msgid "Gallery"
+msgstr "ग्यालरी"
+
+msgid "Gear"
+msgstr "सामग्री"
+
+msgid "Get our newsletter"
+msgstr "हाम्रो समाचारपत्र पाउनुहोस्"
+
+msgid "Getting there"
+msgstr "कसरी पुग्ने"
+
+msgid "Group of about"
+msgstr "समूह, करिब"
+
+msgid "Group package"
+msgstr "समूह प्याकेज"
+
+msgid "Guides"
+msgstr "गाइड"
+
+msgid "Got a mountain in mind? Tell us about it."
+msgstr "मनमा कुनै हिमाल छ? हामीलाई भन्नुहोस्।"
+
+msgid "High price"
+msgstr "बढी मूल्य"
+
+msgid "Highest point"
+msgstr "सबैभन्दा उच्च स्थान"
+
+msgid "Highest price ($)"
+msgstr "अधिकतम मूल्य ($)"
+
+msgid "Highest price (NPR)"
+msgstr "अधिकतम मूल्य (NPR)"
+
+msgid "Highest price per person (NPR)"
+msgstr "प्रतिव्यक्ति अधिकतम मूल्य (NPR)"
+
+msgid "Himalayan Trek Gear arranges treks in Nepal and sells trekking equipment in Kathmandu."
+msgstr "Himalayan Trek Gear ले नेपालमा पदयात्रा मिलाउँछ र काठमाडौंमा पदयात्रा सामग्री बेच्छ।"
+
+msgid "Home"
+msgstr "गृहपृष्ठ"
+
+msgid "In stock"
+msgstr "स्टकमा छ"
+
+msgid "Invoice"
+msgstr "बिल"
+
+msgid "Itinerary"
+msgstr "यात्रा तालिका"
+
+msgid "Join"
+msgstr "जोडिनुहोस्"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Leave the newsletter"
+msgstr "समाचारपत्र बन्द गर्नुहोस्"
+
+msgid "Location"
+msgstr "स्थान"
+
+msgid "Log in"
+msgstr "लग इन"
+
+msgid "Log in to save this"
+msgstr "यो राख्न लग इन गर्नुहोस्"
+
+msgid "Log out"
+msgstr "लग आउट"
+
+msgid "Login / Register"
+msgstr "लग इन / दर्ता"
+
+msgid "Longest"
+msgstr "लामो अवधि"
+
+msgid "Low price"
+msgstr "कम मूल्य"
+
+msgid "Lowest price ($)"
+msgstr "न्यूनतम मूल्य ($)"
+
+msgid "Lowest price (NPR)"
+msgstr "न्यूनतम मूल्य (NPR)"
+
+msgid "Main"
+msgstr "मुख्य"
+
+msgid "Map"
+msgstr "नक्सा"
+
+msgid "Meals"
+msgstr "खाना"
+
+msgid "Menu"
+msgstr "मेनु"
+
+msgid "Mobile number"
+msgstr "मोबाइल नम्बर"
+
+msgid "Moderate"
+msgstr "मध्यम"
+
+msgid "More treks"
+msgstr "थप पदयात्रा"
+
+msgid "Most days"
+msgstr "अधिकतम दिन"
+
+msgid "Most popular"
+msgstr "सबैभन्दा लोकप्रिय"
+
+msgid "Mountain destinations"
+msgstr "हिमाली गन्तव्य"
+
+msgid "Mountains"
+msgstr "हिमाल"
+
+msgid "My account"
+msgstr "मेरो खाता"
+
+msgid "My details"
+msgstr "मेरो विवरण"
+
+msgid "Namaste, %(name)s"
+msgstr "नमस्ते, %(name)s"
+
+msgid "Name to show"
+msgstr "देखाइने नाम"
+
+msgid "Needs checking"
+msgstr "जाँच आवश्यक"
+
+msgid "Nepal travel"
+msgstr "नेपाल यात्रा"
+
+msgid "Nepali"
+msgstr "नेपाली"
+
+msgid "New here? Create an account"
+msgstr "नयाँ हुनुहुन्छ? खाता बनाउनुहोस्"
+
+msgid "Trail stories, new treks and offers, straight from Kathmandu. Stop any time."
+msgstr "बाटोका कथा, नयाँ पदयात्रा र छुट, सीधै काठमाडौंबाट। जुनसुकै बेला बन्द गर्न सकिन्छ।"
+
+msgid "Newest"
+msgstr "नयाँ"
+
+msgid "Next"
+msgstr "अर्को"
+
+msgid "No bookings yet."
+msgstr "अहिलेसम्म बुकिङ छैन।"
+
+msgid "No featured gear yet. Please check back soon."
+msgstr "छानिएका सामग्री अहिले छैनन्। केही समयपछि फेरि हेर्नुहोस्।"
+
+msgid "No orders yet."
+msgstr "अहिलेसम्म अर्डर छैन।"
+
+msgid "No payment now. We will contact you to confirm."
+msgstr "अहिले भुक्तानी गर्नुपर्दैन। पक्का गर्न हामी सम्पर्क गर्नेछौं।"
+
+msgid "No payments yet."
+msgstr "अहिलेसम्म भुक्तानी छैन।"
+
+msgid "No photos here yet."
+msgstr "यहाँ अहिले तस्बिर छैन।"
+
+msgid "No posts found."
+msgstr "लेख भेटिएन।"
+
+msgid "No questions yet."
+msgstr "अहिले प्रश्न छैनन्।"
+
+msgid "No reviews yet. Only customers who bought this or finished this trek can write one."
+msgstr "अहिले समीक्षा छैन। यो किनेका वा यो पदयात्रा पूरा गरेका ग्राहकले मात्र लेख्न सक्छन्।"
+
+msgid "No treks here now. Please check back soon."
+msgstr "अहिले यहाँ पदयात्रा छैन। केही समयपछि फेरि हेर्नुहोस्।"
+
+msgid "No treks match. Try more days or clear the filters."
+msgstr "मिल्ने पदयात्रा भेटिएन। दिन बढाउनुहोस् वा छनोट खाली गर्नुहोस्।"
+
+msgid "Not included"
+msgstr "समावेश नभएको"
+
+msgid "Not paid"
+msgstr "भुक्तानी भएको छैन"
+
+msgid "Not published"
+msgstr "प्रकाशित गरिएन"
+
+msgid "Not received"
+msgstr "प्राप्त भएन"
+
+msgid "Not taking bookings now"
+msgstr "अहिले बुकिङ लिइँदैन"
+
+msgid "Nothing found. Try a shorter word."
+msgstr "केही भेटिएन। छोटो शब्द प्रयोग गर्नुहोस्।"
+
+msgid "Nothing hidden"
+msgstr "केही लुकाइएको छैन"
+
+msgid "Nothing matches. Try a wider price range or clear the filters."
+msgstr "केही मिलेन। मूल्यको दायरा बढाउनुहोस् वा छनोट खाली गर्नुहोस्।"
+
+msgid "Nothing saved yet. Use the heart on any product."
+msgstr "अहिले केही राखिएको छैन। कुनै पनि सामानको मुटु चिन्ह थिच्नुहोस्।"
+
+msgid "Number of trekkers"
+msgstr "यात्रुको सङ्ख्या"
+
+msgid "Offers"
+msgstr "छुट"
+
+msgid "On your wishlist"
+msgstr "मनपर्ने सूचीमा छ"
+
+msgid "One fixed price for %(low)s to %(high)s people. Best for a group of %(best)s."
+msgstr "%(low)s देखि %(high)s जनाका लागि एउटै मूल्य। %(best)s जनाको समूहलाई उत्तम।"
+
+msgid "One fixed price for the whole group"
+msgstr "पूरै समूहका लागि एउटै मूल्य"
+
+msgid "Only %(left)s places are left on this date."
+msgstr "यो मितिमा %(left)s ठाउँ मात्र बाँकी छ।"
+
+msgid "Only %(stock)s of %(name)s in stock, including any in your cart."
+msgstr "तपाईंको कार्टमा भएको समेत गरी %(name)s को स्टक %(stock)s मात्र छ।"
+
+msgid "Open the price calculator"
+msgstr "मूल्य गणना गर्नुहोस्"
+
+msgid "Opening hours"
+msgstr "खुल्ने समय"
+
+msgid "Order"
+msgstr "अर्डर"
+
+msgid "Orders"
+msgstr "अर्डर"
+
+msgid "Our guides"
+msgstr "हाम्रा गाइड"
+
+msgid "Our mission"
+msgstr "हाम्रो उद्देश्य"
+
+msgid "Our team"
+msgstr "हाम्रो टोली"
+
+msgid "Our trekking experience"
+msgstr "हाम्रो पदयात्रा अनुभव"
+
+msgid "Our vision"
+msgstr "हाम्रो दृष्टिकोण"
+
+msgid "Out of stock"
+msgstr "स्टकमा छैन"
+
+msgid "Page"
+msgstr "पृष्ठ"
+
+msgid "Page not found"
+msgstr "पृष्ठ भेटिएन"
+
+msgid "Pages"
+msgstr "पृष्ठहरू"
+
+msgid "Paid"
+msgstr "भुक्तानी भयो"
+
+msgid "Partly cloudy"
+msgstr "आंशिक बादल"
+
+msgid "Pay or check payment"
+msgstr "भुक्तानी गर्नुहोस् वा जाँच्नुहोस्"
+
+msgid "Pay per person, or take one fixed price for your whole group. Each package lists what is included before you book."
+msgstr "प्रतिव्यक्ति तिर्नुहोस् वा पूरै समूहको एउटै मूल्य लिनुहोस्। के के समावेश छ भन्ने बुक गर्नुअघि नै देखाइन्छ।"
+
+msgid "Payment"
+msgstr "भुक्तानी"
+
+msgid "Payments"
+msgstr "भुक्तानी"
+
+msgid "People for this price:"
+msgstr "यो मूल्यका लागि सङ्ख्या:"
+
+msgid "Per person"
+msgstr "प्रतिव्यक्ति"
+
+msgid "Per person: price times the number of trekkers. Group: one fixed price."
+msgstr "प्रतिव्यक्ति: मूल्य गुणन यात्रुको सङ्ख्या। समूह: एउटै मूल्य।"
+
+msgid "Per-person bookings are for %(low)s to %(high)s people."
+msgstr "प्रतिव्यक्ति बुकिङ %(low)s देखि %(high)s जनाका लागि हो।"
+
+msgid "Phone"
+msgstr "फोन"
+
+msgid "Phone number"
+msgstr "फोन नम्बर"
+
+msgid "Phone number (optional)"
+msgstr "फोन नम्बर (ऐच्छिक)"
+
+msgid "Photo"
+msgstr "तस्बिर"
+
+msgid "Photo gallery"
+msgstr "तस्बिर ग्यालरी"
+
+msgid "Photo:"
+msgstr "तस्बिर:"
+
+msgid "Photos"
+msgstr "तस्बिरहरू"
+
+msgid "Photos of Himalayan mountains, trails, camps and trekkers in Nepal."
+msgstr "नेपालका हिमाल, बाटो, क्याम्प र पदयात्रीका तस्बिर।"
+
+msgid "Place order"
+msgstr "अर्डर गर्नुहोस्"
+
+msgid "Places left on this date:"
+msgstr "यो मितिमा बाँकी ठाउँ:"
+
+msgid "Please enter a correct email address."
+msgstr "कृपया सही इमेल ठेगाना लेख्नुहोस्।"
+
+msgid "Please give a rating, a name and a few words."
+msgstr "कृपया मूल्याङ्कन, नाम र केही शब्द लेख्नुहोस्।"
+
+msgid "Popular trekking destinations"
+msgstr "लोकप्रिय पदयात्रा गन्तव्य"
+
+msgid "Preferred start date"
+msgstr "सुरु गर्न चाहेको मिति"
+
+msgid "Preparation tips"
+msgstr "तयारीका सुझाव"
+
+msgid "Previous"
+msgstr "अघिल्लो"
+
+msgid "Price"
+msgstr "मूल्य"
+
+msgid "Price calculator"
+msgstr "मूल्य गणक"
+
+msgid "Price type"
+msgstr "मूल्यको प्रकार"
+
+msgid "Prices you can check"
+msgstr "जाँच्न मिल्ने मूल्य"
+
+msgid "Quantity"
+msgstr "सङ्ख्या"
+
+msgid "Questions and answers"
+msgstr "प्रश्न र उत्तर"
+
+msgid "Rain"
+msgstr "पानी"
+
+msgid "Rain or snow"
+msgstr "पानी वा हिउँ"
+
+msgid "Rain showers"
+msgstr "झरी"
+
+msgid "Read next"
+msgstr "थप पढ्नुहोस्"
+
+msgid "Received"
+msgstr "प्राप्त"
+
+msgid "Recommended"
+msgstr "सिफारिस"
+
+msgid "Refunded"
+msgstr "रकम फिर्ता भयो"
+
+msgid "Region"
+msgstr "क्षेत्र"
+
+msgid "Remove"
+msgstr "हटाउनुहोस्"
+
+msgid "Remove coupon"
+msgstr "कुपन हटाउनुहोस्"
+
+msgid "Request booking"
+msgstr "बुकिङ अनुरोध गर्नुहोस्"
+
+msgid "Request this booking"
+msgstr "यो बुकिङ अनुरोध गर्नुहोस्"
+
+msgid "Requested"
+msgstr "अनुरोध गरिएको"
+
+msgid "Safety"
+msgstr "सुरक्षा"
+
+msgid "Sample package. The price, itinerary and safety details are not confirmed yet."
+msgstr "नमुना प्याकेज। मूल्य, तालिका र सुरक्षा विवरण अझै पक्का भएका छैनन्।"
+
+msgid "Sample prices"
+msgstr "नमुना मूल्य"
+
+msgid "Save details"
+msgstr "विवरण सुरक्षित गर्नुहोस्"
+
+msgid "Save password"
+msgstr "पासवर्ड सुरक्षित गर्नुहोस्"
+
+msgid "Save this page's address so you can check your booking later. Anyone with the address can see it."
+msgstr "पछि बुकिङ हेर्न यस पृष्ठको ठेगाना सुरक्षित राख्नुहोस्। ठेगाना भएको जोसुकैले यो देख्न सक्छ।"
+
+msgid "Search"
+msgstr "खोज्नुहोस्"
+
+msgid "Search the blog"
+msgstr "ब्लगमा खोज्नुहोस्"
+
+msgid "See all destinations"
+msgstr "सबै गन्तव्य हेर्नुहोस्"
+
+msgid "See all gear"
+msgstr "सबै सामग्री हेर्नुहोस्"
+
+msgid "See all posts"
+msgstr "सबै लेख हेर्नुहोस्"
+
+msgid "See all questions"
+msgstr "सबै प्रश्न हेर्नुहोस्"
+
+msgid "See all treks"
+msgstr "सबै पदयात्रा हेर्नुहोस्"
+
+msgid "See other treks"
+msgstr "अन्य पदयात्रा हेर्नुहोस्"
+
+msgid "See the shop"
+msgstr "पसल हेर्नुहोस्"
+
+msgid "Send message"
+msgstr "सन्देश पठाउनुहोस्"
+
+msgid "Send review"
+msgstr "समीक्षा पठाउनुहोस्"
+
+msgid "Shop"
+msgstr "पसल"
+
+msgid "Shop Equipment"
+msgstr "सामग्री किन्नुहोस्"
+
+msgid "Shopping cart"
+msgstr "कार्ट"
+
+msgid "Shortest"
+msgstr "छोटो अवधि"
+
+msgid "Show results"
+msgstr "नतिजा हेर्नुहोस्"
+
+msgid "Show the prices of this trek"
+msgstr "यो पदयात्राको मूल्य देखाउनुहोस्"
+
+msgid "Similar gear"
+msgstr "मिल्दोजुल्दो सामग्री"
+
+msgid "Size"
+msgstr "साइज"
+
+msgid "Skip to content"
+msgstr "मुख्य सामग्रीमा जानुहोस्"
+
+msgid "Snow"
+msgstr "हिउँ"
+
+msgid "Snow showers"
+msgstr "हिमपात"
+
+msgid "Sorry, there is not enough %(name)s left. Please change your cart."
+msgstr "माफ गर्नुहोस्, %(name)s पर्याप्त छैन। कृपया कार्ट बदल्नुहोस्।"
+
+msgid "Sort by"
+msgstr "क्रम"
+
+msgid "Special requests"
+msgstr "विशेष अनुरोध"
+
+msgid "Special requests (optional)"
+msgstr "विशेष अनुरोध (ऐच्छिक)"
+
+msgid "Start date"
+msgstr "सुरु मिति"
+
+msgid "Five regions, each with its own kind of magic. Which one is calling you?"
+msgstr "पाँच क्षेत्र, हरेकको आफ्नै जादु। तपाईंलाई कुनले बोलाइरहेको छ?"
+
+msgid "Status:"
+msgstr "अवस्था:"
+
+msgid "Still to pay"
+msgstr "तिर्न बाँकी"
+
+msgid "Stop sending our newsletter to this address?"
+msgstr "यो ठेगानामा समाचारपत्र पठाउन बन्द गर्ने?"
+
+msgid "Stop the newsletter"
+msgstr "समाचारपत्र बन्द गर्नुहोस्"
+
+msgid "Subject"
+msgstr "विषय"
+
+msgid "Subtotal"
+msgstr "उपजम्मा"
+
+msgid "Thank you. We have your booking request."
+msgstr "धन्यवाद। तपाईंको बुकिङ अनुरोध प्राप्त भयो।"
+
+msgid "Thank you. We have your message and will reply soon."
+msgstr "धन्यवाद। तपाईंको सन्देश प्राप्त भयो। हामी चाँडै जवाफ दिनेछौं।"
+
+msgid "Thank you. We have your order."
+msgstr "धन्यवाद। तपाईंको अर्डर प्राप्त भयो।"
+
+msgid "Thank you. You are on our newsletter list."
+msgstr "धन्यवाद। तपाईं हाम्रो समाचारपत्र सूचीमा हुनुहुन्छ।"
+
+msgid "Thank you. Your review will show after our team has checked it."
+msgstr "धन्यवाद। हाम्रो टोलीले जाँचेपछि तपाईंको समीक्षा देखिनेछ।"
+
+msgid "The group package is for %(low)s to %(high)s people."
+msgstr "समूह प्याकेज %(low)s देखि %(high)s जनाका लागि हो।"
+
+msgid "The other price type costs less:"
+msgstr "अर्को मूल्यको प्रकार सस्तो पर्छ:"
+
+msgid "The price has changed. Check the new total, then book again."
+msgstr "मूल्य बदलिएको छ। नयाँ जम्मा रकम हेरेर फेरि बुक गर्नुहोस्।"
+
+msgid "These are sample contact details."
+msgstr "यी नमुना सम्पर्क विवरण हुन्।"
+
+msgid "This date is full. Choose another date."
+msgstr "यो मिति भरिसक्यो। अर्को मिति छान्नुहोस्।"
+
+msgid "This trail ends here"
+msgstr "यो बाटो यहीँ सकिन्छ"
+
+msgid "This trek has no group price. Choose the per-person price."
+msgstr "यो पदयात्राको समूह मूल्य छैन। प्रतिव्यक्ति मूल्य छान्नुहोस्।"
+
+msgid "This trek is closed from %(first)s to %(last)s. Choose another date."
+msgstr "यो पदयात्रा %(first)s देखि %(last)s सम्म बन्द छ। अर्को मिति छान्नुहोस्।"
+
+msgid "This trek is not taking bookings now."
+msgstr "यो पदयात्राको बुकिङ अहिले लिइँदैन।"
+
+msgid "Thunderstorm"
+msgstr "मेघगर्जन"
+
+msgid "Times the number of trekkers, 1 to %(most)s people."
+msgstr "यात्रुको सङ्ख्याले गुणन, १ देखि %(most)s जना।"
+
+msgid "Too many wrong tries. Please wait 15 minutes."
+msgstr "धेरै पटक गलत भयो। कृपया १५ मिनेट पर्खनुहोस्।"
+
+msgid "Total"
+msgstr "जम्मा"
+
+msgid "Trails"
+msgstr "बाटोहरू"
+
+msgid "Transport"
+msgstr "यातायात"
+
+msgid "Travelling with friends? See whether a fixed group price costs less."
+msgstr "साथीहरूसँग जाँदै हुनुहुन्छ? समूह मूल्य सस्तो पर्छ कि हेर्नुहोस्।"
+
+msgid "Trek"
+msgstr "पदयात्रा"
+
+msgid "Trek and gear together"
+msgstr "पदयात्रा र सामग्री एकै ठाउँमा"
+
+msgid "Trek bookings"
+msgstr "पदयात्रा बुकिङ"
+
+msgid "Trek completed"
+msgstr "पदयात्रा सम्पन्न"
+
+msgid "Trek life"
+msgstr "पदयात्राको जीवन"
+
+msgid "Trek price calculator"
+msgstr "पदयात्रा मूल्य गणक"
+
+msgid "Trekkers"
+msgstr "यात्रु"
+
+msgid "Trekking Packages"
+msgstr "पदयात्रा प्याकेज"
+
+msgid "Trekking destination"
+msgstr "पदयात्रा गन्तव्य"
+
+msgid "Trekking destinations"
+msgstr "पदयात्रा गन्तव्यहरू"
+
+msgid "Trekking destinations in Nepal"
+msgstr "नेपालका पदयात्रा गन्तव्य"
+
+msgid "Trekking gear shop"
+msgstr "पदयात्रा सामग्री पसल"
+
+msgid "Trekking groups"
+msgstr "पदयात्रा समूह"
+
+msgid "Trekking guides"
+msgstr "पदयात्रा जानकारी"
+
+msgid "Trekking guides, packing advice and travel information for Nepal."
+msgstr "नेपालका लागि पदयात्रा जानकारी, तयारी सुझाव र यात्रा सूचना।"
+
+msgid "Trekking packages"
+msgstr "पदयात्रा प्याकेजहरू"
+
+msgid "Trekking packages in Nepal and trekking gear from a shop in Kathmandu. Compare prices, book a trek and buy equipment."
+msgstr "नेपालका पदयात्रा प्याकेज र काठमाडौंको पसलबाट पदयात्रा सामग्री। मूल्य तुलना गर्नुहोस्, बुक गर्नुहोस् र सामग्री किन्नुहोस्।"
+
+msgid "Trekking regions of Nepal and the treks we run in each one, with days, difficulty and prices."
+msgstr "नेपालका पदयात्रा क्षेत्र र त्यहाँका पदयात्रा, दिन, कठिनाइ र मूल्यसहित।"
+
+msgid "Trekking shoes, backpacks, jackets, sleeping bags, tents and climbing gear from a shop in Kathmandu."
+msgstr "काठमाडौंको पसलबाट जुत्ता, झोला, ज्याकेट, स्लिपिङ ब्याग, टेन्ट र आरोहण सामग्री।"
+
+msgid "Treks"
+msgstr "पदयात्रा"
+
+msgid "Treks here"
+msgstr "यहाँका पदयात्रा"
+
+msgid "Your Himalayan adventure starts in Kathmandu, with the right trek and the right gear."
+msgstr "तपाईंको हिमाली यात्रा काठमाडौंबाट सुरु हुन्छ, सही पदयात्रा र सही सामग्रीसँग।"
+
+msgid "Treks, gear and guides"
+msgstr "पदयात्रा, सामग्री र जानकारी"
+
+msgid "Until"
+msgstr "अन्तिम मिति"
+
+msgid "Up to %(most)s trekkers can start on one date."
+msgstr "एउटै मितिमा बढीमा %(most)s जनाले यात्रा सुरु गर्न सक्छन्।"
+
+msgid "Update"
+msgstr "अद्यावधिक गर्नुहोस्"
+
+msgid "Use coupon"
+msgstr "कुपन प्रयोग गर्नुहोस्"
+
+msgid "Verified"
+msgstr "प्रमाणित"
+
+msgid "View Details"
+msgstr "विवरण हेर्नुहोस्"
+
+msgid "Visit or call"
+msgstr "भेट्नुहोस् वा फोन गर्नुहोस्"
+
+msgid "Waiting for approval"
+msgstr "स्वीकृतिको प्रतीक्षामा"
+
+msgid "We already have this booking request."
+msgstr "यो बुकिङ अनुरोध हामीसँग पहिले नै छ।"
+
+msgid "We also sent the details to %(email)s."
+msgstr "विवरण %(email)s मा पनि पठाइयो।"
+
+msgid "We could not find that page. It may have moved."
+msgstr "त्यो पृष्ठ भेटिएन। ठेगाना बदलिएको हुन सक्छ।"
+
+msgid "We do not know that coupon code."
+msgstr "यो कुपन कोड मिलेन।"
+
+msgid "We only publish reviews from customers who finished a trek or received an order. The first ones will appear here."
+msgstr "पदयात्रा पूरा गरेका वा सामान पाएका ग्राहकका समीक्षा मात्र हामी प्रकाशित गर्छौं। पहिला समीक्षाहरू यहाँ देखिनेछन्।"
+
+msgid "We use your phone and address to fill in checkout and booking forms for you."
+msgstr "अर्डर र बुकिङ फारम आफैं भर्न हामी तपाईंको फोन र ठेगाना प्रयोग गर्छौं।"
+
+msgid "We will check the date and contact you to confirm."
+msgstr "हामी मिति जाँचेर पक्का गर्न सम्पर्क गर्नेछौं।"
+
+msgid "Weather"
+msgstr "मौसम"
+
+msgid "Weather data by Open-Meteo.com"
+msgstr "मौसम जानकारी: Open-Meteo.com"
+
+msgid "What is included"
+msgstr "के के समावेश छ"
+
+msgid "What our customers say"
+msgstr "हाम्रा ग्राहक के भन्छन्"
+
+msgid "What we have achieved"
+msgstr "हाम्रा उपलब्धि"
+
+msgid "Where do you want to go?"
+msgstr "कहाँ जान चाहनुहुन्छ?"
+
+msgid "Where you stay"
+msgstr "बस्ने ठाउँ"
+
+msgid "Who we are, how we run treks in Nepal and the people behind Himalayan Trek Gear."
+msgstr "हामी को हौं, नेपालमा पदयात्रा कसरी चलाउँछौं र Himalayan Trek Gear का मानिसहरू।"
+
+msgid "Why choose us"
+msgstr "हामीलाई किन रोज्ने"
+
+msgid "Wishlist"
+msgstr "मनपर्ने सूची"
+
+msgid "Work out the price"
+msgstr "मूल्य निकाल्नुहोस्"
+
+msgid "Work out the price of a trek in Nepal for your group, per person or as a fixed group price."
+msgstr "नेपालको पदयात्राको मूल्य प्रतिव्यक्ति वा समूह मूल्यमा निकाल्नुहोस्।"
+
+msgid "Write a review"
+msgstr "समीक्षा लेख्नुहोस्"
+
+msgid "You can write a review after your order is delivered or your trek is completed."
+msgstr "सामान पाएपछि वा पदयात्रा पूरा भएपछि समीक्षा लेख्न सकिन्छ।"
+
+msgid "You choose the start date, from tomorrow up to two years ahead."
+msgstr "भोलिदेखि दुई वर्षभित्र सुरु मिति तपाईं आफैं छान्नुहोस्।"
+
+msgid "You have sent several messages. Please wait an hour or call us."
+msgstr "तपाईंले धेरै सन्देश पठाउनुभयो। कृपया एक घण्टा पर्खनुहोस् वा फोन गर्नुहोस्।"
+
+msgid "Every day of the walk, every meal and every extra is written down, so the only surprises are the views."
+msgstr "हरेक दिनको यात्रा, खाना र थप खर्च लेखिएको हुन्छ। अचम्म पार्ने कुरा दृश्य मात्र हुनेछ।"
+
+msgid "You will not get our newsletter any more."
+msgstr "अब तपाईंलाई समाचारपत्र आउने छैन।"
+
+msgid "Your cart"
+msgstr "तपाईंको कार्ट"
+
+msgid "Your cart is empty."
+msgstr "तपाईंको कार्ट खाली छ।"
+
+msgid "Your cart or a price has changed. Check the new total, then order again."
+msgstr "कार्ट वा मूल्य बदलिएको छ। नयाँ जम्मा रकम हेरेर फेरि अर्डर गर्नुहोस्।"
+
+msgid "Your details"
+msgstr "तपाईंको विवरण"
+
+msgid "Your details are saved."
+msgstr "तपाईंको विवरण सुरक्षित भयो।"
+
+msgid "Your email"
+msgstr "तपाईंको इमेल"
+
+msgid "Your guide"
+msgstr "तपाईंको गाइड"
+
+msgid "Your message"
+msgstr "तपाईंको सन्देश"
+
+msgid "Your password is changed."
+msgstr "तपाईंको पासवर्ड बदलियो।"
+
+msgid "Your rating"
+msgstr "तपाईंको मूल्याङ्कन"
+
+msgid "Your review"
+msgstr "तपाईंको समीक्षा"
+
+msgid "Your trek"
+msgstr "तपाईंको पदयात्रा"
+
+msgid "Your trek is confirmed"
+msgstr "तपाईंको पदयात्रा पक्का भयो"
+
+msgid "about"
+msgstr "करिब"
+
+msgid "after we confirm"
+msgstr "हामीले पक्का गरेपछि"
+
+msgid "days"
+msgstr "दिन"
+
+msgid "delivery"
+msgstr "डेलिभरी"
+
+msgid "example photo"
+msgstr "नमुना तस्बिर"
+
+msgid "left"
+msgstr "बाँकी"
+
+msgid "off"
+msgstr "छुट"
+
+msgid "products"
+msgstr "सामान"
+
+msgid "trek"
+msgstr "पदयात्रा"
+
+msgid "treks"
+msgstr "पदयात्रा"

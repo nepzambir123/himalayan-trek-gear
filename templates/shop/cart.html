@@ -1,25 +1,32 @@
-{% extends 'base.html' %}{% load money %}
-{% block title %}Cart | Himalayan Trek Gear{% endblock %}
+{% extends 'base.html' %}{% load money i18n %}
+{% block title %}{% translate "Shopping cart" %} | Himalayan Trek Gear{% endblock %}
 {% block content %}
 <div class="container section narrow">
-  <h1 class="page-title">Your cart</h1>
+  <h1 class="page-title">{% translate "Your cart" %}</h1>
   {% for x in lines %}
   <div class="line">
     <h2 class="h5"><a class="text-link" href="{% url 'product' x.product.pk %}">{{ x.product.name }}</a></h2>
-    <p class="muted">{{ x.product.price_npr|npr }} each{% if x.size %}, size {{ x.size }}{% endif %}{% if x.colour %}, {{ x.colour }}{% endif %}</p>
+    <p class="muted">{% price x.product.price_now %}{% if x.size %}, {% translate "Size" %} {{ x.size }}{% endif %}{% if x.colour %}, {{ x.colour }}{% endif %}</p>
     <form method="post" action="{% url 'cart_update' %}" class="d-flex flex-wrap gap-2 align-items-center">{% csrf_token %}
       <input type="hidden" name="key" value="{{ x.key }}">
-      <input class="form-control qty" type="number" name="quantity" min="1" value="{{ x.quantity }}" aria-label="Quantity of {{ x.product.name }}">
-      <button class="btn btn-plain">Update</button>
-      <button class="btn btn-plain" name="remove" value="1" formnovalidate>Remove</button>
-      <strong class="ms-auto">{{ x.total|npr }}</strong>
+      <input class="form-control qty" type="number" name="quantity" min="1" value="{{ x.quantity }}" aria-label="{% translate "Quantity" %}: {{ x.product.name }}">
+      <button class="btn btn-plain">{% translate "Update" %}</button>
+      <button class="btn btn-plain" name="remove" value="1" formnovalidate>{% translate "Remove" %}</button>
+      <strong class="ms-auto">{% price x.total %}</strong>
     </form>
   </div>
-  {% empty %}<p>Your cart is empty.</p><a class="btn btn-shop" href="{% url 'shop' %}">Browse gear</a>{% endfor %}
+  {% empty %}<p>{% translate "Your cart is empty." %}</p><a class="btn btn-shop" href="{% url 'shop' %}">{% translate "Browse gear" %}</a>{% endfor %}
   {% if lines %}
-  <p class="d-flex justify-content-between fs-5 mt-4"><span>Subtotal</span><strong>{{ subtotal|npr }}</strong></p>
-  <p class="muted">Delivery is added at checkout.</p>
-  <a class="btn btn-shop w-100" href="{% url 'checkout' %}">Checkout</a>
+  <p class="d-flex justify-content-between fs-5 mt-4"><span>{% translate "Subtotal" %}</span><strong>{% price subtotal %}</strong></p>
+  {% if coupon %}<p class="d-flex justify-content-between"><span>{% translate "Coupon" %} {{ coupon }}</span><strong>-{{ discount|npr }}</strong></p>
+  <p class="d-flex justify-content-between fs-5"><span>{% translate "After discount" %}</span><strong>{% price after_discount %}</strong></p>{% endif %}
+  {% if coupon_problem %}<p class="notice px-3" role="status">{{ coupon_problem }}</p>{% endif %}
+  <form method="post" action="{% url 'coupon' %}" class="d-flex flex-wrap gap-2 my-3">{% csrf_token %}
+    {% if coupon or coupon_problem %}<button class="btn btn-plain" name="remove" value="1">{% translate "Remove coupon" %}</button>
+    {% else %}<input class="form-control coupon" name="code" maxlength="20" aria-label="{% translate "Coupon code" %}" placeholder="{% translate "Coupon code" %}" required><button class="btn btn-plain">{% translate "Use coupon" %}</button>{% endif %}
+  </form>
+  <p class="muted">{% translate "Delivery is added at checkout." %}</p>
+  <a class="btn btn-shop w-100" href="{% url 'checkout' %}">{% translate "Checkout" %}</a>
   {% endif %}
 </div>
 {% endblock %}

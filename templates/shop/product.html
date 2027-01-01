@@ -1,26 +1,34 @@
-{% extends 'base.html' %}{% load money %}
+{% extends 'base.html' %}{% load money i18n %}
 {% block title %}{{ p.name }} | Himalayan Trek Gear{% endblock %}
+{% block og_title %}{{ p.name }}{% endblock %}
+{% block description %}{{ p.description }}{% endblock %}
+{% block og_image %}{% if p.cover %}{{ p.cover.image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block head %}<script type="application/ld+json">{{ structured }}</script>{% endblock %}
 {% block content %}
 <div class="container section">
-  <a class="text-link" href="{% url 'shop' %}">Back to shop</a>
-  <div class="row g-4 mt-0">
-    <div class="col-12 col-md-6">
+  <a class="text-link" href="{% url 'shop' %}">{% translate "Back to shop" %}</a>
+  <div class="row g-5 mt-0">
+    <div class="col-12 col-md-6 product-photos">
       {% for photo in p.images.all %}{% include 'shop/_photo.html' %}
-      {% if photo.is_sample %}<p class="notice px-3">Example photo. The item you receive will look different.</p>{% endif %}
-      {% if photo.credit %}<p class="muted">Photo: {% if photo.source %}<a class="text-link" href="{{ photo.source }}">{{ photo.credit }}</a>{% else %}{{ photo.credit }}{% endif %}</p>{% endif %}
+      {% if photo.is_sample %}<p class="notice px-3">{% translate "Example photo. The item you receive will look different." %}</p>{% endif %}
+      {% if photo.credit %}<p class="muted">{% translate "Photo:" %} {% if photo.source %}<a class="text-link" href="{{ photo.source }}">{{ photo.credit }}</a>{% else %}{{ photo.credit }}{% endif %}</p>{% endif %}
       {% empty %}{% include 'shop/_photo.html' with photo=None %}{% endfor %}
     </div>
     <div class="col-12 col-md-6">
       <p class="muted mb-1">{{ p.category }}</p>
       <h1 class="page-title">{{ p.name }}</h1>
-      <p class="fs-4 fw-bold">{{ p.price_npr|npr }}</p>
-      <p>{% if p.stock %}In stock{% else %}Out of stock{% endif %}</p>
+      {% if p.rating_count %}<p class="stars"><span aria-hidden="true">{{ p.rating|stars }}</span> <a class="text-link" href="#reviews">{{ p.rating|floatformat:1 }} / 5 ({{ p.rating_count }})</a></p>{% endif %}
+      <p class="big-price">{% if p.percent_off %}<s class="old-price">{{ p.price_npr|npr }}</s> <span class="off">{{ p.percent_off }}% off</span> {% endif %}{% price p.price_now %}</p>
+      <p class="stock{% if not p.stock %} stock-out{% endif %}">{% if p.stock %}{% translate "In stock" %}{% if info and p.stock <= info.low_stock %} ({{ p.stock }} {% translate "left" %}){% endif %}{% else %}{% translate "Out of stock" %}{% endif %}</p>
       <p>{{ p.description }}</p>
       {{ p.details|linebreaks }}
-      {% if p.stock %}<form method="post" action="{% url 'cart_add' p.pk %}">{% csrf_token %}
+      {% if p.stock %}<form method="post" action="{% url 'cart_add' p.pk %}" class="panel mb-3">{% csrf_token %}
         {% include 'shop/_fields.html' with form=add_form %}
-        <button class="btn btn-shop">Add to Cart</button></form>{% endif %}
+        <button class="btn btn-shop w-100">{% translate "Add to Cart" %}</button></form>{% endif %}
+      {% include 'shop/_wish.html' %}
     </div>
   </div>
+  {% url 'product_review' p.pk as review_url %}{% include '_reviews.html' %}
+  {% if similar %}<section class="mt-5"><h2>{% translate "Similar gear" %}</h2><div class="row g-4">{% for p in similar %}{% include 'shop/_card.html' %}{% endfor %}</div></section>{% endif %}
 </div>
 {% endblock %}

@@ -1,0 +1,9 @@
+{% load i18n money %}<section class="mt-5" id="reviews"><h2>{% translate "Customer reviews" %}</h2>
+  {% if reviews %}<div class="review-grid">{% for r in reviews %}{% include '_review.html' %}{% endfor %}</div>
+  {% else %}<p>{% translate "No reviews yet. Only customers who bought this or finished this trek can write one." %}</p>{% endif %}
+  {% if review_form %}<form method="post" action="{{ review_url }}" class="panel narrow mt-4">{% csrf_token %}
+    <h3>{% if my_review %}{% translate "Change your review" %}{% else %}{% translate "Write a review" %}{% endif %}</h3>
+    {% if my_review %}<p class="muted">{% translate "Status:" %} {{ my_review.get_status_display }}</p>{% endif %}
+    {% include 'shop/_fields.html' with form=review_form %}
+    <button class="btn btn-shop">{% translate "Send review" %}</button></form>{% endif %}
+</section>

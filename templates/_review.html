@@ -1,0 +1,3 @@
+{% load i18n money %}<figure class="review"><p class="stars" role="img" aria-label="{{ r.rating }} / 5">{{ r.rating|stars }}</p>
+  <blockquote>{{ r.text|linebreaks }}</blockquote>
+  <figcaption><strong>{{ r.name }}</strong>{% if show_target %}<br><a class="text-link" href="{% if r.product_id %}{% url 'product' r.product_id %}{% else %}{% url 'trek' r.trek_id %}{% endif %}">{{ r.target }}</a>{% endif %}<br><span class="muted">{{ r.created_at|date:"j F Y" }}</span></figcaption></figure>

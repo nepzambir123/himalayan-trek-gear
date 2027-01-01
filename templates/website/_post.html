@@ -1,0 +1,6 @@
+<div class="col-12 col-md-6 col-lg-4"><article class="product">
+  {% if post.image %}<div class="card-media"><img class="photo" src="{{ post.image.url }}" alt="{{ post.image_description }}" loading="lazy"></div>{% endif %}
+  <p class="muted mb-1">{{ post.get_category_display }}, {{ post.publish_on|date:"j F Y" }}</p>
+  <h3><a href="{% url 'post' post.slug %}">{{ post.title }}</a></h3>
+  <p class="mb-0">{{ post.summary }}</p>
+</article></div>

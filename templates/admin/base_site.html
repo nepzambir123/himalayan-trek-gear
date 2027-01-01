@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title }}{% endblock %}
+
+{# White is the normal look. Anyone can still choose dark with the button at the top. #}
+{% block dark-mode-vars %}<script src="{% static 'js/portal-theme.js' %}"></script>{{ block.super }}{% endblock %}
+
+{% block branding %}
+{% if has_permission %}<button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="portal-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span class="visually-hidden">Menu</span></button>{% endif %}
+<div id="site-name"><a href="{% url 'admin:index' %}">{% include "portal/_logo.html" %}{{ site_header }}</a></div>
+{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+{% endblock %}
+
+{# Loaded here so it comes after all of Django's own styles. #}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin.css' %}"><script src="{% static 'js/portal.js' %}" defer></script>{% endblock %}

@@ -1,33 +1,64 @@
-{% extends 'base.html' %}{% load money %}
-{% block title %}{{ t.name }} trek | Himalayan Trek Gear{% endblock %}
+{% extends 'base.html' %}{% load money i18n %}
+{% block title %}{{ t.name }} {% translate "trek" %} | Himalayan Trek Gear{% endblock %}
+{% block og_title %}{{ t.name }}{% endblock %}
+{% block description %}{{ t.summary }}{% endblock %}
+{% block og_image %}{% if t.image %}{{ t.image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block head %}<script type="application/ld+json">{{ structured }}</script>{% endblock %}
 {% block content %}
 <div class="container section">
-  <a class="text-link" href="{% url 'treks' %}">All treks</a>
+  <a class="text-link" href="{% url 'treks' %}">{% translate "All treks" %}</a>{% if t.destination and t.destination.active %} / <a class="text-link" href="{% url 'destination' t.destination.slug %}">{{ t.destination }}</a>{% endif %}
   <div class="row g-4 mt-0">
-    <div class="col-12 col-md-6">{% include 'treks/_art.html' %}
-      {% if t.image and t.image_credit %}<p class="muted">Photo: {% if t.image_source %}<a class="text-link" href="{{ t.image_source }}">{{ t.image_credit }}</a>{% else %}{{ t.image_credit }}{% endif %}</p>{% endif %}
-    </div>
-    <div class="col-12 col-md-6">
-      <h1 class="page-title">{{ t.name }}</h1>
-      <p>{{ t.duration_days }} days, {{ t.get_difficulty_display }}</p>
-      <p>{{ t.summary }}</p>
-      <p><strong class="fs-4">{{ t.price_npr|npr }}</strong> per person</p>
-      <a class="btn btn-shop" href="{% url 'book' t.pk %}">Book Now</a>
-      {% include 'treks/_sample.html' %}
-    </div>
-    <div class="col-12 col-lg-7">
-      <h2>Itinerary</h2>
-      <ol class="days">{% for d in t.days.all %}<li><h3>Day {{ d.day }}: {{ d.title }}</h3><p>{{ d.activities }}</p></li>{% endfor %}</ol>
+    <div class="col-12 col-lg-7 trek-main-photo">{% include 'treks/_art.html' %}
+      {% if t.image and t.image_credit %}<p class="muted">{% translate "Photo:" %} {% if t.image_source %}<a class="text-link" href="{{ t.image_source }}">{{ t.image_credit }}</a>{% else %}{{ t.image_credit }}{% endif %}</p>{% endif %}
     </div>
     <div class="col-12 col-lg-5">
-      <h2>Safety</h2>{{ t.safety|linebreaks }}
-      <h2>Where you stay</h2>{{ t.accommodation|linebreaks }}
-      <h2>Meals</h2>{{ t.meals|linebreaks }}
-      <h2>Transport</h2>{{ t.transportation|linebreaks }}
-      <h2>Guides</h2>{{ t.guide_services|linebreaks }}
-      <h2>Included</h2><ul>{% for x in t.included_list %}<li>{{ x }}</li>{% endfor %}</ul>
-      <h2>Not included</h2><ul>{% for x in t.excluded_list %}<li>{{ x }}</li>{% endfor %}</ul>
+      <h1 class="page-title">{{ t.name }}</h1>
+      {% if score.count %}<p class="stars"><span aria-hidden="true">{{ score.rating|stars }}</span> <a class="text-link" href="#reviews">{{ score.rating|floatformat:1 }} / 5 ({{ score.count }})</a></p>{% endif %}
+      <p class="intro">{{ t.summary }}</p>
+      <dl class="facts">
+        {% if t.location %}<div><dt>{% translate "Location" %}</dt><dd>{{ t.location }}</dd></div>{% endif %}
+        <div><dt>{% translate "Duration" %}</dt><dd>{{ t.duration_days }} {% translate "days" %}</dd></div>
+        <div><dt>{% translate "Difficulty" %}</dt><dd>{{ t.get_difficulty_display }}</dd></div>
+        {% if t.highest_point_m %}<div><dt>{% translate "Highest point" %}</dt><dd>{{ t.highest_point_m|grouped }} m</dd></div>{% endif %}
+        {% if t.best_season %}<div><dt>{% translate "Best season" %}</dt><dd>{{ t.best_season }}</dd></div>{% endif %}
+      </dl>
+      <div class="offers">
+        <section class="offer"><h2>{% translate "Per person" %}</h2><p class="offer-price">{% trek_price t.price_npr %}</p><p>{% blocktranslate with most=t.max_people %}For 1 to {{ most }} people. The total is this price times the number of trekkers.{% endblocktranslate %}</p>
+          {% if t.bookable %}<a class="btn btn-shop" href="{% url 'book' t.pk %}">{% translate "Book Now" %}<span class="visually-hidden"> {% translate "Per person" %}</span></a>{% endif %}</section>
+        {% if t.group_price_npr %}<section class="offer offer-group"><h2>{% translate "Group package" %}</h2><p class="offer-price">{% trek_price t.group_price_npr %}</p><p>{% blocktranslate with low=t.group_min high=t.group_max best=t.group_size %}One fixed price for {{ low }} to {{ high }} people. Best for a group of {{ best }}.{% endblocktranslate %}</p>
+          {% if t.bookable %}<a class="btn btn-shop" href="{% url 'book' t.pk %}?pricing=group">{% translate "Book as a group" %}</a>{% endif %}</section>{% endif %}
+      </div>
+      {% if not t.bookable %}<p class="notice px-3">{% translate "This trek is not taking bookings now." %}</p>{% endif %}
+      {% include 'treks/_sample.html' %}
     </div>
   </div>
+  <section class="mt-5"><h2>{% translate "What is included" %}</h2>
+    <ul class="fac-grid">{% for f in t.facilities.all %}<li>{% include 'treks/_facility_icon.html' with icon=f.icon %}<div><strong>{{ f.name }}</strong>{% if f.description %}<br>{{ f.description }}{% endif %}</div></li>{% endfor %}
+    {% for x in t.included_list %}<li>{% include 'treks/_facility_icon.html' with icon='other' %}<div><strong>{{ x }}</strong></div></li>{% endfor %}</ul>
+    {% if not_included or t.excluded_list %}<h3 class="mt-4">{% translate "Not included" %}</h3>
+    <ul class="not-included">{% for f in not_included %}<li>{{ f.name }}</li>{% endfor %}{% for x in t.excluded_list %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+  </section>
+  <div class="row g-4 mt-3">
+    <div class="col-12 col-lg-7">
+      {% if t.description %}<h2>{% translate "About this trek" %}</h2>{{ t.description|linebreaks }}{% endif %}
+      {% with photos=t.gallery.all %}{% if photos %}<h2>{% translate "Photos" %}</h2><div class="row g-3 mb-4">{% for photo in photos %}<figure class="col-12 col-md-6 mb-0"><img class="photo trek-photo mb-1" src="{{ photo.image.url }}" alt="{{ photo.description }}" loading="lazy">{% if photo.credit %}<figcaption class="muted">{% translate "Photo:" %} {{ photo.credit }}</figcaption>{% endif %}</figure>{% endfor %}</div>{% endif %}{% endwith %}
+      <h2>{% translate "Itinerary" %}</h2>
+      <ol class="days">{% for d in t.days.all %}<li><h3>{% translate "Day" %} {{ d.day }}: {{ d.title }}</h3><p>{{ d.activities }}</p></li>{% endfor %}</ol>
+    </div>
+    <div class="col-12 col-lg-5">
+      {% if t.has_weather %}<div class="panel mb-4" id="weather" data-url="{% url 'weather' t.pk %}" hidden></div>{% endif %}
+      <div class="panel">
+      <h2>{% translate "Available dates" %}</h2>
+      {% if t.bookable %}<p>{% translate "You choose the start date, from tomorrow up to two years ahead." %}</p>{% endif %}
+      {% include 'treks/_closures.html' %}{% if t.places_per_date %}<p>{% blocktranslate with most=t.places_per_date %}Up to {{ most }} trekkers can start on one date.{% endblocktranslate %}</p>{% endif %}
+      <p><a class="text-link" href="{% url 'calculator' %}?trek={{ t.pk }}">{% translate "Check a date and price" %}</a></p>
+      <h2>{% translate "Safety" %}</h2>{{ t.safety|linebreaks }}
+      {% if t.accommodation %}<h2>{% translate "Where you stay" %}</h2>{{ t.accommodation|linebreaks }}{% endif %}
+      {% if t.meals %}<h2>{% translate "Meals" %}</h2>{{ t.meals|linebreaks }}{% endif %}
+      {% if t.transportation %}<h2>{% translate "Transport" %}</h2>{{ t.transportation|linebreaks }}{% endif %}
+      {% if t.guide_services %}<h2>{% translate "Guides" %}</h2>{{ t.guide_services|linebreaks }}{% endif %}
+    </div></div>
+  </div>
+  {% url 'trek_review' t.pk as review_url %}{% include '_reviews.html' %}
 </div>
 {% endblock %}

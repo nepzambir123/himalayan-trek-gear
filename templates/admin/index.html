@@ -1,0 +1,55 @@
+{% extends "admin/index.html" %}
+{% load money %}
+
+{% block nav-sidebar %}{% include "admin/nav_sidebar.html" %}{% endblock %}
+
+{% block content %}
+{% if not board %}{{ block.super }}{% else %}
+<div id="content-main">
+  <ul class="stats">
+    {% if board.revenue is not None %}<li><a class="stat" href="{% url 'admin:report' 'revenue' %}"><span class="stat-icon">{% include "portal/_icon.html" with name="money" %}</span><span>Total revenue</span><strong>{{ board.revenue|rupees }}</strong><small>Verified money, minus refunds</small></a></li>{% endif %}
+    {% for card in board.totals %}<li><a class="stat" href="{{ card.url }}"><span class="stat-icon">{% include "portal/_icon.html" with name=card.icon %}</span><span>{{ card.label }}</span><strong>{{ card.count }}</strong><small>{{ card.hint }}</small></a></li>{% endfor %}
+  </ul>
+  {% if board.cards %}
+  <h2 class="board-title">Needs attention</h2>
+  <ul class="todos">
+    {% for card in board.cards %}<li><a class="todo{% if card.count %} todo-waiting{% endif %}" href="{{ card.url }}"><strong>{{ card.count }}</strong><span>{{ card.label }}<small>{{ card.hint }}</small></span></a></li>{% endfor %}
+  </ul>
+  {% endif %}
+  <div class="board">
+    {% if board.revenue_chart %}
+    <section class="module wide">
+      <h2>Monthly revenue <small>NPR, last 12 months</small></h2>
+      {% include "portal/_columns.html" with chart=board.revenue_chart %}
+      <details class="as-table"><summary>Show as a table</summary>{% include "portal/_table.html" with report=board.months %}</details>
+    </section>
+    {% endif %}
+    {% if board.popular is not None %}
+    <section class="module">
+      <h2>Popular treks <small>bookings</small></h2>
+      {% include "portal/_bars.html" with bars=board.popular %}
+    </section>
+    {% endif %}
+    {% if board.orders is not None %}
+    <section class="module">
+      <h2>Recent orders</h2>
+      {% for o in board.orders %}
+      <a class="latest-row" href="{% url 'admin:shop_order_change' o.pk %}"><span><b>{{ o.name }}</b><small>{{ o }}, {{ o.created_at|date:"j M Y" }}</small></span><span>{{ o.total_npr|npr }}</span><span class="badge badge-{{ o.status }}">{{ o.get_status_display }}</span></a>
+      {% empty %}<p class="empty">No orders yet.</p>{% endfor %}
+    </section>
+    {% endif %}
+    {% if board.bookings is not None %}
+    <section class="module">
+      <h2>Recent trek bookings</h2>
+      {% for b in board.bookings %}
+      <a class="latest-row" href="{% url 'admin:treks_booking_change' b.pk %}"><span><b>{{ b.name }}</b><small>{{ b.package_name }}, {{ b.date|date:"j M Y" }}</small></span><span>{{ b.total_npr|npr }}</span><span class="badge badge-{{ b.status }}">{{ b.get_status_display }}</span></a>
+      {% empty %}<p class="empty">No bookings yet.</p>{% endfor %}
+    </section>
+    {% endif %}
+  </div>
+  {% if board.revenue is None and not board.totals and not board.cards %}<p>Choose a page from the menu.</p>{% endif %}
+</div>
+{% endif %}
+{% endblock %}
+
+{% block sidebar %}{% endblock %}

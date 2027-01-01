@@ -1,0 +1,2 @@
+{% if bars %}<ul class="bars">{% for b in bars %}<li><span>{{ b.label }}</span><span class="track"><span class="bar" style="width:{{ b.width|stringformat:'.2f' }}%"></span></span><b>{{ b.value }}</b></li>{% endfor %}</ul>
+{% else %}<p class="empty">Nothing to show yet.</p>{% endif %}

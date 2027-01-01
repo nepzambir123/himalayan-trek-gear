@@ -1,12 +1,19 @@
-{% load money %}<div class="col-12 col-md-6 col-lg-4"><article class="product">
-  {% include 'treks/_art.html' %}
+{% load money i18n %}<div class="col-12 col-md-6 col-lg-4"><article class="product trek-card">
+  <div class="card-media">{% include 'treks/_art.html' %}<p class="tag">{{ t.duration_days }} {% translate "days" %}, {{ t.get_difficulty_display }}</p></div>
   <h3><a href="{% url 'trek' t.pk %}">{{ t.name }}</a></h3>
-  <p class="muted">{{ t.duration_days }} days, {{ t.get_difficulty_display }}</p>
+  {% if t.location %}<p class="muted mb-2">{{ t.location }}</p>{% endif %}
+  {% if t.rating_count %}<p class="stars mb-1"><span aria-hidden="true">{{ t.rating|stars }}</span> <span class="muted">{{ t.rating|floatformat:1 }} ({{ t.rating_count }})</span></p>{% endif %}
   <p>{{ t.summary }}</p>
-  <p class="muted">Includes: {{ t.included_list|join:", " }}</p>
-  <p class="mt-auto"><strong>{{ t.price_npr|npr }}</strong> per person{% if t.is_sample %} <span class="muted">(sample price)</span>{% endif %}</p>
+  {% with facilities=t.facilities.all %}{% if facilities %}<details class="fac-more"><summary>{% translate "What is included" %} ({{ facilities|length }})</summary>
+  <ul class="fac-short">{% for f in facilities %}<li>{% include 'treks/_facility_icon.html' with icon=f.icon %}{{ f.name }}</li>{% endfor %}</ul></details>{% endif %}{% endwith %}
+  <dl class="two-prices mt-auto">
+    <div><dt>{% translate "Per person" %}</dt><dd>{% trek_price t.price_npr %}</dd></div>
+    {% if t.group_price_npr %}<div><dt>{% translate "Group of about" %} {{ t.group_size }}</dt><dd>{% trek_price t.group_price_npr %}</dd></div>{% endif %}
+  </dl>
+  {% if t.is_sample %}<p class="muted mb-2">{% translate "Sample prices" %}</p>{% endif %}
   <div class="d-flex gap-2">
-    <a class="btn btn-plain flex-fill" href="{% url 'trek' t.pk %}">View Details<span class="visually-hidden">: {{ t.name }}</span></a>
-    <a class="btn btn-shop flex-fill" href="{% url 'book' t.pk %}">Book Now<span class="visually-hidden">: {{ t.name }}</span></a>
+    <a class="btn btn-plain flex-fill" href="{% url 'trek' t.pk %}">{% translate "View Details" %}<span class="visually-hidden">: {{ t.name }}</span></a>
+    {% if t.bookable %}<a class="btn btn-shop flex-fill" href="{% url 'book' t.pk %}">{% translate "Book Now" %}<span class="visually-hidden">: {{ t.name }}</span></a>{% endif %}
   </div>
+  {% if not t.bookable %}<p class="muted mt-2 mb-0">{% translate "Not taking bookings now" %}</p>{% endif %}
 </article></div>

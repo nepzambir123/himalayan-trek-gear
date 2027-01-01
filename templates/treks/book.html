@@ -1,17 +1,41 @@
-{% extends 'base.html' %}{% load money static %}
-{% block title %}Book {{ t.name }} | Himalayan Trek Gear{% endblock %}
+{% extends 'base.html' %}{% load money static i18n %}
+{% block title %}{% translate "Book your trek" %}: {{ t.name }} | Himalayan Trek Gear{% endblock %}
 {% block content %}
-<div class="container section narrow">
-  <a class="text-link" href="{% url 'trek' t.pk %}">Back to details</a>
-  <h1 class="page-title">Book your trek</h1>
-  <p>Destination: <strong>{{ t.name }}</strong>, {{ t.duration_days }} days<br>{{ t.price_npr|npr }} per person</p>
-  {% include 'treks/_sample.html' %}
-  <form method="post" class="mt-4">{% csrf_token %}
-    <input type="hidden" name="price" value="{{ t.price_npr }}">{{ form.token }}
-    {% for field in form.visible_fields %}<div class="mb-3">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}{{ form.token.errors }}
-    <p class="d-flex justify-content-between fs-5"><span>Total</span><strong id="trek-total" data-price="{{ t.price_npr }}" aria-live="polite">{{ t.price_npr|npr }} per person</strong></p>
-    <button class="btn btn-shop w-100">Request booking</button>
-    <p class="muted mt-2">No payment now. We will contact you to confirm.</p>
+<div class="container section">
+  <a class="text-link" href="{% url 'trek' t.pk %}">{% translate "Back to details" %}</a>
+  <h1 class="page-title">{% translate "Book your trek" %}</h1>
+  <form method="post" action="{% url 'book' t.pk %}" id="booking-form" class="row g-4 mt-1">{% csrf_token %}
+    <input type="hidden" name="price" value="{{ t.price_npr }}"><input type="hidden" name="group_price" value="{{ t.group_price_npr|default:'' }}">{{ form.token }}
+    <div class="col-12 col-lg-7"><div class="panel">
+      <h2>{% translate "Your trek" %}</h2>
+      <div class="mb-3">{{ form.trek.label_tag }}{{ form.trek }}<noscript><button class="btn btn-plain mt-2" formnovalidate>{% translate "Show the prices of this trek" %}</button></noscript></div>
+      <fieldset class="mb-3"><legend>{{ form.pricing.label }}</legend>
+        <div class="choices">{% for radio in form.pricing %}
+          {% if radio.data.value == 'group' %}<label class="choice" data-price="{{ t.group_price_npr }}" data-min="{{ t.group_min }}" data-max="{{ t.group_max }}">{{ radio.tag }}<span><strong>{% translate "Group package" %}</strong><br>{% trek_price t.group_price_npr %}<br><small>{% blocktranslate with low=t.group_min high=t.group_max best=t.group_size %}One fixed price for {{ low }} to {{ high }} people. Best for a group of {{ best }}.{% endblocktranslate %}</small></span></label>
+          {% else %}<label class="choice" data-price="{{ t.price_npr }}" data-min="1" data-max="{{ t.max_people }}">{{ radio.tag }}<span><strong>{% translate "Per person" %}</strong><br>{% trek_price t.price_npr %}<br><small>{% blocktranslate with most=t.max_people %}Times the number of trekkers, 1 to {{ most }} people.{% endblocktranslate %}</small></span></label>{% endif %}{% endfor %}
+        </div>{{ form.pricing.errors }}</fieldset>
+      <div class="row g-3">
+        <div class="col-12 col-sm-6">{{ form.people.label_tag }}{{ form.people }}{{ form.people.errors }}</div>
+        <div class="col-12 col-sm-6">{{ form.date.label_tag }}{{ form.date }}{{ form.date.errors }}</div>
+      </div>
+      <div class="mt-3">{% include 'treks/_closures.html' %}</div>
+      <h2>{% translate "Your details" %}</h2>
+      {% for field in form %}{% if field.name in 'name email phone special_requests' %}<div class="mb-3">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endif %}{% endfor %}
+      {{ form.non_field_errors }}{{ form.token.errors }}
+    </div></div>
+    <div class="col-12 col-lg-5"><div class="panel summary">
+      <h2>{{ t.name }}</h2>
+      <p>{% if t.location %}{{ t.location }}<br>{% endif %}{{ t.duration_days }} {% translate "days" %}, {{ t.get_difficulty_display }}</p>
+      <ul class="fac-short">{% for f in t.facilities.all %}<li>{% include 'treks/_facility_icon.html' with icon=f.icon %}{{ f.name }}</li>{% endfor %}</ul>
+      <div id="trek-total" data-rate="{{ usd_rate }}" data-range="{% translate "People for this price:" %}" data-fixed="{% translate "One fixed price for the whole group" %}" data-about="{% translate "about" %}" data-cheaper="{% translate "The other price type costs less:" %}" aria-live="polite">
+        <p class="mb-1" data-sum>{% translate "Per person: price times the number of trekkers. Group: one fixed price." %}</p>
+        <p class="total"><span>{% translate "Total" %}</span><strong data-total>{{ t.price_npr|npr }} / {% translate "Per person" %}</strong></p>
+        <p class="muted" data-tip></p>
+      </div>
+      {% include 'treks/_sample.html' %}
+      <button class="btn btn-shop w-100 mt-3">{% translate "Request booking" %}</button>
+      <p class="muted mt-2 mb-0">{% translate "No payment now. We will contact you to confirm." %}</p>
+    </div></div>
   </form>
 </div>
 <script src="{% static 'js/booking.js' %}"></script>

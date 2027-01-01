@@ -1,0 +1,9 @@
+{% extends "admin/change_form_object_tools.html" %}
+{% block object-tools-items %}
+<li><a href="{% url 'admin:treks_booking_invoice' original.pk %}">Invoice</a></li>
+{% if perms.shop.add_payment %}
+{% if original.status != 'cancelled' and original.remaining_npr > 0 %}<li><a href="{% url 'admin:shop_payment_add' %}?booking={{ original.pk }}&amp;amount_npr={{ original.remaining_npr }}">Record payment</a></li>{% endif %}
+{% if original.paid_npr > 0 %}<li><a href="{% url 'admin:shop_payment_add' %}?booking={{ original.pk }}&amp;kind=refund">Record refund</a></li>{% endif %}
+{% endif %}
+{{ block.super }}
+{% endblock %}

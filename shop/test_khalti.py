@@ -7,7 +7,7 @@ from django.contrib.auth.models import User
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 
-from .models import Order, Product
+from .models import DeliveryArea, Order, Product
 
 PAGE = 'https://test-pay.khalti.com/?pidx=P1'
 
@@ -31,7 +31,7 @@ class KhaltiTests(TestCase):
         self.client.post(f"/cart/add/{Product.objects.get(name='Two-Person Camp Tent').pk}/", {'quantity': 1})
         prices = self.client.get('/checkout/').context['prices']
         result = self.client.post('/checkout/', {'name': 'Maya', 'phone': '9800000000', 'address': 'Patan',
-                                                 'area': 1, 'payment': 'khalti', 'prices': prices})
+                                                 'area': DeliveryArea.objects.get(name='Inside Kathmandu Valley').pk, 'payment': 'khalti', 'prices': prices})
         return Order.objects.get(), result
 
     def come_back(self, order, *replies, query='?pidx=P1&status=Completed'):
@@ -109,7 +109,7 @@ class KhaltiTests(TestCase):
         order, _ = self.order()
         self.client.force_login(User.objects.create_superuser('boss'))
         self.net.side_effect = [self.lookup()]
-        self.client.post('/admin/shop/order/', {'action': 'check_khalti', '_selected_action': order.pk})
+        self.client.post('/admin/shop/order/', {'action': 'check_online', '_selected_action': order.pk})
         order.refresh_from_db()
         self.assertEqual(order.payment_status, 'paid')
         self.assertEqual(self.client.get(f'/admin/shop/order/{order.pk}/change/').status_code, 200)

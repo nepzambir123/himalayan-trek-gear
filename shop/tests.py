@@ -41,6 +41,16 @@ class HomeTests(TestCase):
     def test_npr(self):
         self.assertEqual([npr(n) for n in (450, 1500, 125000)], ['NPR 450', 'NPR 1,500', 'NPR 1,25,000'])
 
+    def test_dollar_prices_follow_the_admin_rate(self):
+        ShopInfo.objects.update(usd_rate=150)
+        Product.objects.filter(name='Trail 45L Backpack').update(price_npr=7520)  # $50.13, shown as $50
+        self.assertContains(self.client.get('/shop/'), '$50 <span class="rupees">NPR 7,520</span>')
+        found = self.client.get('/shop/?min_price=50&max_price=50').context['products']
+        self.assertIn('Trail 45L Backpack', [p.name for p in found])
+        self.assertNotIn('Two-Person Camp Tent', [p.name for p in found])
+        ShopInfo.objects.all().delete()
+        self.assertEqual(self.client.get('/shop/').status_code, 200)
+
     def test_contact_details_come_from_admin(self):
         self.assertContains(self.client.get('/'), 'sample contact details')
         ShopInfo.objects.update(phone='01-5550000', is_sample=False)
@@ -58,9 +68,9 @@ class ShopTests(TestCase):
 
     def test_search_filter_and_sort(self):
         self.assertEqual(self.names(q='tent'), ['Two-Person Camp Tent'])
-        tents = Category.objects.get(name='Tents').pk
+        tents = Category.objects.get(name='Camping Tents').pk
         self.assertEqual(self.names(category=tents), ['Two-Person Camp Tent'])
-        self.assertEqual(self.names(min_price=2500, max_price=3200, sort='price-low'),
+        self.assertEqual(self.names(min_price=17, max_price=21, sort='price-low'),
                          ['Folding Trekking Poles', 'Quick-Dry Hiking Pants'])
         self.assertEqual(self.names(sort='price-high')[0], 'Two-Person Camp Tent')
 
@@ -70,7 +80,7 @@ class ShopTests(TestCase):
         self.assertEqual(self.names(max_price=0), [])
 
     def test_pages_keep_filters(self):
-        cat = Category.objects.get(name='Tents')
+        cat = Category.objects.get(name='Camping Tents')
         for n in range(13):
             Product.objects.create(category=cat, name=f'T{n}', description='x', price_npr=5)
         self.assertContains(self.client.get('/shop/', {'max_price': 5}), 'max_price=5&amp;page=2')
@@ -93,7 +103,7 @@ class UploadTests(TestCase):
         p = Product.objects.first()
         return p, self.client.post(f'/admin/shop/product/{p.pk}/change/', {
             'category': p.category_id, 'name': p.name, 'description': p.description,
-            'price_npr': 900, 'stock': 1, 'active': 'on',
+            'price_npr': 900, 'discount_percent': 0, 'stock': 1, 'active': 'on',
             'images-TOTAL_FORMS': 1, 'images-INITIAL_FORMS': 0,
             'images-0-image': SimpleUploadedFile(name, data), 'images-0-description': 'Side view'})
 

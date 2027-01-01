@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}{% translate "Search" %} | Himalayan Trek Gear{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="container section">
+  <h1 class="page-title mb-3">{% translate "Search" %}</h1>
+  <form class="search-line" role="search"><input class="form-control" type="search" name="q" value="{{ q }}" maxlength="80" aria-label="{% translate "Search" %}" placeholder="{% translate "Treks, gear and guides" %}"{% if not q %} autofocus{% endif %}><button class="btn btn-shop">{% translate "Search" %}</button></form>
+  {% if treks %}<h2 class="mt-4">{% translate "Treks" %}</h2><div class="row g-4">{% for t in treks %}{% include 'treks/_card.html' %}{% endfor %}</div>{% endif %}
+  {% if products %}<h2 class="mt-5">{% translate "Gear" %}</h2><div class="row g-4">{% for p in products %}{% include 'shop/_card.html' %}{% endfor %}</div>{% endif %}
+  {% if posts %}<h2 class="mt-5">{% translate "Blog" %}</h2><div class="row g-4">{% for post in posts %}{% include 'website/_post.html' %}{% endfor %}</div>{% endif %}
+  {% if q and not treks and not products and not posts %}<p>{% translate "Nothing found. Try a shorter word." %}</p>{% endif %}
+</div>
+{% endblock %}

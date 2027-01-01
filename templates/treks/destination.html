@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}{{ d.name }} | Himalayan Trek Gear{% endblock %}
+{% block og_title %}{{ d.name }}{% endblock %}
+{% block description %}{{ d.summary }}{% endblock %}
+{% block og_image %}{% if d.image %}{{ d.image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block content %}
+<section class="page-hero">{% if d.image %}<img src="{{ d.image.url }}" alt="{{ d.image_description }}" fetchpriority="high">{% endif %}<div class="container"><h1>{{ d.name }}</h1><p class="lead">{{ d.summary }}</p>{% if d.image_credit %}<p class="hero-credit">{% translate "Photo:" %} {{ d.image_credit }}</p>{% endif %}</div></section>
+<div class="container section">
+  <a class="text-link" href="{% url 'destinations' %}">{% translate "All destinations" %}</a>
+  <div class="row g-4 mt-0"><div class="col-12 col-lg-7">{{ d.description|linebreaks }}</div>
+    {% if d.best_season or d.getting_there %}<div class="col-12 col-lg-5"><div class="panel">{% if d.best_season %}<h2>{% translate "Best season" %}</h2><p>{{ d.best_season }}</p>{% endif %}{% if d.getting_there %}<h2>{% translate "Getting there" %}</h2>{{ d.getting_there|linebreaks }}{% endif %}</div></div>{% endif %}</div>
+  <h2 class="mt-5">{% translate "Treks here" %}</h2>
+  <div class="row g-4">{% for t in treks %}{% include 'treks/_card.html' %}{% empty %}<p>{% translate "No treks here now. Please check back soon." %}</p>{% endfor %}</div>
+</div>
+{% endblock %}

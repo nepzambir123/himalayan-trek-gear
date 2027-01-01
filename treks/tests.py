@@ -18,7 +18,7 @@ class TrekTests(TestCase):
     def book(self, **data):
         return self.client.post(self.url, {
             'name': 'Maya', 'email': 'm@example.com', 'phone': '+977 9800000000', 'people': 3,
-            'date': timezone.localdate() + timedelta(days=30), 'token': uuid.uuid4(), 'price': self.t.price_npr, **data}, follow=True)
+            'date': timezone.localdate() + timedelta(days=30), 'token': uuid.uuid4(), 'pricing': 'person', 'price': self.t.price_npr, **data}, follow=True)
 
     def test_all_eight_treks_have_working_pages(self):
         self.assertEqual(len(self.client.get('/treks/').context['treks']), 8)

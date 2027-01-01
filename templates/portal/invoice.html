@@ -1,0 +1,28 @@
+{% load money static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+  <title>Invoice {{ number }}</title>
+  <link rel="stylesheet" href="{% static 'css/invoice.css' %}">
+  <script src="{% static 'js/portal.js' %}" defer></script>
+</head>
+<body>
+<p class="no-print"><button type="button" data-print>Print or save as PDF</button></p>
+<main>
+  <header><div>{% include "portal/_logo.html" %}<strong class="shop">Himalayan Trek Gear</strong>
+    {% if shop %}<p>{{ shop.address }}<br>{{ shop.phone }}<br>{{ shop.email }}{% if shop.pan_number %}<br>PAN/VAT: {{ shop.pan_number }}{% endif %}</p>{% endif %}</div>
+    <div class="right"><h1>Invoice</h1><p><strong>{{ number }}</strong><br>{{ x.created_at|date:"j F Y" }}{% if x.status == 'cancelled' %}<br><strong>CANCELLED</strong>{% endif %}</p></div></header>
+  <p><span class="quiet">For</span><br><strong>{{ x.name }}</strong><br>{{ x.phone }}{% if x.email %}<br>{{ x.email }}{% endif %}{% if x.address %}<br>{{ x.address }}{% endif %}</p>
+  <table>
+    <thead><tr><th>Item</th><th>Quantity</th><th>Price</th><th>Amount</th></tr></thead>
+    <tbody>{% for what, n, each, amount in lines %}<tr><td>{{ what }}</td><td>{{ n }}</td><td>{% if each %}{{ each|npr }}{% endif %}</td><td>{{ amount|rupees }}</td></tr>{% endfor %}</tbody>
+    <tfoot>
+      <tr><th colspan="3">Total</th><td>{{ x.total_npr|npr }}</td></tr>
+      {% for p in payments %}<tr class="light"><th colspan="3">{{ p.get_kind_display }}, {{ p.get_method_display }}, {{ p.verified_at|date:"j M Y" }}{% if p.reference %} ({{ p.reference }}){% endif %}</th><td>{% if p.kind == 'refund' %}{{ p.amount_npr|npr }}{% else %}-{{ p.amount_npr|npr }}{% endif %}</td></tr>{% endfor %}
+      {% if x.status != 'cancelled' %}<tr><th colspan="3">Still to pay</th><td>{{ x.remaining_npr|rupees }}</td></tr>{% endif %}
+    </tfoot>
+  </table>
+  {% if shop.invoice_note %}<p class="quiet">{{ shop.invoice_note }}</p>{% endif %}
+</main>
+</body>
+</html>

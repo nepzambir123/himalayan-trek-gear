@@ -1,0 +1,6 @@
+{% load money %}<div class="table-scroll" tabindex="0" role="region" aria-label="{{ report.title }} table"><table class="report-table">
+  <thead><tr>{% for c in report.columns %}<th scope="col">{{ c }}{% if forloop.counter0 in report.money %} (NPR){% endif %}</th>{% endfor %}</tr></thead>
+  <tbody>{% for row in report.rows %}<tr>{% for value in row %}{% if forloop.first %}<th scope="row">{{ value }}</th>{% else %}<td>{{ value|grouped }}</td>{% endif %}{% endfor %}</tr>
+  {% empty %}<tr><td colspan="{{ report.columns|length }}">Nothing in these dates.</td></tr>{% endfor %}</tbody>
+  {% if report.rows %}<tfoot><tr>{% for value in report.totals %}{% if forloop.first %}<th scope="row">{{ value }}</th>{% else %}<td>{{ value|grouped }}</td>{% endif %}{% endfor %}</tr></tfoot>{% endif %}
+</table></div>

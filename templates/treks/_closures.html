@@ -1,0 +1,1 @@
+{% load i18n %}{% if closures %}<p class="mb-1"><strong>{% translate "Closed dates" %}</strong></p><ul class="mb-3">{% for c in closures %}<li>{{ c.starts|date:"j M Y" }} - {{ c.ends|date:"j M Y" }}{% if c.reason %} ({{ c.reason }}){% endif %}</li>{% endfor %}</ul>{% endif %}

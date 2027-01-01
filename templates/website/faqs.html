@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}{% translate "Questions and answers" %} | Himalayan Trek Gear{% endblock %}
+{% block content %}
+<div class="container section narrow">
+  <h1 class="page-title mb-4">{% translate "Questions and answers" %}</h1>
+  {% if faqs %}{% include 'website/_faqs.html' %}{% else %}<p>{% translate "No questions yet." %}</p>{% endif %}
+  <p class="mt-4">{% translate "Did not find your answer?" %} <a class="text-link" href="{% url 'contact' %}">{% translate "Contact Us" %}</a></p>
+</div>
+{% endblock %}

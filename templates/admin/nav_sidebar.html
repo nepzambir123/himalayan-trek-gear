@@ -1,0 +1,17 @@
+<nav id="portal-nav" aria-label="Admin menu">
+  <a class="portal-brand" href="{% url 'admin:index' %}">{% include "portal/_logo.html" %}<span>{{ site_header }}</span></a>
+  <ul>
+    <li><a href="{% url 'admin:index' %}"{% if request.resolver_match.url_name == 'index' %} aria-current="page"{% endif %}>{% include "portal/_icon.html" with name="home" %}Dashboard</a></li>
+    {% if report_links %}<li><a href="{% url 'admin:reports' %}"{% if request.resolver_match.url_name == 'report' %} aria-current="page"{% endif %}>{% include "portal/_icon.html" with name="chart" %}Reports</a></li>{% endif %}
+  </ul>
+  {% for group in available_apps %}
+  <h2>{{ group.name }}</h2>
+  <ul>
+    {% for m in group.models %}{% if m.admin_url %}
+    <li><a href="{{ m.admin_url }}"{% if m.admin_url in request.path %} aria-current="page"{% endif %}>{% include "portal/_icon.html" with name=m.object_name|lower %}{{ m.name }}</a></li>
+    {% endif %}{% endfor %}
+    {% if group.name == 'Settings' and user.is_superuser %}<li><a href="{% url 'admin:backup' %}"{% if request.resolver_match.url_name == 'backup' %} aria-current="page"{% endif %}>{% include "portal/_icon.html" with name="backup" %}Database backup</a></li>{% endif %}
+  </ul>
+  {% endfor %}
+</nav>
+<div class="nav-shade" id="nav-shade" hidden></div>

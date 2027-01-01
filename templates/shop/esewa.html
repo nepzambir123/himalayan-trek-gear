@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% load money %}
+{% block title %}Pay with eSewa | Himalayan Trek Gear{% endblock %}
+{% block content %}
+<div class="container section narrow">
+  <h1 class="page-title">Pay with eSewa</h1>
+  <p>Order {{ order.pk }}: <strong>{{ order.total_npr|npr }}</strong>. This is a test payment, so no real money moves.</p>
+  <form method="post" action="{{ address }}">{% for name, value in fields.items %}<input type="hidden" name="{{ name }}" value="{{ value|stringformat:'s' }}">{% endfor %}<button class="btn btn-shop w-100">Continue to eSewa</button></form>
+  <a class="text-link" href="{% url 'order' order.pk %}">Pay later</a>
+</div>
+{% endblock %}
