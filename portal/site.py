@@ -10,7 +10,7 @@ from django.utils.functional import cached_property
 # Heading: models in the order they show.
 MENU = [
     ('Catalogue', ['shop.product', 'shop.category', 'shop.deliveryarea']),
-    ('Trekking', ['treks.destination', 'treks.trekpackage', 'treks.facility', 'treks.booking', 'treks.guide']),
+    ('Trekking', ['treks.destination', 'treks.trekpackage', 'treks.trekkinglocation', 'treks.facility', 'treks.booking', 'treks.guide']),
     ('Sales', ['shop.order', 'shop.payment', 'portal.customer', 'shop.review', 'website.contactmessage']),
     ('Marketing', ['shop.coupon', 'shop.offer', 'website.banner', 'website.subscriber']),
     ('Website', ['website.aboutpage', 'website.teammember', 'website.galleryphoto', 'website.post', 'website.faq', 'website.testimonial']),

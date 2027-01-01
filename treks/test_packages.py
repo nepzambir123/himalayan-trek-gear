@@ -240,7 +240,7 @@ class StaffTests(PackageCase):
         data = {'name': 'Rara Lake', 'location': 'Mugu', 'summary': 'x', 'description': 'x', 'price_npr': 90000, 'max_people': 20, 'group_price_npr': 700000,
                 'group_size': 10, 'group_min': 2, 'group_max': 12, 'duration_days': 9, 'difficulty': 'moderate', 'safety': 'x', 'active': 'on', 'bookable': 'on',
                 'facilities': [f.pk for f in Facility.objects.all()[:3]]}
-        for prefix in ('days', 'closures', 'gallery'):
+        for prefix in ('places', 'days', 'closures', 'gallery'):
             data |= {f'{prefix}-TOTAL_FORMS': 0, f'{prefix}-INITIAL_FORMS': 0}
         self.assertContains(self.client.post('/admin/treks/trekpackage/add/', {**data, 'group_size': 15}), 'recommended group size must be between')
         self.assertContains(self.client.post('/admin/treks/trekpackage/add/', {**data, 'group_price_npr': 0}), 'greater than or equal to 1')

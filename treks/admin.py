@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib import admin, messages
-from django.db import transaction
-from django.db.models import Count
+from django.db import models, transaction
+from django.db.models import Count, F
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import format_html
@@ -11,12 +11,81 @@ from shop.admin_display import PortalAdmin, ReadOnlyInline, badge, thumbnail
 from shop.templatetags.money import npr
 
 from .emails import tell_customer
-from .models import Booking, Closure, Destination, Facility, Guide, GuideLeave, ItineraryDay, TrekImage, TrekPackage, total_for
+from . import route
+from .models import (Booking, Closure, Destination, Facility, Guide, GuideLeave, ItineraryDay, ItineraryImage, TrekImage, TrekkingLocation,
+                     TrekPackage, total_for)
 
 
-class DayInline(admin.TabularInline):
+class DayForm(forms.ModelForm):
+    trail_file = forms.FileField(label='Trail line (GPX file)', required=False, help_text='Optional. Draws the exact trail on the map instead of a straight line')
+
+    def _get_validation_exclusions(self):
+        # DayFormSet checks the day numbers together, so that two days can swap.
+        return super()._get_validation_exclusions() | {'day'}
+
+    def clean_trail_file(self):
+        upload = self.cleaned_data['trail_file']
+        if not upload:
+            return None
+        try:
+            return [['walk', route.read_gpx(upload)]]
+        except ValueError as problem:
+            raise forms.ValidationError(str(problem))
+
+    def save(self, commit=True):
+        if self.cleaned_data.get('trail_file'):
+            self.instance.trail = self.cleaned_data['trail_file']
+        return super().save(commit)
+
+
+class DayFormSet(forms.BaseInlineFormSet):
+    def clean(self):
+        super().clean()
+        seen = set()
+        for form in self.forms:
+            data = getattr(form, 'cleaned_data', None) or {}
+            day = data.get('day')
+            if day and not data.get('DELETE'):
+                if day in seen:
+                    form.add_error('day', 'Another entry already has this day number.')
+                seen.add(day)
+
+    def save(self, commit=True):
+        # Move the changed days out of the way first, so new numbers never meet old ones.
+        moving = [f.instance.pk for f in self.initial_forms if f.has_changed()]
+        ItineraryDay.objects.filter(pk__in=moving).update(day=F('day') + 1000)
+        return super().save(commit)
+
+
+class DayInline(admin.StackedInline):
     model = ItineraryDay
-    extra = 1
+    form, formset = DayForm, DayFormSet
+    extra = 0
+    verbose_name, verbose_name_plural = 'itinerary day', 'Daily itinerary'
+    fields = [('day', 'title'), ('location', 'starts_from', 'travel'), ('distance_km', 'walking_hours'), 'activities', 'trail_file']
+    formfield_overrides = {models.TextField: {'widget': forms.Textarea(attrs={'rows': 2})}}
+
+    def get_formset(self, request, obj=None, **kwargs):
+        self.package = obj
+        return super().get_formset(request, obj, **kwargs)
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        if db_field.name in ('location', 'starts_from'):
+            kwargs['queryset'] = TrekkingLocation.objects.filter(package=self.package)  # never another trek's places
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
+
+
+class PlaceInline(admin.TabularInline):
+    model = TrekkingLocation
+    extra = 0
+    show_change_link = True
+    verbose_name, verbose_name_plural = 'place', 'Places on the map (save, then press Change on a place to add its photos)'
+    fields = ['name', 'latitude', 'longitude', 'altitude_m']
+
+
+class ItineraryImageInline(admin.TabularInline):
+    model = ItineraryImage
+    extra = 3
 
 
 class TrekImageInline(admin.TabularInline):
@@ -59,7 +128,7 @@ class FacilityAdmin(PortalAdmin):
 
 @admin.register(TrekPackage)
 class TrekPackageAdmin(PortalAdmin):
-    inlines = [DayInline, ClosureInline, TrekImageInline]
+    inlines = [PlaceInline, DayInline, ClosureInline, TrekImageInline]
     list_display = ['photo', 'name', 'price_npr', 'group_price_npr', 'duration_days', 'difficulty', 'featured', 'bookable', 'active']
     list_display_links = ['name']
     list_editable = ['price_npr', 'group_price_npr', 'duration_days', 'difficulty', 'featured', 'bookable', 'active']
@@ -98,6 +167,44 @@ class TrekPackageAdmin(PortalAdmin):
     @admin.action(description='Deactivate selected packages', permissions=['change'])
     def switch_off(self, request, queryset):
         self.message_user(request, f'{queryset.update(active=False)} deactivated.', messages.SUCCESS)
+
+
+@admin.register(TrekkingLocation)
+class TrekkingLocationAdmin(PortalAdmin):
+    inlines = [ItineraryImageInline]
+    list_display = ['photo', 'name', 'package', 'altitude_m', 'on_days', 'number_of_photos']
+    list_display_links = ['name']
+    list_filter = ['package']
+    list_select_related = ['package']
+    search_fields = ['name', 'package__name']
+    fieldsets = [
+        (None, {'fields': ['package', 'name', 'altitude_m', 'description', 'accommodation']}),
+        ('Map position', {'fields': ['latitude', 'longitude'], 'classes': ['map-position'],
+                          'description': 'Click the map or drag the marker to set the position.'}),
+    ]
+
+    class Media:
+        css = {'all': ['vendor/leaflet/leaflet.css']}
+        js = ['vendor/leaflet/leaflet.js', 'js/map-picker.js']
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).prefetch_related('photos', 'days')
+
+    def get_readonly_fields(self, request, obj=None):
+        return ['package'] if obj else []  # its days belong to the same trek
+
+    @admin.display(description='Photo')
+    def photo(self, place):
+        photos = place.photos.all()
+        return thumbnail(photos[0].image if photos else None)
+
+    @admin.display(description='Days')
+    def on_days(self, place):
+        return ', '.join(str(d.day) for d in place.days.all()) or 'Passed on the way'
+
+    @admin.display(description='Photos')
+    def number_of_photos(self, place):
+        return len(place.photos.all())
 
 
 class LeaveInline(admin.TabularInline):

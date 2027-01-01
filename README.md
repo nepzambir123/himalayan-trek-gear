@@ -5,6 +5,7 @@
     python manage.py seed_demo
     python manage.py seed_treks
     python manage.py seed_content
+    python manage.py seed_routes
     python manage.py createsuperuser
     python manage.py runserver
 
@@ -25,6 +26,16 @@ Edit `locale/ne/LC_MESSAGES/django.po`, run `python manage.py compile_nepali` an
 ## Going online
 
 Set the `DJANGO_` lines from `.env.example`, use HTTPS, run `python manage.py collectstatic`, and let the web server serve `staticfiles/` and `media/`. Set up real email first. Run `python manage.py check --deploy` before opening.
+
+## Route maps
+
+Each trek page has a map with a numbered marker for every day. Change it in Admin under Trek packages.
+
+1. Under Places on the map, add each place and save. Press Change on a place to set its position on a map, write about it and add photos.
+2. Under Daily itinerary, choose the place for each day. On day 1 also choose where the day starts.
+3. To change the order, change the day numbers and save.
+
+A day is drawn as a straight line until you upload a GPX file of the trail. If you move a place away from its trail, the line goes straight again. `seed_routes` maps the eight starter treks and never changes a trek that already has places. Their photos are in `media/itinerary/`, which Git does not keep.
 
 ## Admin portal
 

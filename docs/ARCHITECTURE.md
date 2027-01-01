@@ -12,7 +12,7 @@ Django, Bootstrap and a Supabase (Postgres) database, or SQLite when `.env.local
 
 ## Data
 
-- Now - Category, Product, ProductImage, DeliveryArea, Order, OrderItem, TrekPackage, ItineraryDay, Facility, Closure, Booking, Payment, Coupon, Offer, Guide, GuideLeave, Destination, Review, WishlistItem, CustomerDetails, GalleryPhoto, TeamMember and ContactMessage. Uploaded photos go in `media/`. Prices are whole rupees.
+- Now - Category, Product, ProductImage, DeliveryArea, Order, OrderItem, TrekPackage, ItineraryDay, Facility, Closure, Booking, Payment, Coupon, Offer, Guide, GuideLeave, Destination, Review, WishlistItem, CustomerDetails, TrekkingLocation, ItineraryImage, GalleryPhoto, TeamMember and ContactMessage. Uploaded photos go in `media/`. Prices are whole rupees.
 
 ## Rules
 
@@ -33,6 +33,8 @@ Django, Bootstrap and a Supabase (Postgres) database, or SQLite when `.env.local
 - The cart lives in the session. Cancelling an order in Admin returns its stock.
 - TODO - custom SMTP in Supabase before going online
 - A Destination is a region that holds TrekPackages.
+- Route maps: TrekPackage (the trek) has ItineraryDays and TrekkingLocations, and a location has ItineraryImages. A day points at its location, so two days can share one marker. `treks/route.py` prepares the page and `static/js/route-map.js` draws it.
+- Map pictures come from OpenStreetMap, whose public server is for light use. Keep its credit on the map. Starter trail lines and positions are OpenStreetMap data too.
 - `Review.allowed` decides who may review. An edited review goes back to pending.
 - Weather comes from Open-Meteo in `treks/weather.py`, is kept for an hour and sends only coordinates.
 - Login and contact form limits are in `shop/limits.py`.

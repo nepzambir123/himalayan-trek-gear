@@ -1173,3 +1173,78 @@ msgstr "पदयात्रा"
 
 msgid "treks"
 msgstr "पदयात्रा"
+
+msgid "Your route, day by day"
+msgstr "तपाईंको बाटो, दिनदिनै"
+
+msgid "Choose a numbered marker or a day to see the walk, the height, your bed for the night and photos."
+msgstr "हिँडाइ, उचाइ, रात बस्ने ठाउँ र तस्बिर हेर्न नम्बर भएको चिन्ह वा दिन छान्नुहोस्।"
+
+msgid "Map of the %(name)s route"
+msgstr "%(name)s बाटोको नक्सा"
+
+msgid "Start"
+msgstr "सुरु"
+
+msgid "Finish"
+msgstr "अन्त्य"
+
+msgid "Zoom in"
+msgstr "नजिक हेर्नुहोस्"
+
+msgid "Zoom out"
+msgstr "टाढा हेर्नुहोस्"
+
+msgid "Show the whole route"
+msgstr "पूरै बाटो देखाउनुहोस्"
+
+msgid "On foot"
+msgstr "पैदल"
+
+msgid "By road"
+msgstr "सडकबाट"
+
+msgid "By plane"
+msgstr "हवाईजहाजबाट"
+
+msgid "By road, then on foot"
+msgstr "सडकबाट, त्यसपछि पैदल"
+
+msgid "By plane, then on foot"
+msgstr "हवाईजहाजबाट, त्यसपछि पैदल"
+
+msgid "What you do"
+msgstr "के गर्ने"
+
+msgid "About this place"
+msgstr "यो ठाउँको बारेमा"
+
+msgid "On the way"
+msgstr "बाटोमा"
+
+msgid "Height"
+msgstr "उचाइ"
+
+msgid "Distance"
+msgstr "दूरी"
+
+msgid "Walking time"
+msgstr "हिँड्ने समय"
+
+msgid "%(hours)s hours"
+msgstr "%(hours)s घण्टा"
+
+msgid "Travel"
+msgstr "यात्रा"
+
+msgid "Distances, times and heights are approximate. This map is for planning, not for finding your way."
+msgstr "दूरी, समय र उचाइ अनुमानित हुन्। यो नक्सा योजना बनाउन हो, बाटो पत्ता लगाउन होइन।"
+
+msgid "Daily itinerary"
+msgstr "दैनिक यात्रा तालिका"
+
+msgid "Previous photo"
+msgstr "अघिल्लो तस्बिर"
+
+msgid "Next photo"
+msgstr "अर्को तस्बिर"

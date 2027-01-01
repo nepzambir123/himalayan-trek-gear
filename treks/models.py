@@ -251,11 +251,62 @@ class GuideLeave(models.Model):
             raise ValidationError({'ends': 'This cannot be before the first day.'})
 
 
+class TrekkingLocation(models.Model):
+    """A place on one trek's map. Two treks that pass the same village each have their own."""
+    package = models.ForeignKey(TrekPackage, on_delete=models.CASCADE, related_name='places', verbose_name='trek')
+    name = models.CharField(max_length=80)
+    latitude = models.DecimalField(max_digits=9, decimal_places=6, validators=[MinValueValidator(-90), MaxValueValidator(90)], help_text='Like 27.804166')
+    longitude = models.DecimalField(max_digits=9, decimal_places=6, validators=[MinValueValidator(-180), MaxValueValidator(180)], help_text='Like 86.709796')
+    altitude_m = models.PositiveSmallIntegerField('altitude (m)', null=True, blank=True, validators=[MaxValueValidator(8849)])
+    description = models.TextField(blank=True)
+    accommodation = models.TextField('where trekkers sleep', blank=True)
+
+    class Meta:
+        ordering = ['package', 'id']
+        verbose_name = 'place on the map'
+        verbose_name_plural = 'places on the map'
+        constraints = [models.UniqueConstraint(fields=['package', 'name'], name='one_place_per_name', violation_error_message='This trek already has a place with that name.')]
+
+    def __str__(self):
+        return self.name
+
+
+class ItineraryImage(models.Model):
+    location = models.ForeignKey(TrekkingLocation, on_delete=models.CASCADE, related_name='photos')
+    image = models.ImageField(upload_to='itinerary/')
+    description = models.CharField(max_length=160, help_text='Say what the photo shows. Visitors see this under it')
+    credit = models.CharField('photo credit', max_length=200, blank=True, help_text='Photographer and licence, if the photo is not yours')
+    source = models.URLField('photo source', max_length=500, blank=True, help_text='Page the photo came from')
+    order = models.PositiveSmallIntegerField(default=0, help_text='Lower numbers show first')
+
+    class Meta:
+        ordering = ['order', 'id']
+        verbose_name = 'photo'
+
+    def __str__(self):
+        return self.description
+
+
 class ItineraryDay(models.Model):
+    class Travel(models.TextChoices):
+        WALK = 'walk', _('On foot')
+        DRIVE = 'drive', _('By road')
+        FLY = 'fly', _('By plane')
+        DRIVE_WALK = 'drive_walk', _('By road, then on foot')
+        FLY_WALK = 'fly_walk', _('By plane, then on foot')
+
     package = models.ForeignKey(TrekPackage, on_delete=models.CASCADE, related_name='days')
-    day = models.PositiveSmallIntegerField(validators=[MinValueValidator(1)])
+    day = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(60)])
     title = models.CharField(max_length=100)
+    location = models.ForeignKey(TrekkingLocation, on_delete=models.SET_NULL, null=True, blank=True, related_name='days', verbose_name='place on the map',
+                                 help_text='Where the numbered marker goes. Add the place first if it is not in the list')
+    starts_from = models.ForeignKey(TrekkingLocation, on_delete=models.SET_NULL, null=True, blank=True, related_name='+',
+                                    help_text="Needed on day 1. Later, leave empty to start from the day before's place")
+    travel = models.CharField('how you travel', max_length=10, choices=Travel, default=Travel.WALK)
+    distance_km = models.DecimalField('walking distance (km)', max_digits=4, decimal_places=1, null=True, blank=True, validators=[MinValueValidator(0)])
+    walking_hours = models.CharField(max_length=20, blank=True, help_text='Like 5 to 6')
     activities = models.TextField()
+    trail = models.JSONField(default=list, blank=True, editable=False)  # [[walk, drive or fly, [[latitude, longitude], ...]], ...]
 
     class Meta:
         ordering = ['day']

@@ -14,7 +14,7 @@ ROLES = {
                      + allow('shop', 'order', 'orderitem', can=('view', 'change')) + allow('shop', 'payment', can=WORK)
                      + allow('portal', 'customer', can=('view', 'change')) + allow('shop', 'review', can=('view', 'change'))
                      + allow('website', 'contactmessage', can=('view', 'change'))),
-    'Trek coordinator': (allow('treks', 'destination', 'trekpackage', 'trekimage', 'itineraryday', 'facility', 'closure', 'guide', 'guideleave')
+    'Trek coordinator': (allow('treks', 'destination', 'trekpackage', 'trekimage', 'itineraryday', 'trekkinglocation', 'itineraryimage', 'facility', 'closure', 'guide', 'guideleave')
                          + allow('treks', 'booking', can=('view', 'change')) + allow('shop', 'payment', can=('view', 'add'))
                          + allow('portal', 'customer', can=LOOK) + allow('shop', 'review', can=('view', 'change'))
                          + allow('website', 'contactmessage', can=('view', 'change'))),

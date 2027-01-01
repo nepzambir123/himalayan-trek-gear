@@ -1,0 +1,40 @@
+{% load i18n money %}<section class="route mt-5" id="route">
+  <h2>{% translate "Your route, day by day" %}</h2>
+  <p class="intro">{% translate "Choose a numbered marker or a day to see the walk, the height, your bed for the night and photos." %}</p>
+  <div class="route-view">
+    <div class="route-map"><div id="route-map" role="region" aria-label="{% blocktranslate with name=t.name %}Map of the {{ name }} route{% endblocktranslate %}"
+      data-start="{% translate "Start" %}" data-finish="{% translate "Finish" %}" data-day="{% translate "Day" %}" data-in="{% translate "Zoom in" %}" data-out="{% translate "Zoom out" %}" data-all="{% translate "Show the whole route" %}"></div>
+      <ul class="route-key" aria-hidden="true"><li class="key-walk">{% translate "On foot" %}</li><li class="key-drive">{% translate "By road" %}</li><li class="key-fly">{% translate "By plane" %}</li></ul></div>
+    <div class="route-panel" aria-live="polite">
+      {% for s in route.stops %}<article class="stop" id="{{ s.key }}"{% if not forloop.first %} hidden{% endif %}>
+        {% include 'treks/_stop_photos.html' with photos=s.photos %}
+        <div class="stop-text"><p class="stop-day">{% translate "Day" %} {{ s.day.day }}</p>
+          <h3>{{ s.place.name }}</h3><p class="muted">{{ s.day.title }}</p>
+          <dl class="stop-facts">{% include 'treks/_stop_facts.html' %}</dl>
+          <h4>{% translate "What you do" %}</h4>{{ s.day.activities|linebreaks }}
+          {% if s.place.description %}<h4>{% translate "About this place" %}</h4>{{ s.place.description|linebreaks }}{% endif %}
+          {% if s.place.accommodation %}<h4>{% translate "Where you stay" %}</h4>{{ s.place.accommodation|linebreaks }}{% endif %}</div>
+      </article>{% endfor %}
+      {% for s in route.passed %}<article class="stop" id="{{ s.key }}" hidden>
+        {% include 'treks/_stop_photos.html' with photos=s.photos %}
+        <div class="stop-text"><p class="stop-day">{% if s.place == route.start %}{% translate "Start" %}{% else %}{% translate "On the way" %}{% endif %}</p>
+          <h3>{{ s.place.name }}</h3>
+          {% if s.place.altitude_m %}<dl class="stop-facts"><div><dt>{% translate "Height" %}</dt><dd>{{ s.place.altitude_m|grouped }} m</dd></div></dl>{% endif %}
+          {{ s.place.description|linebreaks }}</div>
+      </article>{% endfor %}
+    </div>
+  </div>
+  <p class="muted route-note">{% translate "Distances, times and heights are approximate. This map is for planning, not for finding your way." %}</p>
+  <h3 class="mt-4">{% translate "Daily itinerary" %}</h3>
+  <ol class="day-cards">{% for s in route.stops %}<li class="day-card" data-key="{{ s.key }}">
+    {% with photo=s.photos.0 %}{% if photo %}<img src="{{ photo.image.url }}" alt="" loading="lazy">{% else %}<span class="day-blank" aria-hidden="true"></span>{% endif %}{% endwith %}
+    <span class="day-number" aria-hidden="true">{{ s.day.day }}</span>
+    <div><h4><button type="button"><span class="visually-hidden">{% translate "Day" %} {{ s.day.day }}: </span>{{ s.place.name }}</button></h4>
+      <p class="muted">{{ s.day.title }}</p>
+      <dl class="stop-facts">{% include 'treks/_stop_facts.html' %}</dl>
+      <p>{{ s.day.activities }}</p>
+      {% if s.place.accommodation %}<p class="day-bed"><strong>{% translate "Where you stay" %}:</strong> {{ s.place.accommodation }}</p>{% endif %}</div>
+  </li>{% endfor %}</ol>
+  {{ route.map|json_script:"route-data" }}
+</section>
+{% include '_viewer.html' %}

@@ -39,13 +39,40 @@ if (calculator) {
 // Gallery photos open large. Without this script they open as plain pictures.
 const viewer = document.getElementById('viewer');
 if (viewer) {
-  document.querySelectorAll('[data-photo]').forEach((link) => link.addEventListener('click', (e) => {
-    e.preventDefault();
-    const small = link.querySelector('img');
-    viewer.querySelector('img').src = link.href;
+  let album = [];
+  let at = 0;
+  const show = (n) => {
+    at = (n + album.length) % album.length;
+    const small = album[at].querySelector('img');
+    viewer.querySelector('img').src = album[at].href;
     viewer.querySelector('img').alt = small.alt;
     viewer.querySelector('p').textContent = small.alt;
+    viewer.querySelectorAll('.viewer-move').forEach((b) => { b.hidden = album.length < 2; });
+  };
+  document.querySelectorAll('[data-photo]').forEach((link) => link.addEventListener('click', (e) => {
+    e.preventDefault();
+    album = [...link.closest('[data-album]').querySelectorAll('[data-photo]')];
+    show(album.indexOf(link));
     viewer.showModal();
   }));
-  viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('click', (e) => {
+    if (e.target === viewer) viewer.close();
+    if (e.target.dataset.move) show(at + Number(e.target.dataset.move));
+  });
+  viewer.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
 }
+
+// Photos of one place, side by side. They can also be swiped.
+document.querySelectorAll('.album').forEach((album) => {
+  const strip = album.querySelector('.album-strip');
+  const count = album.querySelector('.album-count');
+  const now = () => Math.round(strip.scrollLeft / (strip.clientWidth || 1));
+  album.querySelectorAll('.album-move').forEach((button) => button.addEventListener('click', () => {
+    const all = strip.children.length;
+    strip.scrollTo({ left: ((now() + Number(button.dataset.move) + all) % all) * strip.clientWidth });
+  }));
+  if (count) strip.addEventListener('scroll', () => { count.textContent = `${now() + 1} / ${strip.children.length}`; });
+});

@@ -5,9 +5,9 @@
 <div class="container section">
   <h1 class="page-title">{% translate "Photo gallery" %}</h1>
   <nav class="chips" aria-label="{% translate "Category" %}"><a href="{% url 'gallery' %}"{% if not category %} aria-current="true"{% endif %}>{% translate "All" %}</a>{% for value, label in categories %}<a href="?category={{ value }}"{% if category == value %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>
-  {% if photos %}<div class="gallery">{% for x in photos %}<figure><a href="{{ x.image.url }}" data-photo><img src="{{ x.image.url }}" alt="{{ x.description }}" loading="lazy"></a><figcaption><strong>{{ x.title }}</strong>{% if x.credit %}<small>{% translate "Photo:" %} {% if x.source %}<a href="{{ x.source }}">{{ x.credit }}</a>{% else %}{{ x.credit }}{% endif %}</small>{% endif %}</figcaption></figure>{% endfor %}</div>
+  {% if photos %}<div class="gallery" data-album>{% for x in photos %}<figure><a href="{{ x.image.url }}" data-photo><img src="{{ x.image.url }}" alt="{{ x.description }}" loading="lazy"></a><figcaption><strong>{{ x.title }}</strong>{% if x.credit %}<small>{% translate "Photo:" %} {% if x.source %}<a href="{{ x.source }}">{{ x.credit }}</a>{% else %}{{ x.credit }}{% endif %}</small>{% endif %}</figcaption></figure>{% endfor %}</div>
   {% else %}<p>{% translate "No photos here yet." %}</p>{% endif %}
   {% include '_pages.html' with rows=photos %}
 </div>
-<dialog id="viewer" aria-label="{% translate "Photo" %}"><form method="dialog"><button aria-label="{% translate "Close" %}">&times;</button></form><img alt=""><p></p></dialog>
+{% include '_viewer.html' %}
 {% endblock %}

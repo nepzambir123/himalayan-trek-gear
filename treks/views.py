@@ -17,6 +17,7 @@ from shop.models import CustomerDetails, ShopInfo
 from shop.offers import with_ratings
 from shop.views import reviews_of
 
+from . import route
 from .emails import tell_customer
 from .forms import BookingForm, CalculatorForm, TrekFilter
 from .models import Booking, Destination, Facility, Pricing, TrekPackage, total_for
@@ -82,7 +83,7 @@ def upcoming_closures(t):
 def trek(request, pk):
     found = get_object_or_404(TrekPackage.objects.prefetch_related('days', 'gallery', 'facilities').select_related('destination'), pk=pk, active=True)
     return render(request, 'treks/detail.html', {
-        't': found, 'not_included': Facility.objects.exclude(packages=found), 'closures': upcoming_closures(found),
+        't': found, 'route': route.build(found), 'other_days': [d for d in found.days.all() if not d.location_id], 'not_included': Facility.objects.exclude(packages=found), 'closures': upcoming_closures(found),
         **reviews_of(request, found), 'score': found.reviews.filter(status='approved').aggregate(rating=Avg('rating'), count=Count('pk')),
         'structured': seo.trek(request, found)})
 
