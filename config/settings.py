@@ -15,7 +15,6 @@ import sys
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
-from django.utils.translation import gettext_lazy as _
 
 from .database import is_ready, supabase
 
@@ -152,7 +151,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
 LANGUAGE_CODE = 'en'
-LANGUAGES = [('en', _('English')), ('ne', _('Nepali'))]
+LANGUAGES = [('en', 'English'), ('ne', 'Nepali')]  # plain text, because Vercel reads the settings before Django starts
 LOCALE_PATHS = [BASE_DIR / 'locale']
 
 TIME_ZONE = 'Asia/Kathmandu'
