@@ -66,6 +66,8 @@ FAQS = [
     ('What is the difference between the per-person and group price?', 'The per-person price is multiplied by the number of trekkers. The group price is one fixed amount for the whole group, whatever its size within the limits shown. The price calculator shows which costs less.'),
     ('Can I trek without experience?', 'Yes, if you choose an easier route. Look for treks marked Easy, and walk regularly in the weeks before you travel.'),
     ('Do I need travel insurance?', 'Yes. Buy insurance that covers your highest altitude and helicopter rescue.'),
+    ('Which permits do I need?', 'Every trek needs a national park or conservation area permit. Manaslu and Upper Mustang also need a restricted area permit, arranged through a registered trekking agency. Fees and rules change, so we check them with you before you travel. Your package includes the permits.'),
+    ('Do I need a guide?', 'Yes for restricted areas such as Manaslu and Upper Mustang, and most other routes ask for a licensed guide too. All our treks include one.'),
     ('How much is delivery for trekking gear?', 'Choose your delivery area at checkout and the fee is added to your total before you order.'),
     ('How can I pay for an order?', 'Cash on Delivery is available. Other ways to pay show at checkout when they are switched on.'),
 ]

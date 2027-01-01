@@ -2531,7 +2531,7 @@
      "from": null,
      "travel": "walk",
      "km": 6.5,
-     "hours": "4 to 5",
+     "hours": "5 to 6",
      "trail": [
       [
        "walk",
@@ -2867,7 +2867,7 @@
      "from": "Pokhara",
      "travel": "drive_walk",
      "km": 13.6,
-     "hours": "5 to 6",
+     "hours": "6 to 7",
      "trail": [
       [
        "drive",
@@ -5601,7 +5601,7 @@
      "from": null,
      "travel": "walk",
      "km": 11.0,
-     "hours": "6 to 7",
+     "hours": "7 to 8",
      "trail": [
       [
        "walk",
