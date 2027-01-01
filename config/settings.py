@@ -176,7 +176,8 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'  # collectstatic puts the files here for 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 STORAGES = {
-    'default': {'BACKEND': 'shop.storage.SupabaseStorage' if SUPABASE_URL and SUPABASE_SECRET_KEY
+    # Online, photos are always in Supabase. Showing them needs no key, but adding new ones in Admin does.
+    'default': {'BACKEND': 'shop.storage.SupabaseStorage' if SUPABASE_URL and (SUPABASE_SECRET_KEY or not DEBUG)
                 else 'django.core.files.storage.FileSystemStorage'},
     'staticfiles': {'BACKEND': 'config.static.VersionedStorage'},
 }
