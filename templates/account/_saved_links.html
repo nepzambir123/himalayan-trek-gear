@@ -1,0 +1,1 @@
+{% load i18n %}<div class="entry-links"><a class="btn btn-shop" href="{{ link }}">{% translate "View Details" %}<span class="visually-hidden">: {{ name }}</span></a><form method="post" action="{{ off }}">{% csrf_token %}<button class="btn btn-plain">{% translate "Remove" %}<span class="visually-hidden">: {{ name }}</span></button></form></div>

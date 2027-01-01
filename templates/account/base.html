@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% load static i18n %}
+{% block title %}{% block heading %}{% endblock %} | Himalayan Trek Gear{% endblock %}
+{% block head %}<meta name="robots" content="noindex"><link rel="stylesheet" href="{% static 'css/account.css' %}">{% endblock %}
+{% block content %}
+<div class="dash">
+  <aside class="side">
+    <div class="side-me">{% include 'account/_avatar.html' %}<p><strong>{{ full_name }}</strong><span>{{ user.email }}</span></p></div>
+    <div class="side-wide">{% include 'account/_nav.html' %}</div>
+    <details class="side-small"><summary>{% translate "Account menu" %}{% if unread %}<span class="side-count">{{ unread }}<span class="visually-hidden"> {% translate "new" %}</span></span>{% endif %}</summary>{% include 'account/_nav.html' %}</details>
+  </aside>
+  <div class="dash-main">
+    <nav class="crumbs" aria-label="{% translate "You are here" %}"><ol><li><a href="{% url 'home' %}">{% translate "Home" %}</a></li>
+      {% if section == 'dashboard' %}<li aria-current="page">{% translate "My account" %}</li>{% else %}<li><a href="{% url 'account' %}">{% translate "My account" %}</a></li>{% block crumbs %}<li aria-current="page">{% block crumb %}{% endblock %}</li>{% endblock %}{% endif %}</ol></nav>
+    {% block page %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

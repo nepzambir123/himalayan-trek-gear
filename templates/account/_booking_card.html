@@ -1,0 +1,17 @@
+{% load i18n money %}<article class="entry">
+  <div class="entry-photo">{% include 'treks/_art.html' with t=b.package %}</div>
+  <div class="entry-body">
+    <div class="entry-top"><div><p class="entry-id">{{ b.number }}</p><h3><a href="{% url 'booking' b.token %}">{{ b.package_name }}</a></h3>
+      {% if b.package.destination %}<p class="muted mb-0">{{ b.package.destination }}</p>{% endif %}</div>{% include 'account/_state.html' with x=b %}</div>
+    <dl class="entry-facts">
+      <div><dt>{% translate "Trek dates" %}</dt><dd>{{ b.date|date:"j M Y" }} - {{ b.last_day|date:"j M Y" }}</dd></div>
+      <div><dt>{% translate "Trekkers" %}</dt><dd>{{ b.people }}</dd></div>
+      <div><dt>{% translate "Pricing" %}</dt><dd>{{ b.get_pricing_display }}</dd></div>
+      <div><dt>{% translate "Your guide" %}</dt><dd>{% if b.guide and b.status != 'new' and b.status != 'cancelled' %}{{ b.guide.name }}{% elif b.status == 'cancelled' %}-{% else %}{% translate "Not assigned yet" %}{% endif %}</dd></div>
+      <div><dt>{% translate "Total price" %}</dt><dd>{{ b.total_npr|npr }}</dd></div>
+      <div><dt>{% translate "Advance" %}</dt><dd>{{ b.advance_npr|npr }}</dd></div>
+      <div><dt>{% translate "Paid" %}</dt><dd>{{ b.paid_npr|rupees }}</dd></div>
+      <div><dt>{% translate "Still to pay" %}</dt><dd>{{ b.due_npr|npr }}</dd></div>
+    </dl>
+    <div class="entry-links"><a class="btn btn-shop" href="{% url 'booking' b.token %}">{% translate "View booking" %}<span class="visually-hidden">: {{ b.number }}</span></a><a class="btn btn-plain" href="{% url 'booking_invoice' b.token %}">{% translate "Invoice" %}<span class="visually-hidden">: {{ b.number }}</span></a></div>
+  </div></article>

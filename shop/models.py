@@ -343,29 +343,91 @@ class Review(models.Model):
 
 class WishlistItem(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='wishlist')
-    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='wished_by')
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, null=True, blank=True, related_name='wished_by')
+    trek = models.ForeignKey('treks.TrekPackage', on_delete=models.CASCADE, null=True, blank=True, related_name='wished_by')
+    destination = models.ForeignKey('treks.Destination', on_delete=models.CASCADE, null=True, blank=True, related_name='wished_by')
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['-id']
-        constraints = [models.UniqueConstraint(fields=['user', 'product'], name='wish_once')]
+        constraints = [
+            models.CheckConstraint(condition=Q(product__isnull=False, trek=None, destination=None) | Q(product=None, trek__isnull=False, destination=None)
+                                   | Q(product=None, trek=None, destination__isnull=False), name='wish_for_one_thing'),
+            models.UniqueConstraint(fields=['user', 'product'], name='wish_once'),
+            models.UniqueConstraint(fields=['user', 'trek'], name='wish_trek_once'),
+            models.UniqueConstraint(fields=['user', 'destination'], name='wish_destination_once'),
+        ]
 
     def __str__(self):
-        return str(self.product)
+        return str(self.product or self.trek or self.destination)
+
+
+PHONE = RegexValidator(r'^\+?\d[\d -]{6,18}$', _('Enter a valid phone number.'))
 
 
 class CustomerDetails(models.Model):
     """Contact details a customer saves once, to fill in checkout and booking forms."""
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='details')
-    phone = models.CharField(max_length=20, blank=True, validators=[RegexValidator(r'^\+?\d[\d -]{6,18}$', _('Enter a valid phone number.'))])
+    phone = models.CharField(max_length=20, blank=True, validators=[PHONE])
     address = models.CharField(max_length=250, blank=True)
+    city = models.CharField(max_length=60, blank=True)
     country = models.CharField(max_length=60, blank=True)
+    birth_date = models.DateField('date of birth', null=True, blank=True)
+    emergency_name = models.CharField('emergency contact', max_length=100, blank=True)
+    emergency_phone = models.CharField('emergency contact phone', max_length=20, blank=True, validators=[PHONE])
 
     class Meta:
         verbose_name = verbose_name_plural = 'customer details'
 
     def __str__(self):
         return f'Details of {self.user}'
+
+
+class ProfilePhoto(models.Model):
+    """A small copy of the customer's photo. It is kept here, not with the public shop photos, so only they can open it."""
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='photo')
+    data = models.BinaryField()
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f'Photo of {self.user}'
+
+
+class Notification(models.Model):
+    """News about the customer's own orders, treks, payments and reviews. shop/notices.py writes them."""
+    class Kind(models.TextChoices):
+        ORDER_CONFIRMED = 'order_confirmed', _('Your order is confirmed')
+        ORDER_DELIVERED = 'order_delivered', _('Your order is delivered')
+        ORDER_CANCELLED = 'order_cancelled', _('Your order is cancelled')
+        BOOKING_CONFIRMED = 'booking_confirmed', _('Your trek is confirmed')
+        BOOKING_CHANGED = 'booking_changed', _('Your trek booking has changed')
+        BOOKING_COMPLETED = 'booking_completed', _('Your trek is completed')
+        BOOKING_CANCELLED = 'booking_cancelled', _('Your trek booking is cancelled')
+        PAYMENT_RECEIVED = 'payment_received', _('We received your payment')
+        PAYMENT_REJECTED = 'payment_rejected', _('We could not find your payment')
+        PAYMENT_REFUNDED = 'payment_refunded', _('We sent you a refund')
+        REVIEW_APPROVED = 'review_approved', _('Your review is published')
+        REVIEW_REJECTED = 'review_rejected', _('Your review was not published')
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='notifications')
+    kind = models.CharField(max_length=20, choices=Kind)
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, null=True, blank=True, related_name='+')
+    booking = models.ForeignKey('treks.Booking', on_delete=models.CASCADE, null=True, blank=True, related_name='+')
+    payment = models.ForeignKey(Payment, on_delete=models.CASCADE, null=True, blank=True, related_name='+')
+    review = models.ForeignKey(Review, on_delete=models.CASCADE, null=True, blank=True, related_name='+')
+    read = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-id']
+
+    def __str__(self):
+        return self.get_kind_display()
+
+    @property
+    def topic(self):
+        """Which icon to show: order, booking, payment or review."""
+        return self.kind.split('_')[0]
 
 
 class ShopInfo(models.Model):

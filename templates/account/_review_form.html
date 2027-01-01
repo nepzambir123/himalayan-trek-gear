@@ -1,0 +1,1 @@
+{% load i18n %}<form method="post" action="{{ link }}" class="mt-3">{% csrf_token %}<input type="hidden" name="next" value="{% url 'my_reviews' %}">{% include 'shop/_fields.html' %}<button class="btn btn-shop">{% translate "Send review" %}</button></form>

@@ -1,5 +1,6 @@
 {% load money i18n %}<div class="col-12 col-md-6 col-lg-4"><article class="product trek-card">
   <div class="card-media">{% include 'treks/_art.html' %}<p class="tag">{{ t.duration_days }} {% translate "days" %}, {{ t.get_difficulty_display }}</p></div>
+  {% include 'treks/_wish.html' with icon_only=True %}
   <h3><a href="{% url 'trek' t.pk %}">{{ t.name }}</a></h3>
   {% if t.location %}<p class="muted mb-2">{{ t.location }}</p>{% endif %}
   {% if t.rating_count %}<p class="stars mb-1"><span aria-hidden="true">{{ t.rating|stars }}</span> <span class="muted">{{ t.rating|floatformat:1 }} ({{ t.rating_count }})</span></p>{% endif %}

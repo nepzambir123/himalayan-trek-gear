@@ -6,13 +6,12 @@ from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import Avg, Count, Prefetch, Q
 from django.shortcuts import get_object_or_404, redirect, render
-from django.template.response import TemplateResponse
 from django.utils import timezone
 from django.utils.http import urlencode
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 
-from shop import invoices, seo
+from shop import customer, invoices, seo
 from shop.models import CustomerDetails, ShopInfo
 from shop.offers import with_ratings
 from shop.views import reviews_of
@@ -155,9 +154,13 @@ def save_booking(request, pk, user):
 
 @never_cache
 def booking(request, token):
-    return render(request, 'treks/booking.html', {'b': get_object_or_404(Booking.objects.select_related('package', 'guide'), token=token)})
+    found = get_object_or_404(Booking.objects.select_related('package', 'guide'), token=token)
+    if request.user.is_authenticated and found.user_id == request.user.pk:
+        days = found.package.days.select_related('location')
+        return customer.page(request, 'account/booking.html', 'bookings', b=found, due=customer.due(found), days=days)
+    return render(request, 'treks/booking.html', {'b': found})  # booked without an account: the private address is the key
 
 
 @never_cache
 def booking_invoice(request, token):
-    return TemplateResponse(request, 'portal/invoice.html', invoices.context(get_object_or_404(Booking.objects.select_related('package'), token=token)))
+    return invoices.reply(request, get_object_or_404(Booking.objects.select_related('package'), token=token))

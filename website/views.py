@@ -68,14 +68,19 @@ def gallery(request):
 def contact(request):
     form = ContactForm(request.POST or None)
     if form.is_valid():
-        if not form.cleaned_data['website']:
-            if too_many('contact', request, 5, 60 * 60):
-                messages.error(request, _('You have sent several messages. Please wait an hour or call us.'))
-                return redirect('contact')
-            tell_staff(form.save())
-        messages.success(request, _('Thank you. We have your message and will reply soon.'))
+        receive(request, form)
         return redirect('contact')
     return render(request, 'website/contact.html', {'form': form, 'faqs': Faq.objects.filter(active=True)[:6]})
+
+
+def receive(request, form):
+    """Save a checked message, from the contact page or a customer's account."""
+    if not form.cleaned_data['website']:
+        if too_many('contact', request, 5, 60 * 60):
+            messages.error(request, _('You have sent several messages. Please wait an hour or call us.'))
+            return
+        tell_staff(form.save())
+    messages.success(request, _('Thank you. We have your message and will reply soon.'))
 
 
 def tell_staff(message):

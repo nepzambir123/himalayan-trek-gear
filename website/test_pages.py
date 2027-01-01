@@ -214,7 +214,7 @@ class CustomerTests(SiteCase):
         self.assertRedirects(self.client.post(url, {'next': 'https://evil.example/'}), '/wishlist/')
         self.assertContains(self.client.get('/wishlist/'), self.tent.name)
         self.client.post(url)
-        self.assertNotContains(self.client.get('/wishlist/'), self.tent.name + '</a>')
+        self.assertFalse(self.client.get('/wishlist/').context['products'])
 
     def test_popular_products_count_real_sales_only(self):
         poles = Product.objects.get(name='Folding Trekking Poles')
@@ -231,15 +231,15 @@ class CustomerTests(SiteCase):
         self.client.force_login(self.maya)
         self.assertContains(self.client.get(f'/orders/{order.pk}/invoice/'), f'OR-{order.pk:05}')
         self.assertContains(self.client.get(f'/bookings/{booking.token}/invoice/'), f'TB-{booking.pk:05}')
-        page = self.client.get('/account/')
-        self.assertEqual(len(page.context['payments']), 1)
+        page = self.client.get('/account/payments/')
+        self.assertEqual(len(page.context['rows']), 1)
         self.client.force_login(self.other)
         self.assertEqual(self.client.get(f'/orders/{order.pk}/invoice/').status_code, 404)
-        self.assertEqual(len(self.client.get('/account/').context['payments']), 0)
+        self.assertEqual(len(self.client.get('/account/payments/').context['rows']), 0)
 
     def test_details_are_saved_and_fill_in_checkout(self):
         self.client.force_login(self.maya)
-        self.client.post('/account/', {'email': 'maya@example.com', 'phone': '9812345678', 'address': 'Patan 3', 'country': 'Nepal'})
+        self.client.post('/account/profile/', {'email': 'maya@example.com', 'phone': '9812345678', 'address': 'Patan 3', 'country': 'Nepal'})
         self.client.post(f'/cart/add/{self.tent.pk}/', {'quantity': 1})
         page = self.client.get('/checkout/')
         self.assertContains(page, 'value="9812345678"')

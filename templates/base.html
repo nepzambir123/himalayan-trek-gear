@@ -43,7 +43,7 @@
       <a href="{% url 'blog' %}"{% if page == 'blog' or page == 'post' %} aria-current="page"{% endif %}>{% translate "Blog" %}</a>
       <a href="{% url 'contact' %}"{% if page == 'contact' %} aria-current="page"{% endif %}>{% translate "Contact Us" %}</a>
       <a class="nav-wishlist" href="{% url 'wishlist' %}">{% translate "Wishlist" %}</a>
-      <a class="nav-account" href="{% url 'account' %}"{% if page == 'account' or page == 'login' %} aria-current="page"{% endif %}>{% if user.is_authenticated %}{% translate "My account" %}{% else %}{% translate "Login / Register" %}{% endif %}</a>
+      <a class="nav-account" href="{% url 'account' %}"{% if section or page == 'login' %} aria-current="page"{% endif %}>{% if user.is_authenticated %}{% translate "My account" %}{% else %}{% translate "Login / Register" %}{% endif %}</a>
     </nav>
     {% endwith %}
     <div class="header-tools">

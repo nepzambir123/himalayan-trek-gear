@@ -1,0 +1,1 @@
+{% load i18n %}<span class="state state-{{ x.status }}">{% if x.token and x.date and x.status == 'new' %}{% translate "Pending" %}{% else %}{{ x.get_status_display }}{% endif %}</span>

@@ -1,0 +1,5 @@
+{% extends 'account/base.html' %}{% load i18n %}
+{% block heading %}{% translate "My Trekking Bookings" %}{% endblock %}{% block crumb %}{% translate "My Trekking Bookings" %}{% endblock %}
+{% block page %}<h1>{% translate "My Trekking Bookings" %}</h1>{% include 'account/_filters.html' %}
+<div class="entries">{% for b in rows %}{% include 'account/_booking_card.html' %}{% empty %}<div class="card-grey none"><p>{% translate "No bookings here." %}</p><a class="btn btn-shop" href="{% url 'treks' %}">{% translate "Explore Trekking" %}</a></div>{% endfor %}</div>
+{% include '_pages.html' %}{% endblock %}

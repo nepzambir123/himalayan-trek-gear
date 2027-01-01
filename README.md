@@ -27,6 +27,7 @@ More detail is in `docs/`: [CONTEXT.md](docs/CONTEXT.md) for the business, [ARCH
 
 - Shop: categories, search, wishlist, cart, coupons, checkout, invoices and reviews
 - Treks: destinations, daily plans, route maps, weather, a price calculator and bookings
+- Customer account: dashboard, profile, bookings, orders, payments, invoices, wishlist, reviews, notifications and support
 - Information: about, gallery, blog, questions and contact
 - Staff: dashboard, reports, payments, backups and a role for each job
 
@@ -89,6 +90,7 @@ flowchart LR
 4. **Route maps (1 January 2027).** A map for each trek with daily markers, trails and photos.
 5. **Content check (1 January 2027).** Corrected walking times and added questions about permits.
 6. **Online (1 January 2027).** Moved the data, photos and customer login to Supabase and put the site on Vercel.
+7. **Customer account (1 January 2027).** A dashboard with a side menu, PDF invoices, private profile photos, notifications, and a wishlist for treks and destinations.
 
 **Keeping it safe**
 
@@ -98,7 +100,7 @@ flowchart LR
 - Database tables are closed to Supabase's public API.
 - Secrets stay in environment variables, never in Git.
 
-**Testing.** `python manage.py test` runs 166 tests. They always use SQLite, never the live shop.
+**Testing.** `python manage.py test` runs 184 tests. They always use SQLite, never the live shop.
 
 ## Run it on your computer
 

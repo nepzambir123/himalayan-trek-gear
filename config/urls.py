@@ -5,7 +5,7 @@ from django.contrib.auth import views as auth
 from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
 
-from shop import accounts, views
+from shop import accounts, customer, views
 from treks import views as treks
 
 from .sitemaps import SITEMAPS
@@ -16,8 +16,10 @@ urlpatterns = [
     path('product/<int:pk>/', views.product, name='product'),
     path('product/<int:pk>/review/', views.write_review, {'kind': 'product'}, name='product_review'),
     path('search/', views.search, name='search'),
-    path('wishlist/', views.wishlist, name='wishlist'),
-    path('wishlist/<int:pk>/', views.wish, name='wish'),
+    path('wishlist/', customer.wishlist, name='wishlist'),
+    path('wishlist/<int:pk>/', customer.wish, {'kind': 'product'}, name='wish'),
+    path('wishlist/trek/<int:pk>/', customer.wish, {'kind': 'trek'}, name='wish_trek'),
+    path('wishlist/destination/<int:pk>/', customer.wish, {'kind': 'destination'}, name='wish_destination'),
     path('currency/', views.set_currency, name='set_currency'),
     path('i18n/', include('django.conf.urls.i18n')),
     path('sitemap.xml', sitemap, {'sitemaps': SITEMAPS}, name='sitemap'),
@@ -26,7 +28,17 @@ urlpatterns = [
     path('cart/coupon/', views.coupon, name='coupon'),
     path('cart/update/', views.cart_update, name='cart_update'),
     path('checkout/', views.checkout, name='checkout'),
-    path('account/', views.account, name='account'),
+    path('account/', customer.dashboard, name='account'),
+    path('account/profile/', customer.profile, name='profile'),
+    path('account/photo/', customer.photo, name='profile_photo'),
+    path('account/bookings/', customer.bookings, name='my_bookings'),
+    path('account/orders/', customer.orders, name='my_orders'),
+    path('account/payments/', customer.payments, name='my_payments'),
+    path('account/invoices/', customer.invoice_list, name='my_invoices'),
+    path('account/reviews/', customer.reviews, name='my_reviews'),
+    path('account/notifications/', customer.notifications, name='notifications'),
+    path('account/support/', customer.support, name='support'),
+    path('account/settings/', customer.preferences, name='account_settings'),
     path('account/signup/', accounts.sign_up, name='signup'),
     path('account/login/', accounts.log_in, name='login'),
     path('account/confirm/', accounts.confirm, name='confirm'),

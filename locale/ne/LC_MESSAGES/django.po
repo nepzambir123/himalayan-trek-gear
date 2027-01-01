@@ -1248,3 +1248,351 @@ msgstr "अघिल्लो तस्बिर"
 
 msgid "Next photo"
 msgstr "अर्को तस्बिर"
+
+msgid "Account menu"
+msgstr "खाता मेनु"
+
+msgid "new"
+msgstr "नयाँ"
+
+msgid "You are here"
+msgstr "तपाईं यहाँ हुनुहुन्छ"
+
+msgid "My Trekking Bookings"
+msgstr "मेरा पदयात्रा बुकिङ"
+
+msgid "Booking details"
+msgstr "बुकिङको विवरण"
+
+msgid "Not assigned yet"
+msgstr "अझै तोकिएको छैन"
+
+msgid "hours"
+msgstr "घण्टा"
+
+msgid "See the route on a map"
+msgstr "नक्सामा बाटो हेर्नुहोस्"
+
+msgid "Advance"
+msgstr "अग्रिम"
+
+msgid "Download invoice"
+msgstr "बिल डाउनलोड गर्नुहोस्"
+
+msgid "View invoice"
+msgstr "बिल हेर्नुहोस्"
+
+msgid "Ask about this booking"
+msgstr "यो बुकिङबारे सोध्नुहोस्"
+
+msgid "No bookings here."
+msgstr "यहाँ कुनै बुकिङ छैन।"
+
+msgid "Manage your trekking adventures and shopping activities from one place."
+msgstr "आफ्ना पदयात्रा र किनमेल एकै ठाउँबाट व्यवस्थापन गर्नुहोस्।"
+
+msgid "Add your phone number"
+msgstr "फोन नम्बर थप्नुहोस्"
+
+msgid "Active account"
+msgstr "सक्रिय खाता"
+
+msgid "Edit Profile"
+msgstr "प्रोफाइल सम्पादन गर्नुहोस्"
+
+msgid "Overview"
+msgstr "सारांश"
+
+msgid "Trekking bookings"
+msgstr "पदयात्रा बुकिङ"
+
+msgid "Upcoming treks"
+msgstr "आउँदा पदयात्रा"
+
+msgid "Completed treks"
+msgstr "पूरा भएका पदयात्रा"
+
+msgid "Total orders"
+msgstr "जम्मा अर्डर"
+
+msgid "Pending payments"
+msgstr "बाँकी भुक्तानी"
+
+msgid "Wishlist items"
+msgstr "मनपर्ने वस्तु"
+
+msgid "Starts today"
+msgstr "आज सुरु हुन्छ"
+
+msgid "Days to go:"
+msgstr "बाँकी दिन:"
+
+msgid "trekkers"
+msgstr "पदयात्री"
+
+msgid "See the plan"
+msgstr "योजना हेर्नुहोस्"
+
+msgid "Recent bookings"
+msgstr "हालका बुकिङ"
+
+msgid "See all"
+msgstr "सबै हेर्नुहोस्"
+
+msgid "Recent orders"
+msgstr "हालका अर्डर"
+
+msgid "My Orders"
+msgstr "मेरा अर्डर"
+
+msgid "Invoices"
+msgstr "बिलहरू"
+
+msgid "Date"
+msgstr "मिति"
+
+msgid "For"
+msgstr "केका लागि"
+
+msgid "Open"
+msgstr "खोल्नुहोस्"
+
+msgid "View"
+msgstr "हेर्नुहोस्"
+
+msgid "Download"
+msgstr "डाउनलोड"
+
+msgid "No invoices yet. You get one for every order and booking."
+msgstr "अझै कुनै बिल छैन। हरेक अर्डर र बुकिङको बिल पाउनुहुन्छ।"
+
+msgid "Notifications"
+msgstr "सूचनाहरू"
+
+msgid "New"
+msgstr "नयाँ"
+
+msgid "Nothing new. We tell you here when an order, trek, payment or review changes."
+msgstr "नयाँ केही छैन। अर्डर, पदयात्रा, भुक्तानी वा समीक्षा बदलिँदा यहाँ जानकारी दिन्छौं।"
+
+msgid "No orders here."
+msgstr "यहाँ कुनै अर्डर छैन।"
+
+msgid "Total paid"
+msgstr "जम्मा तिरेको"
+
+msgid "Waiting for payment"
+msgstr "भुक्तानी बाँकी"
+
+msgid "You pay after we confirm your trek"
+msgstr "हामीले पदयात्रा पक्का गरेपछि तिर्नुहोस्"
+
+msgid "Pay now"
+msgstr "अहिले तिर्नुहोस्"
+
+msgid "Payment history"
+msgstr "भुक्तानीको इतिहास"
+
+msgid "Method"
+msgstr "तरिका"
+
+msgid "Transaction ID"
+msgstr "कारोबार नम्बर"
+
+msgid "Status"
+msgstr "अवस्था"
+
+msgid "Amount"
+msgstr "रकम"
+
+msgid "refund"
+msgstr "फिर्ता"
+
+msgid "My Profile"
+msgstr "मेरो प्रोफाइल"
+
+msgid "Profile photo"
+msgstr "प्रोफाइल फोटो"
+
+msgid "Only you can see it. JPEG, PNG or WebP, up to 4 MB."
+msgstr "यो तपाईंले मात्र देख्नुहुन्छ। JPEG, PNG वा WebP, 4 MB सम्म।"
+
+msgid "Save photo"
+msgstr "फोटो सेभ गर्नुहोस्"
+
+msgid "Remove photo"
+msgstr "फोटो हटाउनुहोस्"
+
+msgid "Our team sees your emergency contact only to help you on a trek."
+msgstr "हाम्रो टोलीले आपत्कालीन सम्पर्क पदयात्रामा सहयोग गर्न मात्र हेर्छ।"
+
+msgid "Reviews"
+msgstr "समीक्षाहरू"
+
+msgid "Waiting for your review"
+msgstr "तपाईंको समीक्षा पर्खिँदै"
+
+msgid "You finished this trek"
+msgstr "तपाईंले यो पदयात्रा पूरा गर्नुभयो"
+
+msgid "You bought this"
+msgstr "तपाईंले यो किन्नुभयो"
+
+msgid "Nothing to review now. You can review gear after it is delivered and treks after you finish them."
+msgstr "अहिले समीक्षा गर्न केही छैन। सामान आइपुगेपछि र पदयात्रा पूरा भएपछि समीक्षा लेख्न सक्नुहुन्छ।"
+
+msgid "Your reviews"
+msgstr "तपाईंका समीक्षा"
+
+msgid "Edit"
+msgstr "सम्पादन"
+
+msgid "We check a changed review again before it shows."
+msgstr "बदलिएको समीक्षा देखाउनुअघि हामी फेरि जाँच्छौं।"
+
+msgid "Settings"
+msgstr "सेटिङ"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "Use a password you do not use anywhere else."
+msgstr "अरू कतै प्रयोग नगरेको पासवर्ड राख्नुहोस्।"
+
+msgid "For the whole website in this browser."
+msgstr "यो ब्राउजरमा पूरै वेबसाइटका लागि।"
+
+msgid "You always pay in Nepalese rupees."
+msgstr "भुक्तानी सधैं नेपाली रुपैयाँमा हुन्छ।"
+
+msgid "Your account"
+msgstr "तपाईंको खाता"
+
+msgid "Member since"
+msgstr "सदस्य भएको मिति"
+
+msgid "Close my account"
+msgstr "मेरो खाता बन्द गर्नुहोस्"
+
+msgid "Support"
+msgstr "सहयोग"
+
+msgid "Send us a message"
+msgstr "हामीलाई सन्देश पठाउनुहोस्"
+
+msgid "Nothing saved yet. Use the heart on any trek, destination or product."
+msgstr "अझै केही सेभ गरिएको छैन। पदयात्रा, गन्तव्य वा सामानमा मुटुको चिन्ह थिच्नुहोस्।"
+
+msgid "Trekking gear"
+msgstr "पदयात्राका सामान"
+
+msgid "Trek dates"
+msgstr "पदयात्राको मिति"
+
+msgid "Pricing"
+msgstr "मूल्यको तरिका"
+
+msgid "Total price"
+msgstr "जम्मा मूल्य"
+
+msgid "View booking"
+msgstr "बुकिङ हेर्नुहोस्"
+
+msgid "Show"
+msgstr "देखाउनुहोस्"
+
+msgid "Dashboard"
+msgstr "ड्यासबोर्ड"
+
+msgid "All bookings"
+msgstr "सबै बुकिङ"
+
+msgid "Upcoming"
+msgstr "आउँदा"
+
+msgid "All orders"
+msgstr "सबै अर्डर"
+
+msgid "Order date"
+msgstr "अर्डर मिति"
+
+msgid "Order Details"
+msgstr "अर्डरको विवरण"
+
+msgid "Pending"
+msgstr "पर्खाइमा"
+
+msgid "Products"
+msgstr "सामान"
+
+msgid "Ask about this order"
+msgstr "यो अर्डरबारे सोध्नुहोस्"
+
+msgid "Your photo is removed."
+msgstr "तपाईंको फोटो हटाइयो।"
+
+msgid "Your photo is saved."
+msgstr "तपाईंको फोटो सेभ भयो।"
+
+msgid "Date of birth (optional)"
+msgstr "जन्म मिति (ऐच्छिक)"
+
+msgid "City"
+msgstr "सहर"
+
+msgid "Emergency contact name (optional)"
+msgstr "आपत्कालीन सम्पर्कको नाम (ऐच्छिक)"
+
+msgid "Emergency contact phone (optional)"
+msgstr "आपत्कालीन सम्पर्कको फोन (ऐच्छिक)"
+
+msgid "Enter a real date of birth."
+msgstr "सही जन्म मिति लेख्नुहोस्।"
+
+msgid "Choose a photo"
+msgstr "फोटो छान्नुहोस्"
+
+msgid "Choose a photo smaller than 4 MB."
+msgstr "4 MB भन्दा सानो फोटो छान्नुहोस्।"
+
+msgid "We could not read this photo. Try a JPEG or PNG."
+msgstr "यो फोटो पढ्न सकिएन। JPEG वा PNG प्रयास गर्नुहोस्।"
+
+msgid "Your order is confirmed"
+msgstr "तपाईंको अर्डर पक्का भयो"
+
+msgid "Your order is delivered"
+msgstr "तपाईंको अर्डर आइपुग्यो"
+
+msgid "Your order is cancelled"
+msgstr "तपाईंको अर्डर रद्द भयो"
+
+msgid "Your trek booking has changed"
+msgstr "तपाईंको पदयात्रा बुकिङ बदलियो"
+
+msgid "Your trek is completed"
+msgstr "तपाईंको पदयात्रा पूरा भयो"
+
+msgid "Your trek booking is cancelled"
+msgstr "तपाईंको पदयात्रा बुकिङ रद्द भयो"
+
+msgid "We received your payment"
+msgstr "हामीले तपाईंको भुक्तानी पायौं"
+
+msgid "We could not find your payment"
+msgstr "हामीले तपाईंको भुक्तानी भेटेनौं"
+
+msgid "We sent you a refund"
+msgstr "हामीले तपाईंको रकम फिर्ता पठायौं"
+
+msgid "Your review is published"
+msgstr "तपाईंको समीक्षा प्रकाशित भयो"
+
+msgid "Your review was not published"
+msgstr "तपाईंको समीक्षा प्रकाशित भएन"
+
+msgid "Welcome back, %(name)s!"
+msgstr "फेरि स्वागत छ, %(name)s!"
+
+msgid "%(n)s products"
+msgstr "%(n)s सामान"

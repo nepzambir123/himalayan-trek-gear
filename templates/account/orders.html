@@ -1,0 +1,5 @@
+{% extends 'account/base.html' %}{% load i18n %}
+{% block heading %}{% translate "My Orders" %}{% endblock %}{% block crumb %}{% translate "My Orders" %}{% endblock %}
+{% block page %}<h1>{% translate "My Orders" %}</h1>{% include 'account/_filters.html' %}
+<div class="entries">{% for o in rows %}{% include 'account/_order_card.html' %}{% empty %}<div class="card-grey none"><p>{% translate "No orders here." %}</p><a class="btn btn-shop" href="{% url 'shop' %}">{% translate "Browse gear" %}</a></div>{% endfor %}</div>
+{% include '_pages.html' %}{% endblock %}

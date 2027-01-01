@@ -1,0 +1,1 @@
+{% url 'wish_destination' d.pk as action %}{% url 'destination' d.slug as back %}{% if d.pk in wished_destinations %}{% include '_heart.html' with name=d.name saved=True %}{% else %}{% include '_heart.html' with name=d.name saved=False %}{% endif %}

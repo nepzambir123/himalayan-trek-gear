@@ -9,7 +9,7 @@ from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.text import Truncator
 
-from . import esewa, invoices, khalti, payments
+from . import esewa, invoices, khalti, notices, payments
 from .admin_display import PortalAdmin, ReadOnlyInline, SingleAdmin, badge, thumbnail
 from .models import Category, Coupon, DeliveryArea, Offer, Order, OrderItem, Payment, Product, ProductImage, Review, ShopInfo
 from .orders import cancel_order
@@ -157,10 +157,16 @@ class ReviewAdmin(PortalAdmin):
     def state(self, review):
         return badge({'pending': 'new', 'approved': 'paid', 'rejected': 'none'}[review.status], review.get_status_display())
 
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        if 'status' in form.changed_data and obj.status != Review.Status.PENDING:
+            notices.tell(f'review_{obj.status}', review=obj)
+
     def decide(self, request, queryset, status, word):
         done = 0
         for review in queryset.exclude(status=status):
             Review.objects.filter(pk=review.pk).update(status=status)
+            notices.tell(f'review_{status}', review=review)
             self.log_change(request, review, f'{word}.')
             done += 1
         self.message_user(request, f'{done} {word.lower()}.', messages.SUCCESS if done else messages.WARNING)
@@ -263,12 +269,15 @@ class OrderAdmin(InvoiceMixin, PortalAdmin):
             if obj.payment_status in (Order.Payment.PAID, Order.Payment.REVIEW) or obj.paid_npr > 0:
                 messages.warning(request, 'This order has a payment. Send the money back, then record the refund here.')
         super().save_model(request, obj, form, change)
+        if 'status' in form.changed_data and obj.status in (Order.Status.CONFIRMED, Order.Status.DELIVERED):
+            notices.tell(f'order_{obj.status}', order=obj)
 
     @admin.action(description='Confirm selected orders', permissions=['change'])
     def confirm(self, request, queryset):
         done = 0
         for order in queryset.filter(status=Order.Status.NEW):
             Order.objects.filter(pk=order.pk).update(status=Order.Status.CONFIRMED)
+            notices.tell('order_confirmed', order=order)
             self.log_change(request, order, 'Confirmed.')
             done += 1
         self.message_user(request, f'{done} confirmed.', messages.SUCCESS if done else messages.WARNING)
@@ -352,6 +361,8 @@ class PaymentAdmin(PortalAdmin):
             obj.verified_by, obj.verified_at = request.user, timezone.now()
         super().save_model(request, obj, form, change)
         payments.sync(payments.lock(obj.target))
+        if obj.status == Payment.Status.VERIFIED:
+            notices.money(obj)
 
     @admin.display(description='For')
     def paid_for(self, payment):

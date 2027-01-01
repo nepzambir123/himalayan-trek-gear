@@ -1,6 +1,7 @@
 from django.db import transaction
 from django.db.models import F
 
+from . import notices
 from .models import Coupon, Order, OrderItem, Product
 
 
@@ -42,5 +43,6 @@ def cancel_order(order):
     """Cancel once and return the stock."""
     cancelled = Order.Status.CANCELLED
     if Order.objects.filter(pk=order.pk).exclude(status=cancelled).update(status=cancelled):
+        notices.tell('order_cancelled', order=order)
         for item in order.items.exclude(product=None).order_by('product_id'):
             Product.objects.filter(pk=item.product_id).update(stock=F('stock') + item.quantity)

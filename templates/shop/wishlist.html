@@ -1,8 +1,0 @@
-{% extends 'base.html' %}{% load i18n %}
-{% block title %}{% translate "Wishlist" %} | Himalayan Trek Gear{% endblock %}
-{% block content %}
-<div class="container section">
-  <h1 class="page-title mb-4">{% translate "Wishlist" %}</h1>
-  <div class="row g-4">{% for p in products %}{% include 'shop/_card.html' %}{% empty %}<div><p>{% translate "Nothing saved yet. Use the heart on any product." %}</p><a class="btn btn-shop" href="{% url 'shop' %}">{% translate "Browse gear" %}</a></div>{% endfor %}</div>
-</div>
-{% endblock %}

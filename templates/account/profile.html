@@ -1,0 +1,9 @@
+{% extends 'account/base.html' %}{% load i18n %}
+{% block heading %}{% translate "My Profile" %}{% endblock %}{% block crumb %}{% translate "My Profile" %}{% endblock %}
+{% block page %}<h1>{% translate "My Profile" %}</h1>
+<section class="card-grey photo-card">{% include 'account/_avatar.html' with large=True %}<div><h2>{% translate "Profile photo" %}</h2><p class="muted">{% translate "Only you can see it. JPEG, PNG or WebP, up to 4 MB." %}</p>
+  <form method="post" action="{% url 'profile_photo' %}" enctype="multipart/form-data" class="photo-form">{% csrf_token %}<label class="visually-hidden" for="{{ photo_form.photo.id_for_label }}">{{ photo_form.photo.label }}</label>{{ photo_form.photo }}<button class="btn btn-shop">{% translate "Save photo" %}</button></form>
+  {% if photo %}<form method="post" action="{% url 'profile_photo' %}">{% csrf_token %}<button class="link-button" name="remove" value="1">{% translate "Remove photo" %}</button></form>{% endif %}</div></section>
+<section class="card-grey"><h2>{% translate "My details" %}</h2><p class="muted">{% translate "We use your phone and address to fill in checkout and booking forms for you." %} {% translate "Our team sees your emergency contact only to help you on a trek." %}</p>
+  {% if not form.email %}<p>{% translate "Email address" %}: <strong>{{ user.email }}</strong></p>{% endif %}
+  <form method="post">{% csrf_token %}{{ form.non_field_errors }}<div class="form-two">{% for field in form %}<div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}</div><button class="btn btn-shop">{% translate "Save details" %}</button></form></section>{% endblock %}

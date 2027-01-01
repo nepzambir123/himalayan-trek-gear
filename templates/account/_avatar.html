@@ -1,0 +1,1 @@
+{% if photo %}<img class="avatar{% if large %} avatar-large{% endif %}" src="{% url 'profile_photo' %}?v={{ photo.updated_at|date:"U" }}" alt="">{% else %}<span class="avatar{% if large %} avatar-large{% endif %}" aria-hidden="true">{{ full_name|slice:":1"|upper }}</span>{% endif %}

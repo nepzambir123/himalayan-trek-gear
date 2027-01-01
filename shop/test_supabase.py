@@ -146,7 +146,7 @@ class SupabaseLoginTests(FakeCase):
 
     def test_email_cannot_be_changed_only_on_the_site(self):
         self.log_in()
-        self.client.post('/account/', {'first_name': 'Maya', 'last_name': 'R', 'email': 'x@example.com'})
+        self.client.post('/account/profile/', {'first_name': 'Maya', 'last_name': 'R', 'email': 'x@example.com'})
         user = User.objects.get()
         self.assertEqual((user.first_name, user.email), ('Maya', MAYA['email']))
 

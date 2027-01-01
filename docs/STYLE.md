@@ -11,5 +11,6 @@ Colours are CSS variables at the top of `static/css/site.css`. Never put colour 
 - Use two columns at 768px. Use three columns at 1024px. The full menu shows at 1280px.
 - Keep tap targets at least 44px, focus rings visible and body text contrast at least 4.5 to 1.
 - Don't rely on colour alone, hide actions behind hover or force sideways scrolling.
+- Customer account pages use `static/css/account.css`: a charcoal menu on the left, a white page and pale grey cards. The menu folds up below 1024px.
 - The admin has its own look in `static/css/admin.css`, white with a forest green menu and green accents. Dark is a choice at the top of the page. Its colours are at the top of the file.
 - TODO - dark theme for the shop

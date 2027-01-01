@@ -1,0 +1,4 @@
+{% load i18n money %}<span class="item-photo">{% if i.product.cover %}<img src="{{ i.product.cover.image.url }}" alt="" loading="lazy">{% else %}{% include 'shop/_icon.html' with c=i.product.category.name fallback='' %}{% endif %}</span>
+<span class="item-name">{% if i.product and i.product.active %}<a href="{% url 'product' i.product.pk %}">{{ i.product_name }}</a>{% else %}{{ i.product_name }}{% endif %}
+  <span class="muted">{% translate "Quantity" %}: {{ i.quantity }}{% if i.size %}, {% translate "Size" %} {{ i.size }}{% endif %}{% if i.colour %}, {{ i.colour }}{% endif %}</span></span>
+<span class="item-price">{{ i.line_total|npr }}</span>

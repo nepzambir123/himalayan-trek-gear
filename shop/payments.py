@@ -3,6 +3,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
 
+from . import notices
 from .models import Order, Payment
 
 
@@ -50,10 +51,12 @@ def verify(payment, user):
     if Payment.objects.filter(pk=payment.pk, status=Payment.Status.PENDING).update(
             status=Payment.Status.VERIFIED, verified_by=user, verified_at=timezone.now()):
         sync(target)
+        notices.money(payment)
 
 
 def reject(payment):
-    Payment.objects.filter(pk=payment.pk, status=Payment.Status.PENDING).update(status=Payment.Status.REJECTED)
+    if Payment.objects.filter(pk=payment.pk, status=Payment.Status.PENDING).update(status=Payment.Status.REJECTED):
+        notices.tell('payment_rejected', payment=payment)
 
 
 @transaction.atomic
@@ -62,9 +65,10 @@ def receive_cash(order, user):
     order = lock(order)
     if order.payment_method != Order.Method.COD or order.status == Order.Status.CANCELLED or order.remaining_npr <= 0:
         return False
-    Payment.objects.create(order=order, amount_npr=order.remaining_npr, method=Payment.Method.CASH, status=Payment.Status.VERIFIED,
-                           recorded_by=user, verified_by=user, verified_at=timezone.now())
-    Order.objects.filter(pk=order.pk).update(status=Order.Status.DELIVERED)
+    notices.money(Payment.objects.create(order=order, amount_npr=order.remaining_npr, method=Payment.Method.CASH, status=Payment.Status.VERIFIED,
+                                         recorded_by=user, verified_by=user, verified_at=timezone.now()))
+    if Order.objects.filter(pk=order.pk).exclude(status=Order.Status.DELIVERED).update(status=Order.Status.DELIVERED):
+        notices.tell('order_delivered', order=order)
     sync(lock(order))
     return True
 
@@ -74,5 +78,5 @@ def online(order, method, reference, waiting, **changes):
     """Khalti or eSewa confirmed the full amount. `waiting` picks the order only if it still waits for this payment."""
     if waiting.exclude(payment_status__in=[Order.Payment.PAID, Order.Payment.REFUNDED]).update(
             payment_status=Order.Payment.PAID, **changes):
-        Payment.objects.create(order=order, amount_npr=order.total_npr, method=method, reference=reference,
-                               status=Payment.Status.VERIFIED, verified_at=timezone.now())
+        notices.money(Payment.objects.create(order=order, amount_npr=order.total_npr, method=method, reference=reference,
+                                             status=Payment.Status.VERIFIED, verified_at=timezone.now()))

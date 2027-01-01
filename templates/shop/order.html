@@ -1,17 +1,25 @@
-{% extends 'base.html' %}{% load money i18n %}
-{% block title %}{% translate "Order" %} {{ order.pk }} | Himalayan Trek Gear{% endblock %}
-{% block content %}
-<div class="container section narrow">
-  <h1 class="page-title">{% translate "Order" %} {{ order.pk }}</h1>
-  <p>{{ order.created_at|date:"j F Y" }}. {% translate "Status:" %} <strong>{{ order.get_status_display }}</strong></p>
-  {% for i in order.items.all %}<p class="d-flex justify-content-between gap-3 mb-1"><span>{{ i.product_name }}{% if i.size %}, {% translate "Size" %} {{ i.size }}{% endif %}{% if i.colour %}, {{ i.colour }}{% endif %} x {{ i.quantity }}</span><span class="text-nowrap">{{ i.line_total|npr }}</span></p>{% endfor %}
-  {% if order.discount_npr %}<p class="d-flex justify-content-between mb-1"><span>{% translate "Coupon discount" %}</span><span class="text-nowrap">-{{ order.discount_npr|npr }}</span></p>{% endif %}
-  <p class="d-flex justify-content-between"><span>{% translate "Delivery" %}, {{ order.delivery_area }}</span><span class="text-nowrap">{{ order.delivery_fee_npr|npr }}</span></p>
-  <p class="d-flex justify-content-between fs-5"><span>{% translate "Total" %}, {{ order.get_payment_method_display }}</span><strong>{{ order.total_npr|npr }} ({% translate "about" %} {{ order.total_npr|usd:usd_rate }})</strong></p>
-  {% if order.payment_method != 'cod' or order.payment_status != 'unpaid' %}<p>{% translate "Payment" %}: <strong>{{ order.get_payment_status_display }}</strong></p>{% endif %}
-  {% if order.can_pay %}<form method="post" action="{% url 'pay' order.pk %}" class="mb-3">{% csrf_token %}<button class="btn btn-shop w-100">{% translate "Pay or check payment" %}: {{ order.get_payment_method_display }}</button></form>{% endif %}
-  <p>{% translate "Deliver to" %} {{ order.name }}, {{ order.phone }}<br>{{ order.address }}</p>
-  <p><a class="btn btn-plain" href="{% url 'order_invoice' order.pk %}">{% translate "Invoice" %}</a></p>
-  <a class="text-link" href="{% url 'account' %}">{% translate "All my orders" %}</a>
-</div>
-{% endblock %}
+{% extends 'account/base.html' %}{% load money i18n %}
+{% block heading %}{% translate "Order" %} {{ order.pk }}{% endblock %}
+{% block crumbs %}<li><a href="{% url 'my_orders' %}">{% translate "My Orders" %}</a></li><li aria-current="page">{% translate "Order" %} {{ order.pk }}</li>{% endblock %}
+{% block page %}
+<div class="title-row"><h1>{% translate "Order" %} {{ order.pk }}</h1>{% include 'account/_state.html' with x=order %}</div>
+<p>{{ order.created_at|date:"j F Y" }}. {% translate "Status:" %} <strong>{{ order.get_status_display }}</strong></p>
+<div class="split">
+  <div class="split-main">
+    <section class="card-grey"><h2>{% translate "Products" %}</h2><ul class="items">{% for i in order.items.all %}<li>{% include 'account/_item.html' %}</li>{% endfor %}</ul></section>
+    <section class="card-grey"><h2>{% translate "Delivery" %}</h2><p class="mb-0">{% translate "Deliver to" %} {{ order.name }}, {{ order.phone }}<br>{{ order.address }}<br>{{ order.delivery_area }}</p></section>
+  </div>
+  <aside class="split-side card-grey"><h2>{% translate "Payment" %}</h2><dl class="sums">
+    {% if order.discount_npr %}<div><dt>{% translate "Coupon discount" %}</dt><dd>-{{ order.discount_npr|npr }}</dd></div>{% endif %}
+    <div><dt>{% translate "Delivery" %}</dt><dd>{{ order.delivery_fee_npr|npr }}</dd></div>
+    <div class="sum-total"><dt>{% translate "Total" %}</dt><dd>{{ order.total_npr|npr }}</dd></div>
+    <div><dt>{% translate "Paid" %}</dt><dd>{{ order.paid_npr|rupees }}</dd></div>
+    <div><dt>{% translate "Still to pay" %}</dt><dd>{{ due|npr }}</dd></div>
+    <div><dt>{{ order.get_payment_method_display }}</dt><dd>{{ order.get_payment_status_display }}</dd></div></dl>
+    <p class="muted">{% translate "about" %} {{ order.total_npr|usd:usd_rate }}</p>
+    {% if order.can_pay %}<form method="post" action="{% url 'pay' order.pk %}">{% csrf_token %}<button class="btn btn-accent w-100">{% translate "Pay or check payment" %}: {{ order.get_payment_method_display }}</button></form>{% endif %}
+    <a class="btn btn-shop w-100" href="{% url 'order_invoice' order.pk %}?file=pdf">{% translate "Download invoice" %}</a>
+    <a class="btn btn-plain w-100" href="{% url 'order_invoice' order.pk %}">{% translate "View invoice" %}</a>
+    <a class="btn btn-plain w-100" href="{% url 'support' %}?about={% filter urlencode %}{% translate "Order" %} {{ order.pk }}{% endfilter %}">{% translate "Ask about this order" %}</a>
+    {% if order.status == 'delivered' %}<a class="text-link" href="{% url 'my_reviews' %}">{% translate "Write a review" %}</a>{% endif %}</aside>
+</div>{% endblock %}

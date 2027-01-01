@@ -6,13 +6,14 @@ Django, Bootstrap and a Supabase (Postgres) database, or SQLite when `.env.local
 - `shop/` products, pages and tests
 - `treks/` destinations, trekking packages, price calculator, weather, bookings, guides and tests
 - `website/` banners, About Us, team, gallery, FAQs, testimonials, blog, contact messages, search and newsletter
+- `shop/customer.py` and `templates/account/` the customer's account. Every page goes through `page()`, and every list starts from the logged-in user
 - `portal/` the admin menu, dashboard, reports, exports, backup, customers and staff. It builds on Django's admin.
 - `templates/` HTML
 - `static/` styles
 
 ## Data
 
-- Now - Category, Product, ProductImage, DeliveryArea, Order, OrderItem, TrekPackage, ItineraryDay, Facility, Closure, Booking, Payment, Coupon, Offer, Guide, GuideLeave, Destination, Review, WishlistItem, CustomerDetails, TrekkingLocation, ItineraryImage, GalleryPhoto, TeamMember and ContactMessage. Uploaded photos go in `media/`. Prices are whole rupees.
+- Now - Category, Product, ProductImage, DeliveryArea, Order, OrderItem, TrekPackage, ItineraryDay, Facility, Closure, Booking, Payment, Coupon, Offer, Guide, GuideLeave, Destination, Review, WishlistItem, CustomerDetails, ProfilePhoto, Notification, TrekkingLocation, ItineraryImage, GalleryPhoto, TeamMember and ContactMessage. Uploaded photos go in `media/`. Prices are whole rupees.
 
 ## Rules
 
@@ -22,6 +23,9 @@ Django, Bootstrap and a Supabase (Postgres) database, or SQLite when `.env.local
 - Charge `Product.price_now`, never `price_npr`, so discounts count.
 - Trek totals come only from `total_for` in `treks/models.py`: price x people, or one fixed group price. `TrekPackage.problems` checks group size, closed dates and places left, with the package locked.
 - Booking emails are in `treks/emails.py`. A mail problem never stops a booking.
+- `due` in `shop/customer.py` is the only place that works out what a customer still has to pay.
+- Customer notifications are written by `shop/notices.py`. Many status changes use `.update()`, which skips signals, so call `notices.tell` wherever a status changes.
+- Profile photos are small copies in the database, shown only to their owner. Never put them in the public `photos` bucket.
 - Every payment and refund is a Payment row. Rows are verified or rejected, never edited or deleted. `shop/payments.py` keeps the order's payment status in step.
 - Revenue is verified payments minus refunds. Sales are orders that were not cancelled.
 - Khalti runs in test mode only, in `shop/khalti.py`. Its key goes in `.env.local`.
@@ -38,4 +42,4 @@ Django, Bootstrap and a Supabase (Postgres) database, or SQLite when `.env.local
 - `Review.allowed` decides who may review. An edited review goes back to pending.
 - Weather comes from Open-Meteo in `treks/weather.py`, is kept for an hour and sends only coordinates.
 - Login and contact form limits are in `shop/limits.py`.
-- TODO - hosting. The production settings are ready, see README.
+- The site runs on Vercel, see README.

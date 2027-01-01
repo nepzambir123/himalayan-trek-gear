@@ -1,0 +1,1 @@
+{% url 'wish_trek' t.pk as action %}{% url 'trek' t.pk as back %}{% if t.pk in wished_treks %}{% include '_heart.html' with name=t.name saved=True %}{% else %}{% include '_heart.html' with name=t.name saved=False %}{% endif %}

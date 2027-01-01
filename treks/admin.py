@@ -6,6 +6,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import format_html
 
+from shop import notices
 from shop.admin import InvoiceMixin, PaymentInline
 from shop.admin_display import PortalAdmin, ReadOnlyInline, badge, thumbnail
 from shop.templatetags.money import npr
@@ -293,6 +294,10 @@ class BookingAdmin(InvoiceMixin, PortalAdmin):
     def save_model(self, request, obj, form, change):
         obj.total_npr = total_for(obj.pricing, obj.price_npr, obj.people)
         super().save_model(request, obj, form, change)
+        if 'status' in form.changed_data and obj.status != Booking.Status.NEW:
+            notices.tell(f'booking_{obj.status}', booking=obj)
+        elif {'date', 'people', 'guide'} & set(form.changed_data) and obj.status in (Booking.Status.NEW, Booking.Status.CONFIRMED):
+            notices.tell('booking_changed', booking=obj)
         if 'status' in form.changed_data and obj.status in (Booking.Status.CONFIRMED, Booking.Status.CANCELLED):
             self.tell(request, obj, obj.status)
         elif {'date', 'people'} & set(form.changed_data) and obj.status in (Booking.Status.NEW, Booking.Status.CONFIRMED):
@@ -349,6 +354,7 @@ class BookingAdmin(InvoiceMixin, PortalAdmin):
             if not Booking.objects.filter(pk=booking.pk, status__in=old).update(status=new):
                 continue  # someone else changed it first
             booking.status = new
+            notices.tell(f'booking_{new}', booking=booking)
             self.log_change(request, booking, f'{word}.')
             done += 1
             if new != Booking.Status.COMPLETED:

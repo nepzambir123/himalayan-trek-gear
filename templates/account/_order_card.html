@@ -1,0 +1,12 @@
+{% load i18n money %}<article class="entry entry-order">
+  <div class="entry-body">
+    <div class="entry-top"><div><p class="entry-id">{{ o.number }}</p><h3><a href="{% url 'order' o.pk %}">{% translate "Order" %} {{ o.pk }}</a></h3></div>{% include 'account/_state.html' with x=o %}</div>
+    <ul class="items">{% for i in o.items.all %}<li>{% include 'account/_item.html' %}</li>{% endfor %}</ul>
+    <dl class="entry-facts">
+      <div><dt>{% translate "Order date" %}</dt><dd>{{ o.created_at|date:"j M Y" }}</dd></div>
+      <div><dt>{% translate "Total" %}</dt><dd>{{ o.total_npr|npr }}</dd></div>
+      <div><dt>{% translate "Payment" %}</dt><dd>{{ o.get_payment_status_display }}<br><span class="muted">{{ o.get_payment_method_display }}</span></dd></div>
+      <div><dt>{% translate "Delivery" %}</dt><dd>{{ o.get_status_display }}<br><span class="muted">{{ o.delivery_area }}</span></dd></div>
+    </dl>
+    <div class="entry-links"><a class="btn btn-shop" href="{% url 'order' o.pk %}">{% translate "Order Details" %}<span class="visually-hidden">: {{ o.number }}</span></a><a class="btn btn-plain" href="{% url 'order_invoice' o.pk %}">{% translate "Invoice" %}<span class="visually-hidden">: {{ o.number }}</span></a></div>
+  </div></article>

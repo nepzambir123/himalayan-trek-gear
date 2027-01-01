@@ -1,0 +1,1 @@
+{% load i18n %}<nav class="tabs" aria-label="{% translate "Show" %}">{% for key, label in filters %}<a href="{% if key %}?show={{ key }}{% else %}?{% endif %}"{% if key == show %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>

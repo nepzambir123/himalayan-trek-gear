@@ -7,7 +7,6 @@ from django.core.paginator import Paginator
 from django.db import IntegrityError
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
-from django.template.response import TemplateResponse
 from django.urls import reverse
 from django.utils.functional import SimpleLazyObject
 from django.utils.translation import gettext as _
@@ -16,11 +15,11 @@ from django.views.decorators.http import require_POST
 from treks.models import Destination, TrekPackage
 from website.models import Banner, Post, Testimonial
 
-from . import esewa, invoices, khalti, seo
+from . import customer, esewa, invoices, khalti, seo
 from .accounts import next_page
 from .cart import cart_coupon, cart_lines, make_key, quantity_of
-from .forms import SORTS, AddForm, CheckoutForm, ProfileForm, ReviewForm, ShopFilter
-from .models import USD_RATE, Category, Coupon, CustomerDetails, DeliveryArea, Offer, Order, Payment, Product, Review, ShopInfo, WishlistItem
+from .forms import SORTS, AddForm, CheckoutForm, ReviewForm, ShopFilter
+from .models import USD_RATE, Category, Coupon, CustomerDetails, DeliveryArea, Offer, Order, Product, Review, ShopInfo
 from .offers import with_ratings
 from .orders import CouponProblem, OutOfStock, place_order
 
@@ -28,10 +27,13 @@ from .orders import CouponProblem, OutOfStock, place_order
 def shop_info(request):
     """For every template. `currency` is empty until the visitor chooses one."""
     info = ShopInfo.objects.first()
+    saved = SimpleLazyObject(lambda: list(request.user.wishlist.values_list('product_id', 'trek_id', 'destination_id')) if request.user.is_authenticated else [])
     return {
         'info': info, 'usd_rate': info.usd_rate if info else USD_RATE, 'currency': request.session.get('currency', ''),
         'notice': SimpleLazyObject(lambda: Banner.live(Banner.Place.NOTICE).first()),
-        'wished': SimpleLazyObject(lambda: set(request.user.wishlist.values_list('product_id', flat=True)) if request.user.is_authenticated else set())}
+        'wished': SimpleLazyObject(lambda: {row[0] for row in saved}),
+        'wished_treks': SimpleLazyObject(lambda: {row[1] for row in saved}),
+        'wished_destinations': SimpleLazyObject(lambda: {row[2] for row in saved})}
 
 
 @require_POST
@@ -120,23 +122,7 @@ def write_review(request, pk, kind):
         messages.success(request, _('Thank you. Your review will show after our team has checked it.'))
     else:
         messages.error(request, _('Please give a rating, a name and a few words.'))
-    return redirect(kind, pk=pk)
-
-
-@login_required
-def wishlist(request):
-    return render(request, 'shop/wishlist.html', {'products': active_products().filter(wished_by__user=request.user).order_by('-wished_by__id')})
-
-
-@login_required
-@require_POST
-def wish(request, pk):
-    p = get_object_or_404(Product, pk=pk, active=True)
-    saved, new = WishlistItem.objects.get_or_create(user=request.user, product=p)
-    if not new:
-        saved.delete()
-    messages.success(request, (_('%(name)s is on your wishlist.') if new else _('%(name)s is off your wishlist.')) % {'name': p.name})
-    return redirect(next_page(request) or 'wishlist')
+    return redirect(next_page(request) or reverse(kind, args=[pk]))
 
 
 def cart(request):
@@ -205,7 +191,7 @@ def checkout(request):
     prices = f'{subtotal}|{discount}|{fees}'  # what the customer was shown
     token = request.session.setdefault('checkout_token', str(uuid.uuid4()))
     saved = CustomerDetails.objects.filter(user=request.user).first() or CustomerDetails()
-    form = CheckoutForm(request.POST or None, initial={'name': request.user.get_full_name(), 'phone': saved.phone, 'address': saved.address})
+    form = CheckoutForm(request.POST or None, initial={'name': request.user.get_full_name(), 'phone': saved.phone, 'address': ', '.join(filter(None, [saved.address, saved.city]))[:250]})
     if request.method == 'POST' and request.POST.get('prices') != prices:
         messages.error(request, _('Your cart or a price has changed. Check the new total, then order again.'))
     elif form.is_valid():
@@ -233,13 +219,13 @@ def checkout(request):
 
 @login_required
 def order(request, pk):
-    found = get_object_or_404(Order.objects.prefetch_related('items'), pk=pk, user=request.user)
-    return render(request, 'shop/order.html', {'order': found})
+    found = get_object_or_404(customer.orders_of(request.user), pk=pk)
+    return customer.page(request, 'shop/order.html', 'orders', order=found, due=customer.due(found))
 
 
 @login_required
 def order_invoice(request, pk):
-    return TemplateResponse(request, 'portal/invoice.html', invoices.context(get_object_or_404(Order, pk=pk, user=request.user)))
+    return invoices.reply(request, get_object_or_404(Order, pk=pk, user=request.user))
 
 
 def go_to_payment(request, order):
@@ -302,19 +288,6 @@ def esewa_return(request, pk):
         messages.error(request, 'We could not check your payment yet. Please do not pay again. Try the button below soon.')
         return redirect('order', pk=found.pk)
     return payment_result(request, found)
-
-
-@login_required
-def account(request):
-    form = ProfileForm(request.POST or None, instance=request.user)
-    if form.is_valid():
-        form.save()
-        messages.success(request, _('Your details are saved.'))
-        return redirect('account')
-    me = request.user
-    return render(request, 'shop/account.html', {
-        'form': form, 'orders': me.orders.all(), 'bookings': me.bookings.all(), 'wishes': me.wishlist.count(),
-        'payments': Payment.objects.filter(Q(order__user=me) | Q(booking__user=me)).select_related('order', 'booking')})
 
 
 def search(request):

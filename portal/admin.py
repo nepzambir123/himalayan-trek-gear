@@ -36,6 +36,7 @@ class CustomerAdmin(PortalAdmin):
     date_hierarchy = 'date_joined'
     fieldsets = [
         (None, {'fields': ['first_name', 'last_name', 'email', 'phone', 'last_address']}),
+        ('For treks', {'fields': ['birth_date', 'emergency_contact']}),
         ('Account', {'fields': ['is_active', 'username', 'date_joined', 'last_login']}),
     ]
     actions = ['block', 'unblock']
@@ -46,7 +47,7 @@ class CustomerAdmin(PortalAdmin):
 
     def get_readonly_fields(self, request, obj=None):
         # With Supabase login the email belongs to Supabase, so changing it only here would break it.
-        return ['username', 'phone', 'last_address', 'date_joined', 'last_login'] + (['email'] if settings.SUPABASE_AUTH else [])
+        return ['username', 'phone', 'last_address', 'birth_date', 'emergency_contact', 'date_joined', 'last_login'] + (['email'] if settings.SUPABASE_AUTH else [])
 
     def has_add_permission(self, request):
         return False  # customers sign up themselves
@@ -60,6 +61,16 @@ class CustomerAdmin(PortalAdmin):
         latest = next(iter(customer.orders.all()), None) or next(iter(customer.bookings.all()), None)
         saved = getattr(customer, 'details', None)
         return (saved.phone if saved else '') or (latest.phone if latest else '-')
+
+    @admin.display(description='Date of birth')
+    def birth_date(self, customer):
+        saved = getattr(customer, 'details', None)
+        return (saved and saved.birth_date) or '-'
+
+    @admin.display(description='Emergency contact')
+    def emergency_contact(self, customer):
+        saved = getattr(customer, 'details', None)
+        return (saved and ', '.join(filter(None, [saved.emergency_name, saved.emergency_phone]))) or '-'
 
     @admin.display(description='Last delivery address')
     def last_address(self, customer):

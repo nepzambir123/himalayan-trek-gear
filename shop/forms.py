@@ -1,3 +1,6 @@
+from datetime import date
+from io import BytesIO
+
 from django import forms
 from django.conf import settings
 from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm, UserCreationForm
@@ -5,7 +8,9 @@ from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import password_validators_help_text_html, validate_password
 from django.core.validators import RegexValidator
 from django.db.models import F
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from PIL import Image, ImageOps
 
 from .limits import LimitedLogin
 from .models import Category, CustomerDetails, DeliveryArea, Order, Review
@@ -113,11 +118,22 @@ class ReviewForm(StyledForm, forms.ModelForm):
         widgets = {'rating': forms.Select(choices=[(n, '\u2605' * n + '\u2606' * (5 - n)) for n in range(5, 0, -1)]), 'text': forms.Textarea(attrs={'rows': 4})}
 
 
+def detail(name, label, **options):
+    field = CustomerDetails._meta.get_field(name)
+    return field.formfield(label=label, validators=field.validators, **options)  # Django leaves these to the model's own form
+
+
 class ProfileForm(StyledForm, forms.ModelForm):
+    SAVED = ('phone', 'birth_date', 'address', 'city', 'country', 'emergency_name', 'emergency_phone')
+
     email = forms.EmailField(label=_('Email address'))
-    phone = CustomerDetails._meta.get_field('phone').formfield(label=_('Phone number'))
-    address = CustomerDetails._meta.get_field('address').formfield(label=_('Address'))
-    country = CustomerDetails._meta.get_field('country').formfield(label=_('Country'))
+    phone = detail('phone', _('Phone number'))
+    birth_date = detail('birth_date', _('Date of birth (optional)'), widget=forms.DateInput(format='%Y-%m-%d', attrs={'type': 'date'}))
+    address = detail('address', _('Address'))
+    city = detail('city', _('City'))
+    country = detail('country', _('Country'))
+    emergency_name = detail('emergency_name', _('Emergency contact name (optional)'))
+    emergency_phone = detail('emergency_phone', _('Emergency contact phone (optional)'))
 
     class Meta:
         model = User
@@ -126,12 +142,39 @@ class ProfileForm(StyledForm, forms.ModelForm):
     def __init__(self, *args, **kwargs):
         saved = CustomerDetails.objects.filter(user=kwargs['instance']).first()
         if saved:
-            kwargs['initial'] = {name: getattr(saved, name) for name in ('phone', 'address', 'country')}
+            kwargs['initial'] = {name: getattr(saved, name) for name in self.SAVED}
         super().__init__(*args, **kwargs)
         if settings.SUPABASE_AUTH:  # Supabase owns the email, so it cannot be changed only here
             del self.fields['email']
 
+    def clean_birth_date(self):
+        born = self.cleaned_data['birth_date']
+        if born and not date(1900, 1, 1) <= born <= timezone.localdate():
+            raise forms.ValidationError(_('Enter a real date of birth.'))
+        return born
+
     def save(self, commit=True):
         user = super().save(commit)
-        CustomerDetails.objects.update_or_create(user=user, defaults={name: self.cleaned_data[name] for name in ('phone', 'address', 'country')})
+        CustomerDetails.objects.update_or_create(user=user, defaults={name: self.cleaned_data[name] for name in self.SAVED})
         return user
+
+
+class PhotoForm(forms.Form):
+    photo = forms.ImageField(label=_('Choose a photo'), widget=forms.FileInput(attrs={'class': 'form-control', 'accept': 'image/jpeg,image/png,image/webp'}))
+
+    def clean_photo(self):
+        """A small square JPEG. Saving it again also removes the place and camera details phones hide in photos."""
+        upload = self.cleaned_data['photo']
+        if upload.size > 4 * 1024 * 1024:
+            raise forms.ValidationError(_('Choose a photo smaller than 4 MB.'))
+        try:
+            upload.seek(0)
+            with Image.open(upload, formats=['JPEG', 'PNG', 'WEBP']) as photo:
+                if photo.width * photo.height > 50_000_000:
+                    raise ValueError
+                small = ImageOps.fit(ImageOps.exif_transpose(photo).convert('RGB'), (320, 320))
+        except (OSError, ValueError, SyntaxError) as error:
+            raise forms.ValidationError(_('We could not read this photo. Try a JPEG or PNG.')) from error
+        out = BytesIO()
+        small.save(out, 'JPEG', quality=85)
+        return out.getvalue()

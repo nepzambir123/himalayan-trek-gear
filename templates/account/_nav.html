@@ -1,0 +1,21 @@
+{% load i18n %}<nav aria-label="{% translate "My account" %}">
+  <ul class="side-nav">
+    <li><a href="{% url 'account' %}"{% if section == 'dashboard' %} aria-current="page"{% endif %}>{% include 'account/_icon.html' with i='dashboard' %}{% translate "Dashboard" %}</a></li>
+    <li><a href="{% url 'profile' %}"{% if section == 'profile' %} aria-current="page"{% endif %}>{% include 'account/_icon.html' with i='profile' %}{% translate "My Profile" %}</a></li>
+    <li><details{% if section == 'bookings' %} open{% endif %}><summary{% if section == 'bookings' %} class="here"{% endif %}>{% include 'account/_icon.html' with i='booking' %}{% translate "My Trekking Bookings" %}</summary>
+      <ul>{% url 'my_bookings' as link %}<li><a href="{{ link }}"{% if section == 'bookings' and show == '' %} aria-current="page"{% endif %}>{% translate "All bookings" %}</a></li>
+        <li><a href="{{ link }}?show=upcoming"{% if section == 'bookings' and show == 'upcoming' %} aria-current="page"{% endif %}>{% translate "Upcoming" %}</a></li>
+        <li><a href="{{ link }}?show=completed"{% if section == 'bookings' and show == 'completed' %} aria-current="page"{% endif %}>{% translate "Completed" %}</a></li></ul></details></li>
+    <li><details{% if section == 'orders' %} open{% endif %}><summary{% if section == 'orders' %} class="here"{% endif %}>{% include 'account/_icon.html' with i='order' %}{% translate "My Orders" %}</summary>
+      <ul>{% url 'my_orders' as link %}<li><a href="{{ link }}"{% if section == 'orders' and show == '' %} aria-current="page"{% endif %}>{% translate "All orders" %}</a></li>
+        <li><a href="{{ link }}?show=open"{% if section == 'orders' and show == 'open' %} aria-current="page"{% endif %}>{% translate "On the way" %}</a></li>
+        <li><a href="{{ link }}?show=delivered"{% if section == 'orders' and show == 'delivered' %} aria-current="page"{% endif %}>{% translate "Delivered" %}</a></li></ul></details></li>
+    <li><a href="{% url 'wishlist' %}"{% if section == 'wishlist' %} aria-current="page"{% endif %}>{% include 'account/_icon.html' with i='wishlist' %}{% translate "Wishlist" %}</a></li>
+    <li><a href="{% url 'my_payments' %}"{% if section == 'payments' %} aria-current="page"{% endif %}>{% include 'account/_icon.html' with i='payment' %}{% translate "Payments" %}</a></li>
+    <li><a href="{% url 'my_invoices' %}"{% if section == 'invoices' %} aria-current="page"{% endif %}>{% include 'account/_icon.html' with i='invoice' %}{% translate "Invoices" %}</a></li>
+    <li><a href="{% url 'my_reviews' %}"{% if section == 'reviews' %} aria-current="page"{% endif %}>{% include 'account/_icon.html' with i='review' %}{% translate "Reviews" %}</a></li>
+    <li><a href="{% url 'notifications' %}"{% if section == 'notifications' %} aria-current="page"{% endif %}>{% include 'account/_icon.html' with i='notification' %}{% translate "Notifications" %}{% if unread %}<span class="side-count">{{ unread }}<span class="visually-hidden"> {% translate "new" %}</span></span>{% endif %}</a></li>
+    <li><a href="{% url 'support' %}"{% if section == 'support' %} aria-current="page"{% endif %}>{% include 'account/_icon.html' with i='support' %}{% translate "Support" %}</a></li>
+    <li><a href="{% url 'account_settings' %}"{% if section == 'settings' %} aria-current="page"{% endif %}>{% include 'account/_icon.html' with i='settings' %}{% translate "Settings" %}</a></li>
+    <li class="side-end"><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>{% include 'account/_icon.html' with i='logout' %}{% translate "Log out" %}</button></form></li>
+  </ul></nav>
